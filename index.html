@@ -1,1 +1,513 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Williams Family Cleaning | Bathroom &amp; Limescale Specialists in Eastbourne</title>
+  <meta name="description" content="Family-run bathroom &amp; limescale cleaning specialists in Eastbourne and surrounding areas. Deep bathroom cleans, stubborn limescale &amp; grout removal, and regular maintenance care." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0E335A;
+      --navy-dark: #09233F;
+      --teal: #1AA6B7;
+      --teal-hover: #148A99;
+      --ice: #F2F8FA;
+      --white: #FFFFFF;
+      --text-main: #13293D;
+      --text-muted: #4A6075;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--ice);
+      line-height: 1.6;
+    }
+
+    /* Top Navigation */
+    header {
+      background-color: var(--navy-dark);
+      color: var(--white);
+      padding: 0.9rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--teal);
+    }
+
+    .nav-cta {
+      background-color: var(--teal);
+      color: var(--white) !important;
+      opacity: 1 !important;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--teal-hover);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at 75% 25%, #16487A 0%, var(--navy) 65%);
+      color: var(--white);
+      text-align: center;
+      padding: 3.5rem 1.25rem 4rem;
+    }
+
+    .hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .logo-wrap {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background-color: var(--white);
+      padding: 6px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background-color: rgba(26, 166, 183, 0.2);
+      border: 1px solid rgba(26, 166, 183, 0.55);
+      color: #AEECEF;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: #DCE8F4;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--teal);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(26, 166, 183, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--teal-hover);
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Content Sections */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .card {
+      background-color: var(--white);
+      border-radius: 22px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 8px 24px rgba(14, 51, 90, 0.07);
+      border-top: 5px solid var(--teal);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: #E3F6F8;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Why Choose Us / About Strip */
+    .info-box {
+      background-color: var(--white);
+      border-radius: 24px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 8px 24px rgba(14, 51, 90, 0.07);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .info-box h2 {
+      color: var(--navy);
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-box p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .check-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--teal);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Contact / Quote Banner */
+    .quote-banner {
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 24px;
+      padding: 2.75rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(14, 51, 90, 0.18);
+    }
+
+    .quote-banner h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .quote-banner p {
+      color: #DCE8F4;
+      max-width: 560px;
+      margin: 0 auto 1.75rem;
+      font-size: 1.05rem;
+    }
+
+    .phone-pill {
+      display: inline-block;
+      background-color: var(--teal);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      padding: 0.9rem 2rem;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .phone-pill:hover {
+      background-color: var(--teal-hover);
+    }
+
+    .quote-note {
+      display: block;
+      font-size: 0.92rem;
+      color: #B6CCE2;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+      .hero {
+        padding: 2.75rem 1rem 3.25rem;
+      }
+      .logo-wrap {
+        width: 125px;
+        height: 125px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand-title">Williams Family Cleaning</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Free Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="logo-wrap">
+        <!-- Place your exported circular logo PNG as logo.png in the same folder; falls back cleanly to SVG if missing -->
+        <img
+          src="logo.png"
+          alt="Williams Family Bathroom Specialists Logo"
+          onerror="this.outerHTML='<svg viewBox=\'0 0 120 120\' width=\'100%\' height=\'100%\' xmlns=\'http://www.w3.org/2000/svg\'><circle cx=\'60\' cy=\'60\' r=\'56\' fill=\'#FFFFFF\' stroke=\'#0E335A\' stroke-width=\'7\'/><circle cx=\'60\' cy=\'60\' r=\'44\' fill=\'none\' stroke=\'#0E335A\' stroke-width=\'4\'/><path d=\'M60 20 C60 20 43 41 43 52 A17 17 0 0 0 77 52 C77 41 60 20 60 20 Z\' fill=\'#1AA6B7\'/><text x=\'60\' y=\'56\' text-anchor=\'middle\' fill=\'#FFFFFF\' font-family=\'Nunito, sans-serif\' font-weight=\'800\' font-size=\'18\'>W</text><text x=\'60\' y=\'82\' text-anchor=\'middle\' fill=\'#0E335A\' font-family=\'Nunito, sans-serif\' font-weight=\'800\' font-size=\'9.5\'>WILLIAMS FAMILY</text><text x=\'60\' y=\'93\' text-anchor=\'middle\' fill=\'#1AA6B7\' font-family=\'Nunito, sans-serif\' font-weight=\'800\' font-size=\'7.5\'>CLEANING</text></svg>'"
+        />
+      </div>
+
+      <span class="badge-pill">Serving Eastbourne &amp; Surrounding Areas</span>
+      <h1>Bathroom &amp; Limescale Specialists</h1>
+      <p>
+        Family-run bathroom cleaning in Eastbourne. From deep restorative cleans and stubborn limescale removal to reliable regular upkeep, we leave your bathroom spotless.
+      </p>
+
+      <div class="hero-actions">
+        <a href="tel:07512763201" class="btn btn-primary">Call or Text: 07512 763201</a>
+        <a href="#services" class="btn btn-secondary">View Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="services">
+      <div class="section-heading">
+        <h2>Our Services</h2>
+        <p>Focused, thorough care tailored to Eastbourne's hard-water bathrooms.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7V3z"/>
+            </svg>
+          </div>
+          <h3>Deep Bathroom Cleans</h3>
+          <p>
+            Top-to-bottom sanitising and scrubbing of baths, shower enclosures, basins, toilets, taps, and floors to reset your bathroom to a fresh, hygienic shine.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+          </div>
+          <h3>Stubborn Limescale &amp; Grout Removal</h3>
+          <p>
+            Targeted treatment for heavy chalky limescale buildup on shower glass, chrome fixtures, and showerheads alongside careful tile and grout restoration.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/>
+              <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+            </svg>
+          </div>
+          <h3>Regular Maintenance Care</h3>
+          <p>
+            Scheduled weekly, fortnightly, or monthly visits to keep hard-water marks, soap scum, and mould from building back up.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="info-box">
+      <div>
+        <h2>Local, Family-Run Care You Can Trust</h2>
+        <p>
+          Based right here in Eastbourne, Williams Family Cleaning takes pride in honest pricing, dependable communication, and thorough attention to detail on every visit.
+        </p>
+        <p>
+          Whether you need a one-off deep clean before guests arrive or ongoing upkeep, we bring the right products and elbow grease to get the job done properly.
+        </p>
+      </div>
+
+      <ul class="checklist">
+        <li><span class="check-dot">&#10003;</span> Free, no-obligation quotes</li>
+        <li><span class="check-dot">&#10003;</span> Specialist Eastbourne hard-water descaling</li>
+        <li><span class="check-dot">&#10003;</span> One-off deep cleans or regular schedules</li>
+        <li><span class="check-dot">&#10003;</span> Friendly, reliable local service</li>
+      </ul>
+    </section>
+
+    <section id="contact" class="quote-banner">
+      <h2>Get Your Free Quote Today</h2>
+      <p>
+        Call, text, or message us on Facebook with a quick description (or photos) of your bathroom for a fast, friendly quote.
+      </p>
+      <a href="tel:07512763201" class="phone-pill">FREE QUOTES: 07512 763201</a>
+      <span class="quote-note">Covering Eastbourne &amp; surrounding East Sussex areas</span>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year">2027</span> Williams Family Cleaning &bull; Eastbourne, UK
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
