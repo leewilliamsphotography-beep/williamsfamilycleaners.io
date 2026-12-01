@@ -223,6 +223,7 @@
     .card{
       background:#fff; border:1.5px solid #e4eeec; border-radius:var(--radius);
       padding:30px 26px; position:relative;
+      display:flex; flex-direction:column;
       transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .card:hover{
@@ -234,13 +235,35 @@
       display:flex; align-items:center; justify-content:center; margin-bottom:18px;
     }
     .card h3{ color:var(--navy); font-weight:800; font-size:1.15rem; margin-bottom:8px; }
-    .card p{ color:var(--ink-soft); font-size:.97rem; }
+    .card p{ color:var(--ink-soft); font-size:.97rem; margin-bottom:18px; }
+    .price-row{
+      margin-top:auto; padding-top:14px;
+      border-top:1px solid #edf3f2;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .price-pill{
+      display:inline-flex; align-items:baseline; gap:5px;
+      background:var(--teal-ghost); color:var(--teal-dark);
+      font-weight:900; font-size:1.05rem;
+      padding:6px 14px; border-radius:999px;
+    }
+    .price-pill small{
+      font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+    }
+    .price-unit{
+      font-size:.82rem; font-weight:700; color:var(--ink-soft);
+    }
     .badge{
       position:absolute; top:18px; right:18px;
       background:var(--teal-dark); color:#fff; font-size:.7rem; font-weight:800;
       letter-spacing:.1em; text-transform:uppercase;
       padding:6px 12px; border-radius:999px;
     }
+    .pricing-footnote{
+      margin-top:28px; text-align:center;
+      color:var(--ink-soft); font-size:.92rem;
+    }
+    .pricing-footnote strong{ color:var(--navy); }
 
     /* ---------- about ---------- */
     .about{ background:var(--mist); }
@@ -466,7 +489,7 @@
       </label>
 
       <nav class="main-nav">
-        <a href="#services">Services</a>
+        <a href="#services">Services &amp; prices</a>
         <a href="#about">About</a>
         <a href="#how">How it works</a>
         <a href="#areas">Areas covered</a>
@@ -533,9 +556,9 @@
   <!-- ================= SERVICES ================= -->
   <section class="services" id="services">
     <div class="container">
-      <span class="eyebrow">What we do</span>
+      <span class="eyebrow">Services &amp; guide prices</span>
       <h2>Cleaning done the family way</h2>
-      <p class="section-lead">From our signature bathroom deep cleans to full home care — every job gets the same care and attention we'd give our own home.</p>
+      <p class="section-lead">Clear, honest starting prices with all specialist products and equipment included. Every job gets a confirmed quote before we begin.</p>
 
       <div class="services-grid">
         <div class="card reveal">
@@ -543,38 +566,66 @@
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 10 6 14a6 6 0 0012 0c0-4-6-11.3-6-11.3z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg></div>
           <h3>Bathroom deep cleans &amp; limescale</h3>
           <p>Stubborn Eastbourne limescale, grout, glass and chrome — we deep-clean and descale every corner until your bathroom sparkles.</p>
+          <div class="price-row">
+            <span class="price-pill"><small>From</small> £45</span>
+            <span class="price-unit">per bathroom</span>
+          </div>
         </div>
 
         <div class="card reveal">
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></div>
           <h3>Regular maintenance care</h3>
           <p>Weekly or fortnightly visits tailored to you — keeping bathrooms, kitchens and living spaces fresh, hygienic and limescale-free.</p>
+          <div class="price-row">
+            <span class="price-pill"><small>From</small> £16/hr</span>
+            <span class="price-unit">2-hr minimum</span>
+          </div>
         </div>
 
         <div class="card reveal">
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></div>
           <h3>One-off deep cleans</h3>
           <p>A top-to-bottom reset for when your home needs some extra love — ideal before guests arrive or after busy periods.</p>
+          <div class="price-row">
+            <span class="price-pill"><small>From</small> £120</span>
+            <span class="price-unit">full property</span>
+          </div>
         </div>
 
         <div class="card reveal">
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
           <h3>End of tenancy cleaning</h3>
           <p>Moving out or moving in? We hand homes back spotless and inspection-ready, working to a detailed checklist.</p>
+          <div class="price-row">
+            <span class="price-pill"><small>From</small> £140</span>
+            <span class="price-unit">1-bed flat+</span>
+          </div>
         </div>
 
         <div class="card reveal">
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v6H4z"/><path d="M6 9v4h12V9"/><path d="M4 13h16v8H4z"/><path d="M10 17h4"/></svg></div>
           <h3>Kitchen &amp; appliance cleaning</h3>
           <p>Grease, cooker grime and extractor hoods tackled head-on, leaving your kitchen fresh, sanitary and shining.</p>
+          <div class="price-row">
+            <span class="price-pill"><small>From</small> £45</span>
+            <span class="price-unit">oven / kitchen</span>
+          </div>
         </div>
 
         <div class="card reveal">
           <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></div>
           <h3>Glass, mirrors &amp; shower screens</h3>
           <p>Streak-free interior glass, mirrors, shower screens and splashbacks, descaled and polished to crystal clarity.</p>
+          <div class="price-row">
+            <span class="price-pill"><small>From</small> £25</span>
+            <span class="price-unit">express refresh</span>
+          </div>
         </div>
       </div>
+
+      <p class="pricing-footnote">
+        <strong>Guide prices only:</strong> Final quotes depend on room size, number of bathrooms, and limescale buildup — message or text a quick photo for an exact fixed price.
+      </p>
     </div>
   </section>
 
@@ -704,12 +755,12 @@
             <label for="f-service">What do you need?</label>
             <select id="f-service" name="service" required>
               <option value="" disabled selected>Choose a service…</option>
-              <option>Bathroom deep clean &amp; limescale removal</option>
-              <option>Regular maintenance care</option>
-              <option>One-off deep clean</option>
-              <option>End of tenancy clean</option>
-              <option>Kitchen &amp; appliance clean</option>
-              <option>Glass, mirrors &amp; shower screens</option>
+              <option>Bathroom deep clean &amp; limescale removal (from £45)</option>
+              <option>Regular maintenance care (from £16/hr)</option>
+              <option>One-off deep clean (from £120)</option>
+              <option>End of tenancy clean (from £140)</option>
+              <option>Kitchen &amp; appliance clean (from £45)</option>
+              <option>Glass, mirrors &amp; shower screens (from £25)</option>
               <option>Something else</option>
             </select>
           </div>
@@ -746,7 +797,7 @@
         <div>
           <h4>Quick links</h4>
           <ul>
-            <li><a href="#services">Our services</a></li>
+            <li><a href="#services">Services &amp; prices</a></li>
             <li><a href="#about">About us</a></li>
             <li><a href="#how">How it works</a></li>
             <li><a href="#areas">Areas covered</a></li>
