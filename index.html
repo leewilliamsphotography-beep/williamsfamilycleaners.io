@@ -1,20 +1,26 @@
+Done — I added **100% bleach-free** in three natural spots: as a badge in the hero, in the *"Why Eastbourne homes choose us"* checklist, and in the FAQ about cleaning products.
+
+```html
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Williams Family Cleaning | Bathroom &amp; Limescale Specialists in Eastbourne</title>
-  <meta name="description" content="Williams Family Cleaning is a family-run cleaning company and bathroom specialist serving Eastbourne and surrounding areas. Deep cleans, limescale &amp; grout removal, and regular home care." />
+  <meta name="description" content="Williams Family Cleaning is a family-run, 100% bleach-free cleaning company and bathroom specialist serving Eastbourne and surrounding areas. Deep cleans, limescale &amp; grout removal, and regular home care." />
   <meta name="theme-color" content="#12365e" />
   <meta property="og:title" content="Williams Family Cleaning | Bathroom Specialists in Eastbourne" />
-  <meta property="og:description" content="Family-run cleaning company in Eastbourne. Brilliant bathrooms, happier homes. Get a free quote today." />
+  <meta property="og:description" content="Family-run, 100% bleach-free cleaning company in Eastbourne. Brilliant bathrooms, happier homes. Get a free quote today." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="logo.png" />
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Williams Family Cleaning",
-    "description": "Family-run cleaning company in Eastbourne. Bathroom and limescale specialists offering deep cleans, regular home care, end of tenancy and kitchen cleaning.",
+    "description": "Family-run, 100% bleach-free cleaning company in Eastbourne. Bathroom and limescale specialists offering deep cleans, regular home care, end of tenancy and kitchen cleaning.",
+    "image": "logo.png",
     "telephone": "+447512763201",
     "email": "williamsfamilycleaners@gmail.com",
     "priceRange": "££",
@@ -33,7 +39,9 @@
     }]
   }
   </script>
+
   <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preload" as="image" href="logo.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,6 +55,7 @@
       --teal:        #1eb4a5;
       --teal-dark:   #0d8578;
       --teal-ghost:  rgba(30,180,165,.12);
+      --wa-green:    #128c7e;
       --ink:         #2a3644;
       --ink-soft:    #55677a;
       --mist:        #f1f7f6;
@@ -67,14 +76,25 @@
       background:var(--white);
       line-height:1.65;
       -webkit-font-smoothing:antialiased;
+      overflow-x:clip;
     }
 
     img{ max-width:100%; display:block; }
     a{ color:var(--teal-dark); text-decoration:none; }
 
     .container{ width:min(1120px, 92%); margin-inline:auto; }
-
     section{ padding:84px 0; }
+
+    /* ---------- accessibility ---------- */
+    .skip-link{
+      position:absolute; left:12px; top:-60px; z-index:200;
+      background:var(--navy); color:#fff; font-weight:800;
+      padding:10px 18px; border-radius:999px;
+      transition:top .2s ease;
+    }
+    .skip-link:focus{ top:12px; outline:3px solid var(--teal); outline-offset:2px; }
+
+    :focus-visible{ outline:3px solid var(--teal); outline-offset:3px; }
 
     /* ---------- reusable bits ---------- */
     .eyebrow{
@@ -97,15 +117,19 @@
     .btn{
       display:inline-flex; align-items:center; justify-content:center; gap:10px;
       font-family:inherit; font-weight:800; font-size:1rem;
-      padding:14px 28px; border-radius:999px; cursor:pointer;
-      border:2px solid transparent; transition:.25s ease;
+      padding:14px 26px; border-radius:999px; cursor:pointer;
+      border:2px solid transparent; transition:.22s ease;
+      text-align:center;
     }
-    .btn-teal{ background:var(--teal-dark); color:#fff; box-shadow:0 10px 24px rgba(13,133,120,.35); }
+    .btn-teal{ background:var(--teal-dark); color:#fff; box-shadow:0 10px 24px rgba(13,133,120,.32); }
     .btn-teal:hover{ background:var(--teal); transform:translateY(-2px); }
     .btn-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.45); }
-    .btn-ghost:hover{ border-color:var(--teal); color:#bdf0ea; background:rgba(255,255,255,.06); }
-    .btn-navy{ background:var(--navy); color:#fff; }
-    .btn-navy:hover{ background:var(--navy-soft); transform:translateY(-2px); }
+    .btn-ghost:hover{ border-color:var(--teal); color:#bdf0ea; background:rgba(255,255,255,.08); }
+    .btn-wa{ background:var(--wa-green); color:#fff; box-shadow:0 10px 24px rgba(18,140,126,.28); }
+    .btn-wa:hover{ background:#0f7569; transform:translateY(-2px); }
+    .btn-outline{ background:#fff; color:var(--navy); border-color:#cfe0dd; }
+    .btn-outline:hover{ border-color:var(--teal); color:var(--teal-dark); background:var(--mist); }
+    .btn:disabled{ opacity:.65; cursor:wait; transform:none; }
 
     .logo-mark{
       background-image:var(--logo);
@@ -116,7 +140,7 @@
     /* ---------- header ---------- */
     header{
       position:sticky; top:0; z-index:50;
-      background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+      background:rgba(255,255,255,.96); backdrop-filter:blur(8px);
       border-bottom:1px solid rgba(18,54,94,.06);
       transition:box-shadow .25s ease;
     }
@@ -128,16 +152,16 @@
     .brand{ display:flex; align-items:center; gap:12px; }
     .brand .logo-mark{ width:52px; height:52px; }
     .brand-name{
-      font-weight:900; color:var(--navy); font-size:1.18rem; line-height:1.15;
+      font-weight:900; color:var(--navy); font-size:1.15rem; line-height:1.15;
     }
     .brand-name small{
       display:block; font-size:.72rem; font-weight:800;
       letter-spacing:.22em; text-transform:uppercase; color:var(--teal-dark);
     }
 
-    nav.main-nav{ display:flex; align-items:center; gap:26px; }
+    nav.main-nav{ display:flex; align-items:center; gap:24px; }
     nav.main-nav a{
-      font-weight:700; color:var(--ink); font-size:.98rem; position:relative;
+      font-weight:700; color:var(--ink); font-size:.96rem; position:relative;
     }
     nav.main-nav a:not(.btn)::after{
       content:""; position:absolute; left:0; bottom:-6px;
@@ -145,14 +169,20 @@
     }
     nav.main-nav a:not(.btn):hover{ color:var(--navy); }
     nav.main-nav a:not(.btn):hover::after{ width:100%; }
-    nav.main-nav .btn{ padding:10px 22px; font-size:.92rem; }
+    nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; }
 
-    .nav-toggle{ position:absolute; width:1px; height:1px; opacity:0; margin:0; }
-    .nav-toggle:focus-visible ~ .hamburger{ outline:3px solid var(--teal); outline-offset:2px; }
-    .hamburger{ display:none; cursor:pointer; width:46px; height:46px;
-      border-radius:12px; border:2px solid var(--mist);
-      flex-direction:column; align-items:center; justify-content:center; gap:5px; }
-    .hamburger span{ width:22px; height:2.5px; border-radius:2px; background:var(--navy); transition:.3s; }
+    .hamburger{
+      display:none; cursor:pointer; width:46px; height:46px;
+      border-radius:12px; border:2px solid #dce9e6; background:#fff;
+      flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    }
+    .hamburger span{
+      width:22px; height:2.5px; border-radius:2px; background:var(--navy);
+      transition:.28s ease; display:block;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
 
     /* ---------- hero ---------- */
     .hero{
@@ -161,7 +191,7 @@
         radial-gradient(900px 480px at 85% -10%, rgba(30,180,165,.38), transparent 60%),
         radial-gradient(700px 500px at -10% 110%, rgba(30,180,165,.20), transparent 55%),
         linear-gradient(150deg, var(--navy) 0%, var(--navy-deep) 100%);
-      padding:92px 0 104px;
+      padding:88px 0 98px;
     }
     .hero::before{
       content:""; position:absolute; inset:0; pointer-events:none;
@@ -178,19 +208,19 @@
     .hero .eyebrow{ color:#8fe3da; }
     .hero .eyebrow::before{ background:#8fe3da; }
     .hero h1{
-      font-size:clamp(2.1rem, 5vw, 3.35rem); font-weight:900;
+      font-size:clamp(1.85rem, 5vw, 3.35rem); font-weight:900;
       line-height:1.12; margin:16px 0 20px;
     }
     .hero h1 em{
-      font-style:normal; color:#7ce8dd; position:relative; white-space:nowrap;
+      font-style:normal; color:#7ce8dd; position:relative; display:inline-block;
     }
     .hero h1 em::after{
       content:""; position:absolute; left:0; right:0; bottom:2px; height:10px;
       background:rgba(30,180,165,.35); border-radius:6px; z-index:-1;
     }
-    .hero p{ color:#c9d6e6; font-size:1.12rem; max-width:560px; }
-    .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
-    .hero-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:34px; }
+    .hero p{ color:#c9d6e6; font-size:1.1rem; max-width:560px; }
+    .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .hero-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
     .chip{
       display:inline-flex; align-items:center; gap:8px;
       background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.18);
@@ -201,7 +231,7 @@
     /* hero logo medallion */
     .medallion-wrap{ display:flex; justify-content:center; }
     .medallion{
-      position:relative; width:min(330px, 78vw); aspect-ratio:1;
+      position:relative; width:min(330px, 76vw); aspect-ratio:1;
       border-radius:50%; background:#fff;
       display:flex; align-items:center; justify-content:center;
       box-shadow:
@@ -228,7 +258,7 @@
     }
     .trust-inner{
       display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;
-      padding:26px 0;
+      padding:24px 0;
     }
     .trust-item{
       display:flex; align-items:center; gap:12px;
@@ -247,17 +277,21 @@
     }
     .card{
       background:#fff; border:1.5px solid #e4eeec; border-radius:var(--radius);
-      padding:30px 26px; position:relative;
+      padding:28px 24px; position:relative;
       display:flex; flex-direction:column;
       transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card.featured{
+      border-color:#9cdcd5;
+      background:linear-gradient(180deg, #f8fcfb 0%, #ffffff 42%);
     }
     .card:hover{
       transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--teal);
     }
     .card .icon{
-      width:56px; height:56px; border-radius:16px;
+      width:54px; height:54px; border-radius:16px;
       background:var(--teal-ghost); color:var(--teal-dark);
-      display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+      display:flex; align-items:center; justify-content:center; margin-bottom:16px;
     }
     .card h3{ color:var(--navy); font-weight:800; font-size:1.15rem; margin-bottom:8px; }
     .card p{ color:var(--ink-soft); font-size:.97rem; margin-bottom:18px; }
@@ -275,8 +309,17 @@
     .price-pill small{
       font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
     }
-    .price-unit{
-      font-size:.82rem; font-weight:700; color:var(--ink-soft);
+    .price-unit{ font-size:.82rem; font-weight:700; color:var(--ink-soft); }
+    .card-cta{
+      margin-top:14px;
+      display:inline-flex; align-items:center; justify-content:space-between; gap:8px;
+      width:100%; padding:10px 14px; border-radius:12px;
+      background:var(--mist); color:var(--navy);
+      font-weight:800; font-size:.9rem; border:1px solid transparent;
+      cursor:pointer; font-family:inherit; transition:.2s ease;
+    }
+    .card:hover .card-cta, .card-cta:hover{
+      background:var(--teal-dark); color:#fff;
     }
     .badge{
       position:absolute; top:18px; right:18px;
@@ -286,9 +329,10 @@
     }
     .pricing-footnote{
       margin-top:28px; text-align:center;
-      color:var(--ink-soft); font-size:.92rem;
+      color:var(--ink-soft); font-size:.94rem;
     }
     .pricing-footnote strong{ color:var(--navy); }
+    .pricing-footnote a{ font-weight:800; text-decoration:underline; text-underline-offset:3px; }
 
     /* ---------- about ---------- */
     .about{ background:var(--mist); }
@@ -345,6 +389,33 @@
     }
     .step:last-child::after{ display:none; }
 
+    /* ---------- FAQ ---------- */
+    .faq{ background:var(--mist); }
+    .faq-list{
+      display:grid; gap:12px; margin-top:34px; max-width:820px;
+    }
+    .faq-item{
+      background:#fff; border:1.5px solid #dfece9; border-radius:16px;
+      overflow:hidden; transition:border-color .2s ease;
+    }
+    .faq-item[open]{ border-color:var(--teal); }
+    .faq-item summary{
+      list-style:none; cursor:pointer; padding:20px 24px;
+      font-weight:800; color:var(--navy); font-size:1.03rem;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .faq-item summary::-webkit-details-marker{ display:none; }
+    .faq-item summary .plus{
+      width:28px; height:28px; border-radius:50%; flex:none;
+      background:var(--teal-ghost); color:var(--teal-dark);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900; font-size:1.1rem; transition:transform .2s ease;
+    }
+    .faq-item[open] summary .plus{ transform:rotate(45deg); }
+    .faq-body{
+      padding:0 24px 20px; color:var(--ink-soft); font-size:.97rem;
+    }
+
     /* ---------- service area banner ---------- */
     .coverage{
       color:#fff;
@@ -369,14 +440,14 @@
     /* ---------- contact ---------- */
     .contact{ background:var(--white); }
     .contact-grid{
-      display:grid; grid-template-columns:.9fr 1.1fr; gap:40px; margin-top:40px;
+      display:grid; grid-template-columns:.88fr 1.12fr; gap:40px; margin-top:40px;
       align-items:start;
     }
-    .info-cards{ display:grid; gap:16px; }
+    .info-cards{ display:grid; gap:14px; }
     .info-card{
       display:flex; gap:16px; align-items:flex-start;
       border:1.5px solid #e4eeec; border-radius:var(--radius);
-      padding:20px 22px; background:#fff; transition:border-color .2s;
+      padding:18px 20px; background:#fff; transition:border-color .2s;
     }
     .info-card:hover{ border-color:var(--teal); }
     .info-card .icon{
@@ -384,32 +455,57 @@
       background:var(--teal-ghost); color:var(--teal-dark);
       display:flex; align-items:center; justify-content:center;
     }
-    .info-card b{ display:block; color:var(--navy); font-size:.82rem;
-      text-transform:uppercase; letter-spacing:.1em; margin-bottom:3px; }
-    .info-card a, .info-card span.val{ font-weight:800; font-size:1.02rem; color:var(--ink); word-break:break-word; }
+    .info-card b{
+      display:block; color:var(--navy); font-size:.8rem;
+      text-transform:uppercase; letter-spacing:.1em; margin-bottom:3px;
+    }
+    .info-card a, .info-card span.val{
+      font-weight:800; font-size:1rem; color:var(--ink); word-break:break-word;
+    }
     .info-card a:hover{ color:var(--teal-dark); }
+    .info-sub{ display:block; font-size:.84rem; color:var(--ink-soft); margin-top:2px; }
 
     form.quote-form{
-      background:var(--mist); border-radius:24px; padding:36px 32px;
-      border:1.5px solid #dcebe8;
+      background:var(--mist); border-radius:24px; padding:34px 30px;
+      border:1.5px solid #dcebe8; transition:box-shadow .3s ease, border-color .3s ease;
+    }
+    form.quote-form.highlighted{
+      border-color:var(--teal);
+      box-shadow:0 0 0 5px var(--teal-ghost);
     }
     .quote-form h3{ color:var(--navy); font-weight:900; font-size:1.3rem; margin-bottom:6px; }
-    .quote-form > p{ color:var(--ink-soft); font-size:.95rem; margin-bottom:22px; }
-    .field{ margin-bottom:16px; }
+    .quote-form > p{ color:var(--ink-soft); font-size:.95rem; margin-bottom:20px; }
+    .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .field{ margin-bottom:15px; }
     .field label{
       display:block; font-weight:800; color:var(--navy);
       font-size:.88rem; margin-bottom:6px;
     }
+    .field label small{ font-weight:600; color:var(--ink-soft); }
     .field input, .field select, .field textarea{
       width:100%; font-family:inherit; font-size:1rem; color:var(--ink);
-      padding:13px 16px; border:1.5px solid #d3e2df; border-radius:12px;
+      padding:12px 15px; border:1.5px solid #d3e2df; border-radius:12px;
       background:#fff; transition:border-color .2s, box-shadow .2s;
     }
     .field input:focus, .field select:focus, .field textarea:focus{
       outline:none; border-color:var(--teal); box-shadow:0 0 0 4px var(--teal-ghost);
     }
-    .field textarea{ resize:vertical; min-height:110px; }
-    .form-note{ font-size:.82rem; color:var(--ink-soft); margin-top:12px; }
+    .field textarea{ resize:vertical; min-height:104px; }
+
+    .form-actions{ display:grid; gap:10px; }
+    .form-note{ font-size:.84rem; color:var(--ink-soft); margin-top:12px; }
+
+    .form-status{
+      display:none; margin-top:16px; padding:18px 20px; border-radius:16px;
+      background:#fff; border:1.5px solid var(--teal);
+    }
+    .form-status.visible{ display:block; }
+    .form-status.error{ border-color:#d9534f; background:#fff7f7; }
+    .form-status h4{ color:var(--navy); font-weight:900; margin-bottom:6px; }
+    .form-status p{ color:var(--ink-soft); font-size:.94rem; margin-bottom:12px; }
+    .form-status p:last-child{ margin-bottom:0; }
+    .status-buttons{ display:flex; flex-wrap:wrap; gap:10px; }
+    .status-buttons .btn{ padding:10px 18px; font-size:.9rem; }
 
     /* ---------- footer ---------- */
     footer{
@@ -440,15 +536,18 @@
       font-size:.85rem;
     }
 
+    /* ---------- sticky mobile bar ---------- */
+    .mobile-bar{ display:none; }
+
     /* ---------- scroll reveal ---------- */
-    html.js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+    html.js .reveal{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
     html.js .reveal.in{ opacity:1; transform:none; }
 
     @media (prefers-reduced-motion: reduce){
       html{ scroll-behavior:auto; }
       .medallion, .spark{ animation:none; }
       html.js .reveal{ opacity:1; transform:none; transition:none; }
-      .card, .btn{ transition:none; }
+      .card, .btn, .hamburger span{ transition:none; }
     }
 
     /* ---------- responsive ---------- */
@@ -458,11 +557,10 @@
       .hero-cta, .hero-chips{ justify-content:center; }
       .medallion-wrap{ margin-top:8px; }
       .services-grid{ grid-template-columns:repeat(2,1fr); }
-      .about-grid{ grid-template-columns:1fr; gap:36px; }
+      .about-grid, .contact-grid{ grid-template-columns:1fr; gap:32px; }
       .steps-grid{ grid-template-columns:1fr; gap:36px; }
       .step::after{ display:none; }
       .areas-grid{ grid-template-columns:1fr; }
-      .contact-grid{ grid-template-columns:1fr; }
       .footer-grid{ grid-template-columns:1fr 1fr; }
       .trust-inner{ grid-template-columns:repeat(2,1fr); gap:18px; }
     }
@@ -472,341 +570,466 @@
         position:absolute; top:100%; left:0; right:0;
         background:#fff; flex-direction:column; align-items:stretch;
         gap:4px; padding:18px 4%;
-        box-shadow:0 24px 40px rgba(18,54,94,.15);
+        box-shadow:0 24px 40px rgba(18,54,94,.16);
         display:none;
       }
+      nav.main-nav.open{ display:flex; }
       nav.main-nav a:not(.btn){ padding:12px 6px; font-size:1.05rem; }
       nav.main-nav .btn{ margin-top:10px; }
-      .nav-toggle:checked ~ nav.main-nav{ display:flex; }
       .hamburger{ display:flex; }
-      .nav-toggle:checked ~ .hamburger span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
-      .nav-toggle:checked ~ .hamburger span:nth-child(2){ opacity:0; }
-      .nav-toggle:checked ~ .hamburger span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
+    }
+
+    @media (max-width: 720px){
+      .mobile-bar{
+        position:fixed; left:0; right:0; bottom:0; z-index:60;
+        display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:8px;
+        padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+        background:rgba(255,255,255,.97); backdrop-filter:blur(8px);
+        border-top:1px solid #d9e7e4;
+        box-shadow:0 -8px 28px rgba(10,35,66,.12);
+      }
+      .mobile-bar a{
+        display:inline-flex; align-items:center; justify-content:center; gap:6px;
+        padding:11px 8px; border-radius:12px; font-weight:800; font-size:.86rem;
+      }
+      .mobile-bar .mb-call{ background:var(--mist); color:var(--navy); }
+      .mobile-bar .mb-wa{ background:var(--wa-green); color:#fff; }
+      .mobile-bar .mb-quote{ background:var(--teal-dark); color:#fff; }
+      footer{ padding-bottom:76px; }
     }
 
     @media (max-width: 640px){
       section{ padding:64px 0; }
-      .hero{ padding:64px 0 80px; }
-      .services-grid{ grid-template-columns:1fr; }
-      .trust-inner{ grid-template-columns:1fr; }
+      .hero{ padding:58px 0 74px; }
+      .services-grid, .trust-inner, .field-row{ grid-template-columns:1fr; }
       .footer-grid{ grid-template-columns:1fr; gap:30px; }
-      .why-card{ padding:32px 26px; }
-      form.quote-form{ padding:28px 22px; }
+      .why-card{ padding:30px 22px; }
+      form.quote-form{ padding:26px 20px; }
     }
   </style>
 </head>
 
 <body>
-  <script>document.documentElement.classList.add('js');</script>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ================= HEADER ================= -->
   <header id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Williams Family Cleaning — home">
-        <span class="logo-mark" role="img" aria-label="Williams Family Cleaning logo"></span>
+        <span class="logo-mark" aria-hidden="true"></span>
         <span class="brand-name">Williams Family Cleaning
           <small>Bathroom Specialists</small>
         </span>
       </a>
 
-      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu" />
-      <label class="hamburger" for="nav-toggle" aria-hidden="true">
+      <button type="button" class="hamburger" id="navBtn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
-      </label>
+      </button>
 
-      <nav class="main-nav">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
         <a href="#services">Services &amp; prices</a>
         <a href="#about">About</a>
         <a href="#how">How it works</a>
-        <a href="#areas">Areas covered</a>
+        <a href="#faq">FAQ</a>
+        <a href="#areas">Areas</a>
         <a href="#contact" class="btn btn-teal">Get a free quote</a>
       </nav>
     </div>
   </header>
 
-  <!-- ================= HERO ================= -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Eastbourne &amp; surrounding areas</span>
-        <h1>Brilliant bathrooms. <em>Happier homes.</em></h1>
-        <p>
-          We're the Williams family — Eastbourne bathroom and limescale specialists
-          who treat every home like our own. Reliable, friendly and spotless,
-          every single visit.
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Eastbourne &amp; surrounding areas</span>
+          <h1>Brilliant bathrooms. <em>Happier homes.</em></h1>
+          <p>
+            We're the Williams family — Eastbourne bathroom and limescale specialists
+            who treat every home like our own. Reliable, friendly and spotless,
+            every single visit.
+          </p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-teal">
+              Get a free quote
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="https://wa.me/447512763201?text=Hi%20Williams%20Family%20Cleaning%2C%20I%27d%20like%20a%20free%20quote%20please." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              WhatsApp us
+            </a>
+            <a href="tel:+447512763201" class="btn btn-ghost">Call 07512 763201</a>
+          </div>
+          <div class="hero-chips">
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Family-run &amp; local
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              100% bleach-free
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Limescale &amp; grout specialists
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Same friendly faces every visit
+            </span>
+          </div>
+        </div>
+
+        <div class="medallion-wrap">
+          <div class="medallion">
+            <span class="logo-mark" role="img" aria-label="Williams Family Cleaning logo"></span>
+            <svg class="spark s1" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+            <svg class="spark s2" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+            <svg class="spark s3" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST BAR ================= -->
+    <div class="trust">
+      <div class="container trust-inner">
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Family-run &amp; trusted</div>
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Hard-water descaling pros</div>
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Free, no-obligation quotes</div>
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> 100% satisfaction promise</div>
+      </div>
+    </div>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services" id="services">
+      <div class="container">
+        <span class="eyebrow">Services &amp; guide prices</span>
+        <h2>Cleaning done the family way</h2>
+        <p class="section-lead">Clear, honest starting prices with all 100% bleach-free products and equipment included. Tap any service to pre-fill your free quote.</p>
+
+        <div class="services-grid">
+          <article class="card featured reveal">
+            <span class="badge">Our specialty</span>
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 10 6 14a6 6 0 0012 0c0-4-6-11.3-6-11.3z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg></div>
+            <h3>Bathroom deep cleans &amp; limescale</h3>
+            <p>Stubborn Eastbourne limescale, grout, glass and chrome — we deep-clean and descale every corner until your bathroom sparkles.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £45</span>
+              <span class="price-unit">per bathroom</span>
+            </div>
+            <button type="button" class="card-cta" data-service="Bathroom deep clean &amp; limescale removal (from £45)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></div>
+            <h3>Regular maintenance care</h3>
+            <p>Weekly or fortnightly visits tailored to you — keeping bathrooms, kitchens and living spaces fresh, hygienic and limescale-free.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £16/hr</span>
+              <span class="price-unit">2-hr minimum</span>
+            </div>
+            <button type="button" class="card-cta" data-service="Regular maintenance care (from £16/hr)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></div>
+            <h3>One-off deep cleans</h3>
+            <p>A top-to-bottom reset for when your home needs some extra love — ideal before guests arrive or after busy periods.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £120</span>
+              <span class="price-unit">full property</span>
+            </div>
+            <button type="button" class="card-cta" data-service="One-off deep clean (from £120)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
+            <h3>End of tenancy cleaning</h3>
+            <p>Moving out or moving in? We hand homes back spotless and inspection-ready, working to a detailed checklist.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £140</span>
+              <span class="price-unit">1-bed flat+</span>
+            </div>
+            <button type="button" class="card-cta" data-service="End of tenancy clean (from £140)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v6H4z"/><path d="M6 9v4h12V9"/><path d="M4 13h16v8H4z"/><path d="M10 17h4"/></svg></div>
+            <h3>Kitchen &amp; appliance cleaning</h3>
+            <p>Grease, cooker grime and extractor hoods tackled head-on, leaving your kitchen fresh, sanitary and shining.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £45</span>
+              <span class="price-unit">oven / kitchen</span>
+            </div>
+            <button type="button" class="card-cta" data-service="Kitchen &amp; appliance clean (from £45)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></div>
+            <h3>Glass, mirrors &amp; shower screens</h3>
+            <p>Streak-free interior glass, mirrors, shower screens and splashbacks, descaled and polished to crystal clarity.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £25</span>
+              <span class="price-unit">express refresh</span>
+            </div>
+            <button type="button" class="card-cta" data-service="Glass, mirrors &amp; shower screens (from £25)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          <strong>Guide prices only:</strong> Final quotes depend on room size, number of bathrooms, and limescale buildup —
+          <a href="https://wa.me/447512763201?text=Hi%2C%20here%20is%20a%20photo%20for%20a%20cleaning%20quote%3A" target="_blank" rel="noopener noreferrer">WhatsApp a quick photo</a>
+          or <a href="sms:+447512763201">text us</a> for an exact fixed price.
         </p>
-        <div class="hero-cta">
-          <a href="#contact" class="btn btn-teal">
-            Get a free quote
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a href="tel:07512763201" class="btn btn-ghost">Call 07512 763201</a>
-        </div>
-        <div class="hero-chips">
-          <span class="chip">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            Family-run &amp; local
-          </span>
-          <span class="chip">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            Limescale &amp; grout specialists
-          </span>
-          <span class="chip">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            Same friendly faces every visit
-          </span>
-        </div>
       </div>
+    </section>
 
-      <div class="medallion-wrap">
-        <div class="medallion">
-          <span class="logo-mark" role="img" aria-label="Williams Family Cleaning logo"></span>
-          <svg class="spark s1" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
-          <svg class="spark s2" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
-          <svg class="spark s3" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+    <!-- ================= ABOUT ================= -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">About us</span>
+          <h2>A family business, through and through</h2>
+          <p>
+            We're the <strong>Williams family</strong>, based right here in Eastbourne. With
+            hands-on experience in full-time domestic cleaning—from deep-cleaning bathrooms
+            and appliances to tackling stubborn East Sussex limescale—we built this business
+            on simple, honest standards.
+          </p>
+          <p>
+            Coming from a family background rooted in care and practical graft, we know how
+            important it is to be respectful, dependable, and thorough when you're invited
+            into someone's home.
+          </p>
+          <p>
+            <strong>Turn up on time. Work hard. Be friendly.</strong> Or as we like to say around
+            here: <em>“I come, I clean, I leave.”</em> No fuss, no mess—just a bathroom or
+            home that feels genuinely fresh and spotless.
+          </p>
         </div>
+
+        <aside class="why-card reveal">
+          <h3>Why Eastbourne homes choose us</h3>
+          <ul>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% bleach-free, surface-safe products &amp; kit</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Clear, honest quotes with no hidden fees</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>The same friendly faces every visit</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% satisfaction promise</li>
+          </ul>
+        </aside>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= TRUST BAR ================= -->
-  <div class="trust">
-    <div class="container trust-inner">
-      <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Family-run &amp; trusted</div>
-      <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Hard-water descaling pros</div>
-      <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Free, no-obligation quotes</div>
-      <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> 100% satisfaction promise</div>
-    </div>
-  </div>
-
-  <!-- ================= SERVICES ================= -->
-  <section class="services" id="services">
-    <div class="container">
-      <span class="eyebrow">Services &amp; guide prices</span>
-      <h2>Cleaning done the family way</h2>
-      <p class="section-lead">Clear, honest starting prices with all specialist products and equipment included. Every job gets a confirmed quote before we begin.</p>
-
-      <div class="services-grid">
-        <div class="card reveal">
-          <span class="badge">Our specialty</span>
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 10 6 14a6 6 0 0012 0c0-4-6-11.3-6-11.3z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg></div>
-          <h3>Bathroom deep cleans &amp; limescale</h3>
-          <p>Stubborn Eastbourne limescale, grout, glass and chrome — we deep-clean and descale every corner until your bathroom sparkles.</p>
-          <div class="price-row">
-            <span class="price-pill"><small>From</small> £45</span>
-            <span class="price-unit">per bathroom</span>
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="steps" id="how">
+      <div class="container">
+        <span class="eyebrow">How it works</span>
+        <h2>From first hello to sparkling clean</h2>
+        <div class="steps-grid">
+          <div class="step reveal">
+            <div class="num">1</div>
+            <h3>Say hello</h3>
+            <p>Call, WhatsApp, text <strong>07512 763201</strong> or send the form below — tell us about your bathroom or home.</p>
           </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></div>
-          <h3>Regular maintenance care</h3>
-          <p>Weekly or fortnightly visits tailored to you — keeping bathrooms, kitchens and living spaces fresh, hygienic and limescale-free.</p>
-          <div class="price-row">
-            <span class="price-pill"><small>From</small> £16/hr</span>
-            <span class="price-unit">2-hr minimum</span>
+          <div class="step reveal">
+            <div class="num">2</div>
+            <h3>Get your free quote</h3>
+            <p>A clear, honest price with no hidden extras — and a day and time that works for you.</p>
           </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></div>
-          <h3>One-off deep cleans</h3>
-          <p>A top-to-bottom reset for when your home needs some extra love — ideal before guests arrive or after busy periods.</p>
-          <div class="price-row">
-            <span class="price-pill"><small>From</small> £120</span>
-            <span class="price-unit">full property</span>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
-          <h3>End of tenancy cleaning</h3>
-          <p>Moving out or moving in? We hand homes back spotless and inspection-ready, working to a detailed checklist.</p>
-          <div class="price-row">
-            <span class="price-pill"><small>From</small> £140</span>
-            <span class="price-unit">1-bed flat+</span>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v6H4z"/><path d="M6 9v4h12V9"/><path d="M4 13h16v8H4z"/><path d="M10 17h4"/></svg></div>
-          <h3>Kitchen &amp; appliance cleaning</h3>
-          <p>Grease, cooker grime and extractor hoods tackled head-on, leaving your kitchen fresh, sanitary and shining.</p>
-          <div class="price-row">
-            <span class="price-pill"><small>From</small> £45</span>
-            <span class="price-unit">oven / kitchen</span>
-          </div>
-        </div>
-
-        <div class="card reveal">
-          <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></div>
-          <h3>Glass, mirrors &amp; shower screens</h3>
-          <p>Streak-free interior glass, mirrors, shower screens and splashbacks, descaled and polished to crystal clarity.</p>
-          <div class="price-row">
-            <span class="price-pill"><small>From</small> £25</span>
-            <span class="price-unit">express refresh</span>
+          <div class="step reveal">
+            <div class="num">3</div>
+            <h3>Relax — we've got this</h3>
+            <p>We arrive on time with everything we need, and we only leave when you're delighted.</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <p class="pricing-footnote">
-        <strong>Guide prices only:</strong> Final quotes depend on room size, number of bathrooms, and limescale buildup — message or text a quick photo for an exact fixed price.
-      </p>
-    </div>
-  </section>
+    <!-- ================= FAQ ================= -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <span class="eyebrow">Quick answers</span>
+        <h2>Common questions before you book</h2>
+        <p class="section-lead">Everything you might want to check before inviting us into your home.</p>
 
-  <!-- ================= ABOUT ================= -->
-  <section class="about" id="about">
-    <div class="container about-grid">
-      <div class="reveal">
-        <span class="eyebrow">About us</span>
-        <h2>A family business, through and through</h2>
-        <p>
-          We're the <strong>Williams family</strong>, based right here in Eastbourne. With
-          hands-on experience in full-time domestic cleaning—from deep-cleaning bathrooms
-          and appliances to tackling stubborn East Sussex limescale—we built this business
-          on simple, honest standards.
-        </p>
-        <p>
-          Coming from a family background rooted in care and practical graft, we know how
-          important it is to be respectful, dependable, and thorough when you're invited
-          into someone's home.
-        </p>
-        <p>
-          <strong>Turn up on time. Work hard. Be friendly.</strong> Or as we like to say around
-          here: <em>“I come, I clean, I leave.”</em> No fuss, no mess—just a bathroom or
-          home that feels genuinely fresh and spotless.
-        </p>
-      </div>
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>Do I need to supply any cleaning products or equipment? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">No — we bring everything we need, including 100% bleach-free, surface-safe products, specialist descalers, microfibre cloths, and equipment. If you have a specific product you prefer us to use on natural stone or delicate surfaces, just let us know.</div>
+          </details>
 
-      <aside class="why-card reveal">
-        <h3>Why Eastbourne homes choose us</h3>
-        <ul>
-          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
-          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Clear, honest quotes with no hidden fees</li>
-          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Surface-safe products &amp; full equipment brought</li>
-          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>The same friendly faces every visit</li>
-          <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% satisfaction promise</li>
-        </ul>
-      </aside>
-    </div>
-  </section>
+          <details class="faq-item reveal">
+            <summary>What is included in a bathroom deep clean? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Full descaling of shower screens, taps, shower heads and bath fittings, deep grout and tile scrubbing, toilet sanitising, sink and vanity detailing, extractor grilles, mirrors, skirting boards, and floor mopping.</div>
+          </details>
 
-  <!-- ================= HOW IT WORKS ================= -->
-  <section class="steps" id="how">
-    <div class="container">
-      <span class="eyebrow">How it works</span>
-      <h2>From first hello to sparkling clean</h2>
-      <div class="steps-grid">
-        <div class="step reveal">
-          <div class="num">1</div>
-          <h3>Say hello</h3>
-          <p>Call, text <strong>07512 763201</strong> or send the form below — tell us about your bathroom or home.</p>
-        </div>
-        <div class="step reveal">
-          <div class="num">2</div>
-          <h3>Get your free quote</h3>
-          <p>A clear, honest price with no hidden extras — and a day and time that works for you.</p>
-        </div>
-        <div class="step reveal">
-          <div class="num">3</div>
-          <h3>Relax — we've got this</h3>
-          <p>We arrive on time with everything we need, and we only leave when you're delighted.</p>
+          <details class="faq-item reveal">
+            <summary>How do I get an exact fixed quote? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Just text or WhatsApp a couple of quick photos of your bathroom or rooms to <strong>07512 763201</strong>, or use the quote form below. We'll confirm a clear price before any work starts.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Do I need to be home while you clean? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Not at all — whichever you prefer. Many regular customers are out at work and arrange key access, while others prefer to be home when we arrive.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Are regular cleans tied into a contract? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">No long-term contracts. You can pause, reschedule, or adjust your weekly or fortnightly visits whenever life gets busy — just give us reasonable notice.</div>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= AREAS COVERED ================= -->
-  <section class="coverage" id="areas">
-    <div class="container">
-      <span class="eyebrow">Local coverage</span>
-      <h2>Proudly serving Eastbourne &amp; nearby areas</h2>
-      <p class="section-lead">Based in Eastbourne, we cover residential homes, flats and rental properties across town and surrounding East Sussex villages.</p>
+    <!-- ================= AREAS COVERED ================= -->
+    <section class="coverage" id="areas">
+      <div class="container">
+        <span class="eyebrow">Local coverage</span>
+        <h2>Proudly serving Eastbourne &amp; nearby areas</h2>
+        <p class="section-lead">Based in Eastbourne, we cover residential homes, flats and rental properties across town and surrounding East Sussex villages.</p>
 
-      <div class="areas-grid">
-        <div class="area-card reveal">
-          <h3>Eastbourne Neighbourhoods</h3>
-          <p>Hampden Park, Old Town, Meads, Sovereign Harbour, Langney, Willingdon, Polegate &amp; Stone Cross.</p>
-        </div>
-        <div class="area-card reveal">
-          <h3>Surrounding Villages</h3>
-          <p>Pevensey, Pevensey Bay, Westham, Hailsham, East Dean, Friston &amp; Jevington.</p>
-        </div>
-        <div class="area-card reveal">
-          <h3>Flexible Booking Options</h3>
-          <p>Available for one-off deep cleans, pre-tenancy resets, or regular weekly &amp; fortnightly care.</p>
+        <div class="areas-grid">
+          <div class="area-card reveal">
+            <h3>Eastbourne Neighbourhoods</h3>
+            <p>Hampden Park, Old Town, Meads, Sovereign Harbour, Langney, Willingdon, Polegate &amp; Stone Cross.</p>
+          </div>
+          <div class="area-card reveal">
+            <h3>Surrounding Villages</h3>
+            <p>Pevensey, Pevensey Bay, Westham, Hailsham, East Dean, Friston &amp; Jevington.</p>
+          </div>
+          <div class="area-card reveal">
+            <h3>Flexible Booking Options</h3>
+            <p>Available for one-off deep cleans, pre-tenancy resets, or regular weekly &amp; fortnightly care.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <span class="eyebrow">Get in touch</span>
-      <h2>Get your free quote</h2>
-      <p class="section-lead">Tell us a little about your bathroom or home and what you need — we'll come back to you the same day.</p>
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Get your free quote</h2>
+        <p class="section-lead">Tell us a little about your bathroom or home and what you need — we'll come back to you the same day.</p>
 
-      <div class="contact-grid">
-        <div class="info-cards">
-          <div class="info-card reveal">
-            <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.9 2.2z"/></svg></div>
-            <div><b>Call or text</b><a href="tel:07512763201">07512 763201</a></div>
+        <div class="contact-grid">
+          <div class="info-cards">
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.9 2.2z"/></svg></div>
+              <div>
+                <b>Call or text</b>
+                <a href="tel:+447512763201">07512 763201</a>
+                <span class="info-sub"><a href="sms:+447512763201">Send an SMS</a> for quick photo quotes</span>
+              </div>
+            </div>
+
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+              <div>
+                <b>WhatsApp</b>
+                <a href="https://wa.me/447512763201?text=Hi%20Williams%20Family%20Cleaning%2C%20I%27d%20like%20a%20quote%20please." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+                <span class="info-sub">Fastest way to send bathroom photos</span>
+              </div>
+            </div>
+
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg></div>
+              <div>
+                <b>Email us</b>
+                <a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+              <div>
+                <b>Opening hours</b>
+                <span class="val">Mon–Sat, 8am–6pm</span>
+              </div>
+            </div>
+
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <b>Where we work</b>
+                <span class="val">Eastbourne &amp; surrounding areas</span>
+              </div>
+            </div>
           </div>
-          <div class="info-card reveal">
-            <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg></div>
-            <div><b>Email us</b><a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a></div>
-          </div>
-          <div class="info-card reveal">
-            <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
-            <div><b>Opening hours</b><span class="val">Mon–Sat, 8am–6pm</span></div>
-          </div>
-          <div class="info-card reveal">
-            <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div><b>Where we work</b><span class="val">Eastbourne &amp; surrounding areas</span></div>
-          </div>
+
+          <form class="quote-form reveal" id="quoteForm" action="https://formspree.io/f/mqpqrleg" method="POST" novalidate>
+            <h3>Request a free quote</h3>
+            <p>Fill this in and we'll reply — usually the same day.</p>
+
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="e.g. Alex Taylor" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-phone">Phone number <small>(or email)</small></label>
+                <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="e.g. 07512 345678" />
+              </div>
+              <div class="field">
+                <label for="f-email">Email address <small>(optional)</small></label>
+                <input type="email" id="f-email" name="email" autocomplete="email" placeholder="e.g. alex@example.com" />
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="f-service">What do you need?</label>
+                <select id="f-service" name="service" required>
+                  <option value="" disabled selected>Choose a service…</option>
+                  <option value="Bathroom deep clean &amp; limescale removal (from £45)">Bathroom deep clean &amp; limescale removal (from £45)</option>
+                  <option value="Regular maintenance care (from £16/hr)">Regular maintenance care (from £16/hr)</option>
+                  <option value="One-off deep clean (from £120)">One-off deep clean (from £120)</option>
+                  <option value="End of tenancy clean (from £140)">End of tenancy clean (from £140)</option>
+                  <option value="Kitchen &amp; appliance clean (from £45)">Kitchen &amp; appliance clean (from £45)</option>
+                  <option value="Glass, mirrors &amp; shower screens (from £25)">Glass, mirrors &amp; shower screens (from £25)</option>
+                  <option value="Something else">Something else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-area">Your area / postcode</label>
+                <input type="text" id="f-area" name="area" autocomplete="address-level2" placeholder="e.g. Meads, BN20" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-msg">Tell us about your home</label>
+              <textarea id="f-msg" name="message" placeholder="How many bathrooms, any stubborn limescale areas, and whether you'd like a one-off or regular visit…"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-teal" id="submitBtn" style="width:100%;">
+                Send my request
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+              </button>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+            <p class="form-note">Want to include a photo? Message us on <a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong></a> or text <strong>07512 763201</strong>.</p>
+          </form>
         </div>
-
-        <form class="quote-form reveal" id="quoteForm">
-          <h3>Request a callback</h3>
-          <p>Fill this in and we'll be in touch — usually the same day.</p>
-
-          <div class="field">
-            <label for="f-name">Your name</label>
-            <input type="text" id="f-name" name="name" placeholder="e.g. Alex Taylor" required />
-          </div>
-          <div class="field">
-            <label for="f-contact">Phone or email</label>
-            <input type="text" id="f-contact" name="contact" placeholder="How should we reach you?" required />
-          </div>
-          <div class="field">
-            <label for="f-service">What do you need?</label>
-            <select id="f-service" name="service" required>
-              <option value="" disabled selected>Choose a service…</option>
-              <option>Bathroom deep clean &amp; limescale removal (from £45)</option>
-              <option>Regular maintenance care (from £16/hr)</option>
-              <option>One-off deep clean (from £120)</option>
-              <option>End of tenancy clean (from £140)</option>
-              <option>Kitchen &amp; appliance clean (from £45)</option>
-              <option>Glass, mirrors &amp; shower screens (from £25)</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-msg">Tell us about your home</label>
-            <textarea id="f-msg" name="message" placeholder="Your area in Eastbourne, how many bathrooms, and whether you'd like a one-off or regular visit…"></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-teal" style="width:100%;">
-            Send my request
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
-          </button>
-          <p class="form-note">This opens your email app with everything filled in — or call/text <strong>07512 763201</strong> directly.</p>
-        </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- ================= FOOTER ================= -->
   <footer>
@@ -814,13 +1037,13 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <span class="logo-mark" role="img" aria-label="Williams Family Cleaning logo"></span>
+            <span class="logo-mark" aria-hidden="true"></span>
             <div>
               <b>Williams Family Cleaning</b>
               <small>Bathroom Specialists</small>
             </div>
           </div>
-          <p class="blurb">A family-run cleaning company in Eastbourne you can rely on. Brilliant bathrooms, happier homes.</p>
+          <p class="blurb">A family-run, 100% bleach-free cleaning company in Eastbourne you can rely on. Brilliant bathrooms, happier homes.</p>
         </div>
 
         <div>
@@ -829,6 +1052,7 @@
             <li><a href="#services">Services &amp; prices</a></li>
             <li><a href="#about">About us</a></li>
             <li><a href="#how">How it works</a></li>
+            <li><a href="#faq">Common questions</a></li>
             <li><a href="#areas">Areas covered</a></li>
             <li><a href="#contact">Get a free quote</a></li>
           </ul>
@@ -837,7 +1061,8 @@
         <div>
           <h4>Get in touch</h4>
           <ul>
-            <li><a href="tel:07512763201">07512 763201</a></li>
+            <li><a href="tel:+447512763201">07512 763201</a></li>
+            <li><a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
             <li><a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a></li>
             <li>Eastbourne &amp; surrounding areas</li>
           </ul>
@@ -846,41 +1071,167 @@
 
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> Lee Williams. All rights reserved.</span>
-        <span>Bathroom &amp; Limescale Specialists · Eastbourne</span>
+        <span>Bathroom &amp; Limescale Specialists · 100% Bleach-Free · Eastbourne</span>
       </div>
     </div>
   </footer>
 
+  <!-- ================= MOBILE STICKY BAR ================= -->
+  <div class="mobile-bar" aria-label="Quick contact actions">
+    <a href="tel:+447512763201" class="mb-call">Call</a>
+    <a href="https://wa.me/447512763201?text=Hi%20Williams%20Family%20Cleaning%2C%20I%27d%20like%20a%20free%20quote%20please." target="_blank" rel="noopener noreferrer" class="mb-wa">WhatsApp</a>
+    <a href="#contact" class="mb-quote">Free quote</a>
+  </div>
+
   <script>
+    document.documentElement.classList.add('js');
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Sticky header shadow
     const header = document.querySelector('header');
     addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
-    const navToggle = document.getElementById('nav-toggle');
-    document.querySelectorAll('nav.main-nav a').forEach(a =>
-      a.addEventListener('click', () => navToggle.checked = false)
-    );
+    // Accessible mobile menu
+    const navBtn = document.getElementById('navBtn');
+    const mainNav = document.getElementById('main-nav');
+    function setMenu(open) {
+      mainNav.classList.toggle('open', open);
+      navBtn.setAttribute('aria-expanded', String(open));
+    }
+    navBtn.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', e => {
+      if (mainNav.classList.contains('open') && !header.contains(e.target)) setMenu(false);
+    });
 
+    // Scroll reveal
     const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+    // Service card -> prefill quote form & scroll
+    const quoteForm = document.getElementById('quoteForm');
+    const serviceSelect = document.getElementById('f-service');
+    document.querySelectorAll('.card-cta[data-service]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-service');
+        for (const opt of serviceSelect.options) {
+          if (opt.value === val || opt.text === val) {
+            serviceSelect.value = opt.value;
+            break;
+          }
+        }
+        quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        quoteForm.classList.add('highlighted');
+        setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
+        setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 450);
+      });
+    });
+
+    // Formspree submission with WhatsApp/email fallback if offline
+    const FORM_ENDPOINT = 'https://formspree.io/f/mqpqrleg';
     const CONTACT_EMAIL = 'williamsfamilycleaners@gmail.com';
-    document.getElementById('quoteForm').addEventListener('submit', function (ev) {
+    const WHATSAPP_NUMBER = '447512763201';
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnDefault = submitBtn.innerHTML;
+
+    function showStatus(html, isError = false) {
+      formStatus.innerHTML = html;
+      formStatus.className = 'form-status visible' + (isError ? ' error' : '');
+    }
+
+    function actionButtonsHtml(service, summary) {
+      const waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Williams Family Cleaning,\n\n' + summary);
+      const mailHref = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Quote request — ' + service) + '&body=' + encodeURIComponent(summary);
+      return (
+        '<div class="status-buttons">' +
+          '<a class="btn btn-wa" href="' + waHref + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>' +
+          '<a class="btn btn-teal" href="' + mailHref + '">Open Email App</a>' +
+          '<button type="button" class="btn btn-outline" id="copySummaryBtn">Copy Details</button>' +
+        '</div>'
+      );
+    }
+
+    quoteForm.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const f = ev.target;
-      const subject = 'Quote request — ' + (f.service.value || 'Website enquiry');
-      const body =
-        'Name: ' + f.name.value + '\n' +
-        'Contact: ' + f.contact.value + '\n' +
-        'Service: ' + f.service.value + '\n\n' +
-        'About my home:\n' + (f.message.value || '(not specified)');
-      window.location.href = 'mailto:' + CONTACT_EMAIL +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
+      const name = quoteForm.name.value.trim();
+      const phone = quoteForm.phone.value.trim();
+      const email = quoteForm.email.value.trim();
+      const service = quoteForm.service.value;
+      const area = quoteForm.area.value.trim();
+      const message = quoteForm.message.value.trim();
+
+      if (!name) {
+        showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true);
+        quoteForm.name.focus();
+        return;
+      }
+      if (!phone && !email) {
+        showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true);
+        quoteForm.phone.focus();
+        return;
+      }
+      if (!service) {
+        showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true);
+        quoteForm.service.focus();
+        return;
+      }
+
+      const payload = {
+        name,
+        phone: phone || '(not provided)',
+        service,
+        area: area || '(not provided)',
+        message: message || '(not provided)',
+        _subject: 'Quote request — ' + service
+      };
+      if (email) payload.email = email;
+
+      const summary =
+        'Name: ' + name + '\n' +
+        (phone ? 'Phone: ' + phone + '\n' : '') +
+        (email ? 'Email: ' + email + '\n' : '') +
+        'Service: ' + service + '\n' +
+        (area ? 'Area: ' + area + '\n' : '') +
+        '\nDetails:\n' + (message || '(not specified)');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Request failed');
+        quoteForm.reset();
+        const safeName = name.replace(/[<>&"]/g, '');
+        showStatus('<h4>Request sent — thank you, ' + safeName + '!</h4><p>We’ve received your details and will be in touch today. Need to send a bathroom photo too? Message us on WhatsApp anytime.</p>');
+      } catch {
+        showStatus('<h4>Could not send automatically</h4><p>Please send your request in one tap using WhatsApp or your email app below:</p>' + actionButtonsHtml(service, summary), true);
+        const copyBtn = document.getElementById('copySummaryBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(summary);
+              copyBtn.textContent = 'Copied!';
+            } catch {
+              copyBtn.textContent = 'Copy manually';
+            }
+          });
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitBtnDefault;
+      }
     });
   </script>
 </body>
 </html>
+```
