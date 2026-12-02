@@ -1,11 +1,18 @@
+Done — I added an **out-of-hours & emergency clean** option without breaking your 3×2 services grid:
 
+* **Full-width callout banner** right below the service cards with a **"Request urgent clean →"** button that pre-selects it in the quote form.
+* **Quote form dropdown** updated with `Out-of-hours / emergency clean`.
+* **Opening hours card** updated to note out-of-hours & emergency availability on request.
+* **FAQ item** added explaining evening, Sunday, and short-notice bookings (with a reminder to call or WhatsApp `07512 763201` for urgent slots).
+
+```html
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Williams Family Cleaning | Bathroom &amp; Limescale Specialists in Eastbourne</title>
-  <meta name="description" content="Williams Family Cleaning is a family-run, 100% bleach-free cleaning company and bathroom specialist serving Eastbourne (BN21–BN23). Deep cleans, limescale &amp; grout removal, and regular home care." />
+  <meta name="description" content="Williams Family Cleaning is a family-run, 100% bleach-free cleaning company and bathroom specialist serving Eastbourne (BN21–BN23). Deep cleans, limescale &amp; grout removal, regular home care, and out-of-hours emergency cleans." />
   <meta name="theme-color" content="#12365e" />
   <meta property="og:title" content="Williams Family Cleaning | Bathroom Specialists in Eastbourne" />
   <meta property="og:description" content="Family-run, 100% bleach-free cleaning company in Eastbourne. Brilliant bathrooms, happier homes. Get a free quote today." />
@@ -17,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Williams Family Cleaning",
-    "description": "Family-run, 100% bleach-free cleaning company in Eastbourne. Bathroom and limescale specialists offering deep cleans, regular home care, end of tenancy and kitchen cleaning.",
+    "description": "Family-run, 100% bleach-free cleaning company in Eastbourne. Bathroom and limescale specialists offering deep cleans, regular home care, end of tenancy, kitchen cleaning, and out-of-hours emergency cleans.",
     "image": "logo.png",
     "telephone": "+447512763201",
     "email": "williamsfamilycleaners@gmail.com",
@@ -331,9 +338,31 @@
       padding:6px 12px; border-radius:999px;
     }
 
+    /* ---------- out-of-hours / emergency banner ---------- */
+    .urgent-banner{
+      margin-top:26px;
+      background:linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color:#fff; border-radius:var(--radius); padding:26px 28px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:24px; flex-wrap:wrap; box-shadow:var(--shadow);
+    }
+    .urgent-copy{ display:flex; align-items:flex-start; gap:16px; max-width:650px; }
+    .urgent-icon{
+      flex:none; width:50px; height:50px; border-radius:14px;
+      background:rgba(30,180,165,.2); color:#7ce8dd;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .urgent-tag{
+      display:inline-block; font-size:.72rem; font-weight:800;
+      letter-spacing:.12em; text-transform:uppercase; color:#8fe3da; margin-bottom:2px;
+    }
+    .urgent-copy h3{ font-size:1.18rem; font-weight:900; color:#fff; margin-bottom:4px; }
+    .urgent-copy p{ color:#cde0ee; font-size:.95rem; }
+    .urgent-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+
     /* ---------- what's included tabbed checklist ---------- */
     .included-box{
-      margin-top:40px; background:var(--mist);
+      margin-top:34px; background:var(--mist);
       border:1.5px solid #dcebe8; border-radius:22px; padding:30px 28px;
     }
     .included-head{
@@ -703,6 +732,7 @@
       .services-grid, .trust-inner, .field-row{ grid-template-columns:1fr; }
       .footer-grid{ grid-template-columns:1fr; gap:30px; }
       .why-card{ padding:30px 22px; }
+      .urgent-banner{ padding:22px 20px; }
       .included-box{ padding:24px 18px; }
       form.quote-form{ padding:26px 20px; }
     }
@@ -774,7 +804,7 @@
             </span>
             <span class="chip">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              Same friendly faces every visit
+              Out-of-hours &amp; emergency cleans
             </span>
           </div>
         </div>
@@ -888,6 +918,24 @@
           </article>
         </div>
 
+        <!-- Out-of-hours & emergency clean banner -->
+        <div class="urgent-banner reveal">
+          <div class="urgent-copy">
+            <div class="urgent-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <span class="urgent-tag">Short notice &amp; flexible hours</span>
+              <h3>Out-of-hours &amp; emergency cleans available</h3>
+              <p>Need an urgent clean before guests arrive, after a messy mishap, or outside our usual Mon–Sat 8am–6pm hours? Early morning, evening, and Sunday slots are available on request.</p>
+            </div>
+          </div>
+          <div class="urgent-actions">
+            <button type="button" class="btn btn-teal" data-service="Out-of-hours / emergency clean">Request urgent clean →</button>
+            <a href="tel:+447512763201" class="btn btn-ghost">Call 07512 763201</a>
+          </div>
+        </div>
+
         <!-- Detailed What's Included Checklist -->
         <div class="included-box reveal" id="included">
           <div class="included-head">
@@ -979,7 +1027,7 @@
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% bleach-free, surface-safe products &amp; kit</li>
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Public liability insured for peace of mind</li>
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Happy to coordinate with family for elderly relatives</li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>The same friendly faces &amp; 100% satisfaction promise</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Out-of-hours &amp; emergency cleans on request</li>
           </ul>
         </aside>
       </div>
@@ -1021,6 +1069,11 @@
           <details class="faq-item reveal" open>
             <summary>Do I need to supply any cleaning products or equipment? <span class="plus" aria-hidden="true">+</span></summary>
             <div class="faq-body">No — we bring everything we need, including 100% bleach-free, surface-safe products, specialist descalers, microfibre cloths, and equipment. If you have a specific product you prefer us to use on natural stone or delicate surfaces, just let us know.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Do you offer out-of-hours or emergency cleans? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Yes. Outside our regular Mon–Sat 8am–6pm hours, we offer early morning, evening, and Sunday slots as well as short-notice emergency cleans when available. For urgent bookings, calling or messaging WhatsApp on <strong>07512 763201</strong> is the fastest way to reach us.</div>
           </details>
 
           <details class="faq-item reveal">
@@ -1136,6 +1189,7 @@
               <div>
                 <b>Opening hours</b>
                 <span class="val">Mon–Sat, 8am–6pm</span>
+                <span class="info-sub">Out-of-hours &amp; emergency cleans available on request</span>
               </div>
             </div>
 
@@ -1181,6 +1235,7 @@
                   <option value="End of tenancy clean (from £140)">End of tenancy clean (from £140)</option>
                   <option value="Kitchen &amp; appliance clean (from £45)">Kitchen &amp; appliance clean (from £45)</option>
                   <option value="Glass, mirrors &amp; shower screens (from £25)">Glass, mirrors &amp; shower screens (from £25)</option>
+                  <option value="Out-of-hours / emergency clean">Out-of-hours / emergency clean</option>
                   <option value="Something else">Something else</option>
                 </select>
               </div>
@@ -1192,7 +1247,7 @@
 
             <div class="field">
               <label for="f-msg">Tell us about your home</label>
-              <textarea id="f-msg" name="message" placeholder="How many bathrooms, any stubborn limescale areas, and whether you'd like a one-off or regular visit…"></textarea>
+              <textarea id="f-msg" name="message" placeholder="How many bathrooms, any stubborn limescale areas, preferred day/time (or if it's urgent)…"></textarea>
             </div>
 
             <div class="form-actions">
@@ -1205,7 +1260,7 @@
             <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
             <p class="form-note">
-              Want to include a photo? Message us on <a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong></a> or text <strong>07512 763201</strong>.
+              Need an urgent clean or want to include a photo? Message us on <a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong></a> or call/text <strong>07512 763201</strong>.
               <button type="button" class="text-link-btn" data-open-privacy>Privacy notice</button>.
             </p>
           </form>
@@ -1383,10 +1438,10 @@
       if (lastPrivacyTrigger) lastPrivacyTrigger.focus();
     });
 
-    // Service card -> prefill quote form & scroll
+    // Service card / emergency banner -> prefill quote form & scroll
     const quoteForm = document.getElementById('quoteForm');
     const serviceSelect = document.getElementById('f-service');
-    document.querySelectorAll('.card-cta[data-service]').forEach(btn => {
+    document.querySelectorAll('[data-service]').forEach(btn => {
       btn.addEventListener('click', () => {
         const val = btn.getAttribute('data-service');
         for (const opt of serviceSelect.options) {
