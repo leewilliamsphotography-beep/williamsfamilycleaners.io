@@ -3,903 +3,1570 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Williams Family Cleaning | Bleach-Free Domestic &amp; Deep Cleaning in Eastbourne</title>
-  <meta name="description" content="100% chlorine-bleach-free domestic cleaning, deep bathroom resets, and fume-free oven cleaning across Eastbourne &amp; East Sussex. Fully insured, reliable, family- and pet-safe." />
+  <title>Williams Family Cleaning | Bathroom &amp; Limescale Specialists in Eastbourne</title>
+  <meta name="description" content="Williams Family Cleaning is a family-run, 100% bleach-free cleaning company and bathroom specialist serving Eastbourne (BN21–BN23). Deep cleans, limescale &amp; grout removal, regular home care, and out-of-hours emergency cleans." />
+  <meta name="theme-color" content="#103b34" />
+  <meta property="og:title" content="Williams Family Cleaning | Bathroom Specialists in Eastbourne" />
+  <meta property="og:description" content="Family-run, 100% bleach-free cleaning company in Eastbourne. Brilliant bathrooms, happier homes. Get a free quote today." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="logo.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Williams Family Cleaning",
+    "description": "Family-run, 100% bleach-free cleaning company in Eastbourne. Bathroom and limescale specialists offering deep cleans, regular home care, end of tenancy, kitchen cleaning, and out-of-hours emergency cleans.",
+    "image": "logo.png",
+    "telephone": "+447512763201",
+    "email": "williamsfamilycleaners@gmail.com",
+    "priceRange": "££",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Eastbourne",
+      "addressRegion": "East Sussex",
+      "addressCountry": "GB"
+    },
+    "areaServed": ["BN21", "BN22", "BN23", "Eastbourne", "Hampden Park", "Old Town", "Sovereign Harbour", "Langney", "Willingdon", "Stone Cross", "Pevensey", "Westham"],
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "08:00",
+      "closes": "18:00"
+    }]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preload" as="image" href="logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
   <style>
-    :root {
-      --bg: #f8faf9;
-      --surface: #ffffff;
-      --surface-soft: #eef5f1;
-      --text: #16241d;
-      --text-muted: #4b5e54;
-      --primary: #2d6a4f;
-      --primary-dark: #1b4332;
-      --accent: #52b788;
-      --accent-soft: #d8f3dc;
-      --border: #dce7e0;
-      --shadow-sm: 0 2px 8px rgba(22, 36, 29, 0.05);
-      --shadow-md: 0 12px 30px rgba(22, 36, 29, 0.08);
-      --radius: 16px;
-      --radius-sm: 10px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(248, 250, 249, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-      letter-spacing: -0.02em;
-    }
-
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--primary);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--text-muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(45, 106, 79, 0.25);
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: var(--surface);
-      color: var(--primary-dark);
-      border: 1.5px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--primary);
-      background: var(--surface-soft);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 72px 0 64px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 48px;
-      align-items: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--accent-soft);
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-      letter-spacing: 0.02em;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--primary-dark);
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-      max-width: 560px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
-    }
-
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .trust-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .hero-card h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .hero-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .highlight-list {
-      list-style: none;
-      display: grid;
-      gap: 14px;
-    }
-
-    .highlight-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.95rem;
-    }
-
-    .check-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* Sections */
-    section {
-      padding: 72px 0;
-    }
-
-    .section-alt {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 48px;
-    }
-
-    .section-header span {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-bottom: 8px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      font-weight: 800;
-      color: var(--primary-dark);
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
-
-    /* Pricing / Services Grid */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .service-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .service-card.featured {
-      background: var(--surface-soft);
-      border-color: var(--accent);
-    }
-
-    .service-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-      margin-bottom: 10px;
-    }
-
-    .service-card h3 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .price {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-    }
-
-    .price small {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .service-card p {
-      font-size: 0.93rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .service-features {
-      list-style: none;
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
-      display: grid;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-
-    .service-features li::before {
-      content: "• ";
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    /* Bleach-Free Promise */
-    .promise-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .promise-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .promise-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--primary-dark);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      margin-bottom: 16px;
-    }
-
-    .promise-card h3 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: var(--primary-dark);
-    }
-
-    .promise-card p {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-    }
-
-    /* Coverage Areas */
-    .areas-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .area-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .chip.outer {
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Contact & Quote Form */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .contact-info {
-      display: grid;
-      gap: 20px;
-    }
-
-    .contact-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 20px;
-    }
-
-    .contact-card h4 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .contact-card a, .contact-card p {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    form.quote-form {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
-      display: grid;
-      gap: 18px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .field {
-      display: grid;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: var(--text);
-      transition: border-color 0.2s ease;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .form-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .status-msg {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary);
-      display: none;
-    }
-
-    /* Footer */
-    footer {
-      padding: 36px 0;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-    }
-
-    @media (max-width: 900px) {
-      .hero-grid,
-      .services-grid,
-      .promise-grid,
-      .areas-box,
-      .contact-grid {
-        grid-template-columns: 1fr;
+    :root{
+      --brand:        #103b34;
+      --brand-deep:   #08241f;
+      --brand-soft:   #19544a;
+      --accent:       #1db98f;
+      --accent-dark:  #0a7459;
+      --accent-hover: #085c46;
+      --accent-ghost: rgba(29,185,143,.13);
+      --accent-tint:  #8cebd2;
+      --gold:         #f5b841;
+      --gold-hover:   #fbca63;
+      --gold-badge:   #a85106;
+      --gold-ink:     #1c1402;
+      --wa-green:     #0d745a;
+      --ink:          #1f2d2a;
+      --ink-soft:     #4c5f5a;
+      --border:       #dceae6;
+      --mist:         #f2f8f6;
+      --white:        #ffffff;
+      --radius:       18px;
+      --shadow:       0 10px 30px rgba(8,36,31,.09);
+      --shadow-lg:    0 24px 60px rgba(8,36,31,.18);
+      --logo:         url("logo.png");
+    }
+
+    *,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+
+    html{ scroll-behavior:smooth; scroll-padding-top:86px; }
+
+    body{
+      font-family:'Nunito', 'Segoe UI', sans-serif;
+      color:var(--ink);
+      background:var(--white);
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:clip;
+    }
+
+    img{ max-width:100%; display:block; }
+    a{ color:var(--accent-dark); text-decoration:none; }
+
+    .container{ width:min(1120px, 92%); margin-inline:auto; }
+    section{ padding:84px 0; }
+
+    /* ---------- accessibility ---------- */
+    .skip-link{
+      position:absolute; left:12px; top:-60px; z-index:200;
+      background:var(--brand); color:#fff; font-weight:800;
+      padding:10px 18px; border-radius:999px;
+      transition:top .2s ease;
+    }
+    .skip-link:focus{ top:12px; outline:3px solid var(--gold); outline-offset:2px; }
+
+    :focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
+
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+
+    /* ---------- reusable bits ---------- */
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:8px;
+      font-weight:800; font-size:.82rem; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--accent-dark);
+    }
+    .eyebrow::before{
+      content:""; width:26px; height:3px; border-radius:2px;
+      background:var(--gold);
+    }
+
+    h2{
+      font-size:clamp(1.7rem, 3.4vw, 2.4rem);
+      font-weight:900; color:var(--brand);
+      line-height:1.2; margin:10px 0 14px;
+    }
+    .section-lead{ max-width:640px; color:var(--ink-soft); font-size:1.05rem; }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      font-family:inherit; font-weight:800; font-size:1rem;
+      padding:14px 26px; border-radius:999px; cursor:pointer;
+      border:2px solid transparent; transition:.22s ease;
+      text-align:center;
+    }
+    .btn-teal{ background:var(--accent-dark); color:#fff; box-shadow:0 10px 24px rgba(10,116,89,.28); }
+    .btn-teal:hover{ background:var(--accent-hover); transform:translateY(-2px); }
+    .btn-gold{ background:var(--gold); color:var(--gold-ink); box-shadow:0 10px 24px rgba(245,184,65,.30); }
+    .btn-gold:hover{ background:var(--gold-hover); transform:translateY(-2px); }
+    .btn-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.45); }
+    .btn-ghost:hover{ border-color:var(--gold); color:#fff4d6; background:rgba(255,255,255,.08); }
+    .btn-wa{ background:var(--wa-green); color:#fff; box-shadow:0 10px 24px rgba(13,116,90,.28); }
+    .btn-wa:hover{ background:var(--accent-hover); transform:translateY(-2px); }
+    .btn-outline{ background:#fff; color:var(--brand); border-color:#c9ded8; }
+    .btn-outline:hover{ border-color:var(--accent-dark); color:var(--accent-dark); background:var(--mist); }
+    .btn:disabled{ opacity:.65; cursor:wait; transform:none; }
+
+    .logo-mark{
+      background-image:var(--logo);
+      background-size:contain; background-repeat:no-repeat; background-position:center;
+      display:inline-block; flex:none;
+    }
+
+    /* ---------- header ---------- */
+    header{
+      position:sticky; top:0; z-index:50;
+      background:rgba(255,255,255,.96); backdrop-filter:blur(8px);
+      border-bottom:1px solid rgba(16,59,52,.08);
+      transition:box-shadow .25s ease;
+    }
+    header.scrolled{ box-shadow:0 4px 24px rgba(8,36,31,.12); }
+    .header-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:18px; padding:12px 0;
+    }
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .brand .logo-mark{ width:52px; height:52px; }
+    .brand-name{
+      font-weight:900; color:var(--brand); font-size:1.15rem; line-height:1.15;
+    }
+    .brand-name small{
+      display:block; font-size:.72rem; font-weight:800;
+      letter-spacing:.22em; text-transform:uppercase; color:var(--accent-dark);
+    }
+
+    nav.main-nav{ display:flex; align-items:center; gap:24px; }
+    nav.main-nav a{
+      font-weight:700; color:var(--ink); font-size:.96rem; position:relative;
+    }
+    nav.main-nav a:not(.btn)::after{
+      content:""; position:absolute; left:0; bottom:-6px;
+      width:0; height:3px; border-radius:2px; background:var(--gold); transition:.25s;
+    }
+    nav.main-nav a:not(.btn):hover{ color:var(--brand); }
+    nav.main-nav a:not(.btn):hover::after{ width:100%; }
+    nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; }
+
+    .hamburger{
+      display:none; cursor:pointer; width:46px; height:46px;
+      border-radius:12px; border:2px solid #d4e6e1; background:#fff;
+      flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    }
+    .hamburger span{
+      width:22px; height:2.5px; border-radius:2px; background:var(--brand);
+      transition:.28s ease; display:block;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
+
+    /* ---------- hero ---------- */
+    .hero{
+      position:relative; overflow:hidden; color:#fff;
+      background:
+        radial-gradient(900px 480px at 85% -10%, rgba(29,185,143,.30), transparent 60%),
+        radial-gradient(650px 460px at -10% 110%, rgba(245,184,65,.18), transparent 55%),
+        linear-gradient(150deg, var(--brand) 0%, var(--brand-deep) 100%);
+      padding:88px 0 98px;
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image:
+        radial-gradient(circle at 12% 30%, rgba(255,255,255,.045) 0 46px, transparent 47px),
+        radial-gradient(circle at 30% 78%, rgba(255,255,255,.035) 0 82px, transparent 83px),
+        radial-gradient(circle at 64% 18%, rgba(255,255,255,.035) 0 60px, transparent 61px),
+        radial-gradient(circle at 88% 66%, rgba(245,184,65,.09) 0 90px, transparent 91px);
+    }
+    .hero-grid{
+      position:relative; display:grid; grid-template-columns:1.15fr .85fr;
+      gap:48px; align-items:center;
+    }
+    .hero .eyebrow{ color:var(--gold); }
+    .hero .eyebrow::before{ background:var(--gold); }
+    .hero h1{
+      font-size:clamp(1.85rem, 5vw, 3.35rem); font-weight:900;
+      line-height:1.12; margin:16px 0 20px;
+    }
+    .hero h1 em{
+      font-style:normal; color:var(--accent-tint); position:relative; display:inline-block;
+    }
+    .hero h1 em::after{
+      content:""; position:absolute; left:0; right:0; bottom:2px; height:10px;
+      background:rgba(245,184,65,.30); border-radius:6px; z-index:-1;
+    }
+    .hero p{ color:#d3e5e0; font-size:1.1rem; max-width:560px; }
+    .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .hero-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.20);
+      padding:8px 16px; border-radius:999px; font-size:.88rem; font-weight:700; color:#eef7f4;
+    }
+    .chip svg{ color:var(--gold); }
+
+    /* hero logo medallion */
+    .medallion-wrap{ display:flex; justify-content:center; }
+    .medallion{
+      position:relative; width:min(330px, 76vw); aspect-ratio:1;
+      border-radius:50%; background:#fff;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:
+        0 30px 70px rgba(0,0,0,.35),
+        0 0 0 12px rgba(245,184,65,.18),
+        0 0 0 26px rgba(255,255,255,.05);
+      animation:float 7s ease-in-out infinite;
+    }
+    .medallion .logo-mark{ width:82%; height:82%; }
+    .spark{
+      position:absolute; color:var(--gold); opacity:.95;
+      animation:twinkle 3.4s ease-in-out infinite;
+    }
+    .spark.s1{ top:-6px; right:8%; animation-delay:.4s; }
+    .spark.s2{ bottom:6%; left:-14px; animation-delay:1.4s; }
+    .spark.s3{ top:24%; left:-8%; animation-delay:2.2s; }
+    @keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+    @keyframes twinkle{ 0%,100%{ transform:scale(.7); opacity:.4;} 50%{ transform:scale(1.15); opacity:1;} }
+
+    /* ---------- trust bar ---------- */
+    .trust{
+      background:var(--mist); padding:0;
+      border-bottom:1px solid var(--border);
+    }
+    .trust-inner{
+      display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;
+      padding:24px 0;
+    }
+    .trust-item{
+      display:flex; align-items:center; gap:12px;
+      font-weight:800; color:var(--brand); font-size:.95rem;
+    }
+    .trust-item .tick{
+      flex:none; width:34px; height:34px; border-radius:50%;
+      background:var(--accent-ghost); color:var(--accent-dark);
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* ---------- services ---------- */
+    .services{ background:var(--white); }
+    .services-grid{
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; margin-top:44px;
+    }
+    .card{
+      background:#fff; border:1.5px solid var(--border); border-radius:var(--radius);
+      padding:28px 24px; position:relative;
+      display:flex; flex-direction:column;
+      transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .card.featured{
+      border-color:#e5bd67;
+      background:linear-gradient(180deg, #fffbf1 0%, #ffffff 42%);
+    }
+    .card:hover{
+      transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--accent);
+    }
+    .card.featured:hover{ border-color:var(--gold); }
+    .card .icon{
+      width:54px; height:54px; border-radius:16px;
+      background:var(--accent-ghost); color:var(--accent-dark);
+      display:flex; align-items:center; justify-content:center; margin-bottom:16px;
+    }
+    .card.featured .icon{
+      background:#fdecc7; color:var(--gold-badge);
+    }
+    .card h3{ color:var(--brand); font-weight:800; font-size:1.15rem; margin-bottom:8px; }
+    .card p{ color:var(--ink-soft); font-size:.97rem; margin-bottom:18px; }
+    .price-row{
+      margin-top:auto; padding-top:14px;
+      border-top:1px solid #ebf3f0;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .price-pill{
+      display:inline-flex; align-items:baseline; gap:5px;
+      background:var(--accent-ghost); color:var(--accent-dark);
+      font-weight:900; font-size:1.05rem;
+      padding:6px 14px; border-radius:999px;
+    }
+    .price-pill small{
+      font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+    }
+    .price-unit{ font-size:.82rem; font-weight:700; color:var(--ink-soft); }
+    .card-cta{
+      margin-top:14px;
+      display:inline-flex; align-items:center; justify-content:space-between; gap:8px;
+      width:100%; padding:10px 14px; border-radius:12px;
+      background:var(--mist); color:var(--brand);
+      font-weight:800; font-size:.9rem; border:1px solid transparent;
+      cursor:pointer; font-family:inherit; transition:.2s ease;
+    }
+    .card:hover .card-cta, .card-cta:hover{
+      background:var(--accent-dark); color:#fff;
+    }
+    .badge{
+      position:absolute; top:18px; right:18px;
+      background:var(--gold-badge); color:#fff; font-size:.7rem; font-weight:800;
+      letter-spacing:.1em; text-transform:uppercase;
+      padding:6px 12px; border-radius:999px;
+    }
+
+    /* ---------- out-of-hours / emergency banner ---------- */
+    .urgent-banner{
+      margin-top:26px;
+      background:linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
+      color:#fff; border-radius:var(--radius); padding:26px 28px;
+      border:1px solid rgba(245,184,65,.30);
+      display:flex; align-items:center; justify-content:space-between;
+      gap:24px; flex-wrap:wrap; box-shadow:var(--shadow);
+    }
+    .urgent-copy{ display:flex; align-items:flex-start; gap:16px; max-width:650px; }
+    .urgent-icon{
+      flex:none; width:50px; height:50px; border-radius:14px;
+      background:rgba(245,184,65,.18); color:var(--gold);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .urgent-tag{
+      display:inline-block; font-size:.72rem; font-weight:800;
+      letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:2px;
+    }
+    .urgent-copy h3{ font-size:1.18rem; font-weight:900; color:#fff; margin-bottom:4px; }
+    .urgent-copy p{ color:#d2e4df; font-size:.95rem; }
+    .urgent-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+
+    /* ---------- what's included tabbed checklist ---------- */
+    .included-box{
+      margin-top:34px; background:var(--mist);
+      border:1.5px solid var(--border); border-radius:22px; padding:30px 28px;
+    }
+    .included-head{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; flex-wrap:wrap; margin-bottom:20px;
+    }
+    .included-head h3{ color:var(--brand); font-weight:900; font-size:1.22rem; }
+    .included-tabs{ display:flex; flex-wrap:wrap; gap:8px; }
+    .inc-tab{
+      font-family:inherit; font-weight:800; font-size:.88rem;
+      padding:9px 16px; border-radius:999px; cursor:pointer;
+      background:#fff; color:var(--brand); border:1.5px solid #cde0da;
+      transition:.2s ease;
+    }
+    .inc-tab[aria-selected="true"]{
+      background:var(--brand); color:#fff; border-color:var(--brand);
+    }
+    .inc-panel[hidden]{ display:none; }
+    .inc-list{
+      list-style:none;
+      display:grid; grid-template-columns:repeat(2, 1fr); gap:10px 24px;
+      background:#fff; padding:22px 24px; border-radius:16px; border:1px solid var(--border);
+    }
+    .inc-list li{
+      display:flex; align-items:flex-start; gap:10px;
+      font-weight:600; font-size:.95rem; color:var(--ink);
+    }
+    .inc-list li::before{
+      content:"✓"; color:var(--accent-dark); font-weight:900; flex:none;
+    }
+
+    .pricing-footnote{
+      margin-top:26px; text-align:center;
+      color:var(--ink-soft); font-size:.94rem;
+    }
+    .pricing-footnote strong{ color:var(--brand); }
+    .pricing-footnote a{ font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+
+    /* ---------- about ---------- */
+    .about{ background:var(--mist); }
+    .about-grid{
+      display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:center;
+    }
+    .about p{ color:var(--ink-soft); margin-bottom:16px; font-size:1.03rem; }
+    .about p strong{ color:var(--brand); }
+    .about p em{ color:var(--accent-dark); font-weight:800; font-style:italic; }
+    .why-card{
+      background:linear-gradient(155deg, var(--brand) 0%, var(--brand-deep) 100%);
+      color:#fff; border-radius:24px; padding:40px 36px;
+      box-shadow:var(--shadow-lg); position:relative; overflow:hidden;
+    }
+    .why-card::before{
+      content:""; position:absolute; width:220px; height:220px; border-radius:50%;
+      background:rgba(245,184,65,.16); top:-80px; right:-60px; pointer-events:none;
+    }
+    .why-card h3{
+      font-size:1.3rem; font-weight:900; margin-bottom:22px; position:relative;
+    }
+    .why-card ul{ list-style:none; position:relative; }
+    .why-card li{
+      display:flex; gap:14px; align-items:flex-start;
+      padding:11px 0; border-bottom:1px solid rgba(255,255,255,.10);
+      font-weight:600; color:#e0ece9; font-size:.99rem;
+    }
+    .why-card li:last-child{ border-bottom:none; }
+    .why-card li .tick{
+      flex:none; width:26px; height:26px; margin-top:2px; border-radius:50%;
+      background:var(--gold); color:var(--gold-ink); display:flex; align-items:center; justify-content:center;
+    }
+
+    /* ---------- how it works ---------- */
+    .steps{ background:var(--white); }
+    .steps-grid{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:46px;
+    }
+    .step{ text-align:center; padding:0 10px; position:relative; }
+    .step .num{
+      width:74px; height:74px; margin:0 auto 20px; border-radius:50%;
+      background:linear-gradient(140deg, var(--accent), var(--accent-dark));
+      color:#fff; font-size:1.6rem; font-weight:900;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 12px 28px rgba(10,116,89,.32);
+    }
+    .step h3{ color:var(--brand); font-weight:800; font-size:1.12rem; margin-bottom:8px; }
+    .step p{ color:var(--ink-soft); font-size:.97rem; max-width:300px; margin-inline:auto; }
+    .step::after{
+      content:""; position:absolute; top:36px; left:calc(50% + 52px);
+      width:calc(100% - 104px); height:3px; border-radius:2px;
+      background:repeating-linear-gradient(90deg, var(--gold) 0 12px, transparent 12px 22px);
+      opacity:.7;
+    }
+    .step:last-child::after{ display:none; }
+
+    /* ---------- FAQ ---------- */
+    .faq{ background:var(--mist); }
+    .faq-list{
+      display:grid; gap:12px; margin-top:34px; max-width:820px;
+    }
+    .faq-item{
+      background:#fff; border:1.5px solid var(--border); border-radius:16px;
+      overflow:hidden; transition:border-color .2s ease;
+    }
+    .faq-item[open]{ border-color:var(--accent); }
+    .faq-item summary{
+      list-style:none; cursor:pointer; padding:20px 24px;
+      font-weight:800; color:var(--brand); font-size:1.03rem;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .faq-item summary::-webkit-details-marker{ display:none; }
+    .faq-item summary .plus{
+      width:28px; height:28px; border-radius:50%; flex:none;
+      background:var(--accent-ghost); color:var(--accent-dark);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900; font-size:1.1rem; transition:transform .2s ease, background-color .2s ease;
+    }
+    .faq-item[open] summary .plus{
+      transform:rotate(45deg); background:var(--gold); color:var(--gold-ink);
+    }
+    .faq-body{
+      padding:0 24px 20px; color:var(--ink-soft); font-size:.97rem;
+    }
+
+    /* ---------- service area banner & postcode checker ---------- */
+    .coverage{
+      color:#fff;
+      background:
+        radial-gradient(800px 400px at 110% 0%, rgba(245,184,65,.18), transparent 60%),
+        linear-gradient(160deg, var(--brand) 0%, var(--brand-deep) 100%);
+    }
+    .coverage .eyebrow{ color:var(--gold); }
+    .coverage .eyebrow::before{ background:var(--gold); }
+    .coverage h2{ color:#fff; }
+    .coverage .section-lead{ color:#d0e2dd; }
+
+    .postcode-bar{
+      margin-top:30px; padding:24px; border-radius:var(--radius);
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+      display:grid; grid-template-columns:1.05fr .95fr; gap:24px; align-items:center;
+    }
+    .pc-badges{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+    .pc-badge{
+      background:rgba(245,184,65,.20); border:1px solid rgba(245,184,65,.55);
+      color:#ffe6aa; font-weight:900; font-size:.9rem;
+      padding:5px 14px; border-radius:999px; letter-spacing:.04em;
+    }
+    .pc-form{ display:flex; gap:10px; flex-wrap:wrap; }
+    .pc-form input{
+      flex:1 1 180px; font-family:inherit; font-size:1rem; font-weight:700;
+      padding:12px 16px; border-radius:999px; border:1.5px solid rgba(255,255,255,.3);
+      background:#fff; color:var(--ink);
+    }
+    .pc-form input:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 4px rgba(245,184,65,.30); }
+    .pc-form .btn{ padding:12px 22px; }
+    .pc-result{
+      margin-top:12px; font-size:.94rem; font-weight:700; min-height:1.4em;
+      color:#e0eeea;
+    }
+    .pc-result a, .pc-result button{
+      color:var(--gold); font-weight:800; text-decoration:underline; text-underline-offset:3px;
+      background:none; border:none; font-family:inherit; font-size:inherit; cursor:pointer;
+    }
+
+    .areas-grid{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:26px;
+    }
+    .area-card{
+      background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15);
+      border-radius:var(--radius); padding:24px;
+    }
+    .area-card h3{ color:var(--accent-tint); font-size:1.08rem; font-weight:800; margin-bottom:8px; }
+    .area-card p{ color:#dceae6; font-size:.95rem; }
+
+    /* ---------- contact ---------- */
+    .contact{ background:var(--white); }
+    .contact-grid{
+      display:grid; grid-template-columns:.88fr 1.12fr; gap:40px; margin-top:40px;
+      align-items:start;
+    }
+    .info-cards{ display:grid; gap:14px; }
+    .info-card{
+      display:flex; gap:16px; align-items:flex-start;
+      border:1.5px solid var(--border); border-radius:var(--radius);
+      padding:18px 20px; background:#fff; transition:border-color .2s;
+    }
+    .info-card:hover{ border-color:var(--accent); }
+    .info-card .icon{
+      flex:none; width:46px; height:46px; border-radius:14px;
+      background:var(--accent-ghost); color:var(--accent-dark);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .info-card b{
+      display:block; color:var(--brand); font-size:.8rem;
+      text-transform:uppercase; letter-spacing:.1em; margin-bottom:3px;
+    }
+    .info-card a, .info-card span.val{
+      font-weight:800; font-size:1rem; color:var(--ink); word-break:break-word;
+    }
+    .info-card a:hover{ color:var(--accent-dark); }
+    .info-sub{ display:block; font-size:.84rem; color:var(--ink-soft); margin-top:2px; }
+
+    form.quote-form{
+      background:var(--mist); border-radius:24px; padding:34px 30px;
+      border:1.5px solid #d4e5e0; transition:box-shadow .3s ease, border-color .3s ease;
+    }
+    form.quote-form.highlighted{
+      border-color:var(--gold);
+      box-shadow:0 0 0 5px rgba(245,184,65,.28);
+    }
+    .quote-form h3{ color:var(--brand); font-weight:900; font-size:1.3rem; margin-bottom:6px; }
+    .quote-form > p{ color:var(--ink-soft); font-size:.95rem; margin-bottom:20px; }
+    .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .field{ margin-bottom:15px; }
+    .field label{
+      display:block; font-weight:800; color:var(--brand);
+      font-size:.88rem; margin-bottom:6px;
+    }
+    .field label small{ font-weight:600; color:var(--ink-soft); }
+    .field input, .field select, .field textarea{
+      width:100%; font-family:inherit; font-size:1rem; color:var(--ink);
+      padding:12px 15px; border:1.5px solid #cbded9; border-radius:12px;
+      background:#fff; transition:border-color .2s, box-shadow .2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus{
+      outline:none; border-color:var(--accent-dark); box-shadow:0 0 0 4px var(--accent-ghost);
+    }
+    .field textarea{ resize:vertical; min-height:104px; }
+
+    .form-actions{ display:grid; gap:10px; }
+    .form-note{ font-size:.84rem; color:var(--ink-soft); margin-top:12px; }
+    .text-link-btn{
+      background:none; border:none; padding:0; font-family:inherit; font-size:inherit;
+      color:var(--accent-dark); font-weight:800; text-decoration:underline;
+      text-underline-offset:3px; cursor:pointer;
+    }
+
+    .form-status{
+      display:none; margin-top:16px; padding:18px 20px; border-radius:16px;
+      background:#fff; border:1.5px solid var(--accent-dark);
+    }
+    .form-status.visible{ display:block; }
+    .form-status.error{ border-color:#c9423e; background:#fff7f7; }
+    .form-status h4{ color:var(--brand); font-weight:900; margin-bottom:6px; }
+    .form-status p{ color:var(--ink-soft); font-size:.94rem; margin-bottom:12px; }
+    .form-status p:last-child{ margin-bottom:0; }
+    .status-buttons{ display:flex; flex-wrap:wrap; gap:10px; }
+    .status-buttons .btn{ padding:10px 18px; font-size:.9rem; }
+
+    /* ---------- privacy dialog ---------- */
+    dialog.privacy-dialog{
+      margin:auto; max-width:560px; width:92%;
+      border:1.5px solid var(--border); border-radius:22px; padding:30px 28px;
+      box-shadow:var(--shadow-lg); color:var(--ink);
+    }
+    dialog.privacy-dialog::backdrop{
+      background:rgba(8,36,31,.62); backdrop-filter:blur(3px);
+    }
+    .dialog-head{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom:14px;
+    }
+    .dialog-head h3{ color:var(--brand); font-weight:900; font-size:1.25rem; }
+    .dialog-close{
+      width:36px; height:36px; border-radius:50%; border:1.5px solid #cde0da;
+      background:var(--mist); color:var(--brand); font-size:1.25rem; font-weight:900;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+    }
+    .dialog-close:hover{ background:var(--brand); color:#fff; }
+    dialog.privacy-dialog p{ color:var(--ink-soft); font-size:.96rem; margin-bottom:12px; }
+    dialog.privacy-dialog p:last-of-type{ margin-bottom:0; }
+
+    /* ---------- footer ---------- */
+    footer{
+      background:var(--brand-deep); color:#abc4bd; padding:60px 0 0;
+    }
+    .footer-grid{
+      display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; padding-bottom:44px;
+    }
+    .footer-brand{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .footer-brand .logo-mark{ width:54px; height:54px; }
+    .footer-brand b{ color:#fff; font-size:1.15rem; font-weight:900; display:block; line-height:1.2; }
+    .footer-brand small{
+      color:var(--gold); font-size:.7rem; font-weight:800;
+      letter-spacing:.2em; text-transform:uppercase;
+    }
+    footer p.blurb{ font-size:.94rem; max-width:340px; }
+    footer h4{
+      color:#fff; font-weight:800; margin-bottom:16px;
+      letter-spacing:.06em; text-transform:uppercase; font-size:.8rem;
+    }
+    footer ul{ list-style:none; }
+    footer ul li{ margin-bottom:10px; }
+    footer ul a, footer ul button{
+      color:#b4cdc6; font-weight:600; font-size:.95rem; word-break:break-word;
+      background:none; border:none; padding:0; font-family:inherit; cursor:pointer;
+    }
+    footer ul a:hover, footer ul button:hover{ color:var(--gold); }
+    .footer-bottom{
+      border-top:1px solid rgba(255,255,255,.12); padding:20px 0;
+      display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;
+      font-size:.85rem;
+    }
+
+    /* ---------- sticky mobile bar ---------- */
+    .mobile-bar{ display:none; }
+
+    /* ---------- scroll reveal ---------- */
+    html.js .reveal{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+    html.js .reveal.in{ opacity:1; transform:none; }
+
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior:auto; }
+      .medallion, .spark{ animation:none; }
+      html.js .reveal{ opacity:1; transform:none; transition:none; }
+      .card, .btn, .hamburger span{ transition:none; }
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 1020px){
+      .hero-grid{ grid-template-columns:1fr; text-align:center; }
+      .hero p{ margin-inline:auto; }
+      .hero-cta, .hero-chips{ justify-content:center; }
+      .medallion-wrap{ margin-top:8px; }
+      .services-grid{ grid-template-columns:repeat(2,1fr); }
+      .about-grid, .contact-grid, .postcode-bar{ grid-template-columns:1fr; gap:26px; }
+      .steps-grid{ grid-template-columns:1fr; gap:36px; }
+      .step::after{ display:none; }
+      .areas-grid{ grid-template-columns:1fr; }
+      .footer-grid{ grid-template-columns:1fr 1fr; }
+      .trust-inner{ grid-template-columns:repeat(2,1fr); gap:18px; }
+    }
+
+    @media (max-width: 860px){
+      nav.main-nav{
+        position:absolute; top:100%; left:0; right:0;
+        background:#fff; flex-direction:column; align-items:stretch;
+        gap:4px; padding:18px 4%;
+        box-shadow:0 24px 40px rgba(8,36,31,.16);
+        display:none;
       }
-
-      .nav-links {
-        display: none;
-      }
+      nav.main-nav.open{ display:flex; }
+      nav.main-nav a:not(.btn){ padding:12px 6px; font-size:1.05rem; }
+      nav.main-nav .btn{ margin-top:10px; }
+      .hamburger{ display:flex; }
     }
 
-    @media (max-width: 560px) {
-      .form-row {
-        grid-template-columns: 1fr;
+    @media (max-width: 720px){
+      .inc-list{ grid-template-columns:1fr; }
+      .mobile-bar{
+        position:fixed; left:0; right:0; bottom:0; z-index:60;
+        display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:8px;
+        padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+        background:rgba(255,255,255,.97); backdrop-filter:blur(8px);
+        border-top:1px solid var(--border);
+        box-shadow:0 -8px 28px rgba(8,36,31,.12);
       }
+      .mobile-bar a{
+        display:inline-flex; align-items:center; justify-content:center; gap:6px;
+        padding:11px 8px; border-radius:12px; font-weight:800; font-size:.86rem;
+      }
+      .mobile-bar .mb-call{ background:var(--mist); color:var(--brand); }
+      .mobile-bar .mb-wa{ background:var(--wa-green); color:#fff; }
+      .mobile-bar .mb-quote{ background:var(--gold); color:var(--gold-ink); }
+      footer{ padding-bottom:76px; }
+    }
 
-      .hero {
-        padding: 48px 0;
-      }
+    @media (max-width: 640px){
+      section{ padding:64px 0; }
+      .hero{ padding:58px 0 74px; }
+      .services-grid, .trust-inner, .field-row{ grid-template-columns:1fr; }
+      .footer-grid{ grid-template-columns:1fr; gap:30px; }
+      .why-card{ padding:30px 22px; }
+      .urgent-banner{ padding:22px 20px; }
+      .included-box{ padding:24px 18px; }
+      form.quote-form{ padding:26px 20px; }
     }
   </style>
 </head>
-<body>
 
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-          </svg>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Williams Family Cleaning — home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="brand-name">Williams Family Cleaning
+          <small>Bathroom Specialists</small>
         </span>
-        <span>Williams Family Cleaning</span>
       </a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="#services">Services &amp; Rates</a>
-        <a href="#bleach-free">Bleach-Free Standard</a>
-        <a href="#areas">Areas Covered</a>
-        <a href="#quote">Get a Quote</a>
-      </nav>
+      <button type="button" class="hamburger" id="navBtn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
 
-      <a href="#quote" class="btn btn-primary">Book a Clean</a>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#services">Services &amp; prices</a>
+        <a href="#about">About</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#areas">Areas</a>
+        <a href="#contact" class="btn btn-teal">Get a free quote</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
+  <main id="main">
+    <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="badge">100% Chlorine-Bleach-Free • Eastbourne &amp; Surrounds</div>
-          <h1>Spotless homes without harsh bleach fumes.</h1>
+          <span class="eyebrow">Eastbourne (BN21–BN23)</span>
+          <h1>Brilliant bathrooms. <em>Happier homes.</em></h1>
           <p>
-            Reliable, detail-focused domestic cleaning, deep bathroom descaling, and fume-free appliance resets across Eastbourne. Safe for children, pets, and sensitive households.
+            We're the Williams family — Eastbourne bathroom and limescale specialists
+            who treat every home like our own. 100% bleach-free, reliable and spotless,
+            every single visit.
           </p>
-          <div class="hero-actions">
-            <a href="#quote" class="btn btn-primary">Request a Free Quote</a>
-            <a href="tel:07512763201" class="btn btn-outline">Call / Text 07512 763201</a>
+          <div class="hero-cta">
+            <a href="#contact" class="btn btn-gold">
+              Get a free quote
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="https://wa.me/447512763201?text=Hi%20Williams%20Family%20Cleaning%2C%20I%27d%20like%20a%20free%20quote%20please." target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              WhatsApp us
+            </a>
+            <a href="tel:+447512763201" class="btn btn-ghost">Call 07512 763201</a>
           </div>
-          <div class="trust-strip">
-            <div class="trust-item"><span class="trust-dot"></span>Fully Insured</div>
-            <div class="trust-item"><span class="trust-dot"></span>COSHH Compliant</div>
-            <div class="trust-item"><span class="trust-dot"></span>No Hidden VAT</div>
+          <div class="hero-chips">
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Family-run &amp; local
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              100% bleach-free
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Limescale &amp; grout specialists
+            </span>
+            <span class="chip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              Out-of-hours &amp; emergency cleans
+            </span>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Why Choose Us">
-          <h2>The Williams Family Standard</h2>
-          <p>Professional care-grade hygiene brought directly into your home.</p>
-          <ul class="highlight-list">
-            <li>
-              <span class="check-icon">✓</span>
-              <div><strong>Zero Sodium Hypochlorite:</strong> No chlorine bleach carried on-site—eliminating toxic fumes and accidental chemical reactions.</div>
-            </li>
-            <li>
-              <span class="check-icon">✓</span>
-              <div><strong>Colour-Coded Hygiene:</strong> Strict cloth separation between toilets, bathrooms, kitchens, and living areas.</div>
-            </li>
-            <li>
-              <span class="check-icon">✓</span>
-              <div><strong>Surface-Safe Care:</strong> Careful assessment of natural stone, chrome, acrylic, and delicate finishes before treating.</div>
-            </li>
-            <li>
-              <span class="check-icon">✓</span>
-              <div><strong>Clear, Honest Pricing:</strong> Upfront hourly or fixed-rate quotes with no surprise surcharges.</div>
-            </li>
+        <div class="medallion-wrap">
+          <div class="medallion">
+            <span class="logo-mark" role="img" aria-label="Williams Family Cleaning logo"></span>
+            <svg class="spark s1" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+            <svg class="spark s2" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+            <svg class="spark s3" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRUST BAR ================= -->
+    <div class="trust">
+      <div class="container trust-inner">
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> 100% bleach-free cleaning</div>
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Public liability insured</div>
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Hard-water descaling pros</div>
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> 100% satisfaction promise</div>
+      </div>
+    </div>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services" id="services">
+      <div class="container">
+        <span class="eyebrow">Services &amp; guide prices</span>
+        <h2>Cleaning done the family way</h2>
+        <p class="section-lead">Clear, honest starting prices with all 100% bleach-free products and equipment included. Tap any service to pre-fill your free quote.</p>
+
+        <div class="services-grid">
+          <article class="card featured reveal">
+            <span class="badge">Our specialty</span>
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 10 6 14a6 6 0 0012 0c0-4-6-11.3-6-11.3z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg></div>
+            <h3>Bathroom deep cleans &amp; limescale</h3>
+            <p>Stubborn Eastbourne limescale, grout, glass and chrome — we deep-clean and descale every corner until your bathroom sparkles.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £45</span>
+              <span class="price-unit">per bathroom</span>
+            </div>
+            <button type="button" class="card-cta" data-service="Bathroom deep clean &amp; limescale removal (from £45)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></div>
+            <h3>Regular maintenance care</h3>
+            <p>Weekly or fortnightly visits tailored to you — keeping bathrooms, kitchens and living spaces fresh, hygienic and limescale-free.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £16/hr</span>
+              <span class="price-unit">2-hr minimum</span>
+            </div>
+            <button type="button" class="card-cta" data-service="Regular maintenance care (from £16/hr)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></div>
+            <h3>One-off deep cleans</h3>
+            <p>A top-to-bottom reset for when your home needs some extra love — ideal before guests arrive or after busy periods.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £120</span>
+              <span class="price-unit">full property</span>
+            </div>
+            <button type="button" class="card-cta" data-service="One-off deep clean (from £120)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
+            <h3>End of tenancy cleaning</h3>
+            <p>Moving out or moving in? We hand homes back spotless and inspection-ready, working to a detailed checklist.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £140</span>
+              <span class="price-unit">1-bed flat+</span>
+            </div>
+            <button type="button" class="card-cta" data-service="End of tenancy clean (from £140)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v6H4z"/><path d="M6 9v4h12V9"/><path d="M4 13h16v8H4z"/><path d="M10 17h4"/></svg></div>
+            <h3>Kitchen &amp; appliance cleaning</h3>
+            <p>Grease, cooker grime and extractor hoods tackled head-on, leaving your kitchen fresh, sanitary and shining.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £45</span>
+              <span class="price-unit">oven / kitchen</span>
+            </div>
+            <button type="button" class="card-cta" data-service="Kitchen &amp; appliance clean (from £45)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <article class="card reveal">
+            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></div>
+            <h3>Glass, mirrors &amp; shower screens</h3>
+            <p>Streak-free interior glass, mirrors, shower screens and splashbacks, descaled and polished to crystal clarity.</p>
+            <div class="price-row">
+              <span class="price-pill"><small>From</small> £25</span>
+              <span class="price-unit">express refresh</span>
+            </div>
+            <button type="button" class="card-cta" data-service="Glass, mirrors &amp; shower screens (from £25)">
+              Quote this service <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Out-of-hours & emergency clean banner -->
+        <div class="urgent-banner reveal">
+          <div class="urgent-copy">
+            <div class="urgent-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <span class="urgent-tag">Short notice &amp; flexible hours</span>
+              <h3>Out-of-hours &amp; emergency cleans available</h3>
+              <p>Need an urgent clean before guests arrive, after a messy mishap, or outside our usual Mon–Sat 8am–6pm hours? Early morning, evening, and Sunday slots are available on request.</p>
+            </div>
+          </div>
+          <div class="urgent-actions">
+            <button type="button" class="btn btn-gold" data-service="Out-of-hours / emergency clean">Request urgent clean →</button>
+            <a href="tel:+447512763201" class="btn btn-ghost">Call 07512 763201</a>
+          </div>
+        </div>
+
+        <!-- Detailed What's Included Checklist -->
+        <div class="included-box reveal" id="included">
+          <div class="included-head">
+            <h3>What's included — full checklist</h3>
+            <div class="included-tabs" role="tablist" aria-label="Service checklists">
+              <button type="button" class="inc-tab" role="tab" id="tab-bathroom" aria-selected="true" aria-controls="panel-bathroom">Bathroom deep clean</button>
+              <button type="button" class="inc-tab" role="tab" id="tab-kitchen" aria-selected="false" aria-controls="panel-kitchen" tabindex="-1">Kitchen &amp; appliances</button>
+              <button type="button" class="inc-tab" role="tab" id="tab-tenancy" aria-selected="false" aria-controls="panel-tenancy" tabindex="-1">End of tenancy</button>
+            </div>
+          </div>
+
+          <div class="inc-panel" id="panel-bathroom" role="tabpanel" aria-labelledby="tab-bathroom">
+            <ul class="inc-list">
+              <li>Shower screens, glass &amp; tracks descaled</li>
+              <li>Taps, mixers &amp; shower heads polished</li>
+              <li>Tile surfaces &amp; grout lines scrubbed</li>
+              <li>Bath, basin, plugs &amp; overflows cleaned</li>
+              <li>Toilet sanitised inside, out &amp; behind</li>
+              <li>Extractor fan grilles &amp; vents dusted</li>
+              <li>Mirrors, cabinets &amp; towel rails buffed</li>
+              <li>Skirtings &amp; floors mopped (100% bleach-free)</li>
+            </ul>
+          </div>
+
+          <div class="inc-panel" id="panel-kitchen" role="tabpanel" aria-labelledby="tab-kitchen" hidden>
+            <ul class="inc-list">
+              <li>Hob, burners &amp; control knobs degreased</li>
+              <li>Extractor hood &amp; outer filter cleaned</li>
+              <li>Splashbacks &amp; tiles wiped streak-free</li>
+              <li>Sink, drainer &amp; taps descaled</li>
+              <li>Cupboard doors, handles &amp; plinths wiped</li>
+              <li>Worktops &amp; small appliances sanitised</li>
+              <li>Microwave cleaned inside &amp; out</li>
+              <li>Bins emptied, wiped &amp; floors mopped</li>
+            </ul>
+          </div>
+
+          <div class="inc-panel" id="panel-tenancy" role="tabpanel" aria-labelledby="tab-tenancy" hidden>
+            <ul class="inc-list">
+              <li>Full bathroom &amp; kitchen deep cleans included</li>
+              <li>Inside empty cupboards, drawers &amp; wardrobes</li>
+              <li>Doors, handles, light switches &amp; sockets</li>
+              <li>Skirting boards, window sills &amp; ledges</li>
+              <li>Internal windows, frames &amp; mirrors polished</li>
+              <li>Radiators &amp; cobweb removal throughout</li>
+              <li>All hard floors vacuumed &amp; mopped</li>
+              <li>Carpets thoroughly vacuumed room by room</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="pricing-footnote">
+          <strong>Guide prices only:</strong> Final quotes depend on room size, number of bathrooms, and limescale buildup —
+          <a href="https://wa.me/447512763201?text=Hi%2C%20here%20is%20a%20photo%20for%20a%20cleaning%20quote%3A" target="_blank" rel="noopener noreferrer">WhatsApp a quick photo</a>
+          or <a href="sms:+447512763201">text us</a> for an exact fixed price.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">About us</span>
+          <h2>A family business, through and through</h2>
+          <p>
+            We're the <strong>Williams family</strong>, based right here in Eastbourne. With
+            hands-on experience in full-time domestic cleaning—from deep-cleaning bathrooms
+            and appliances to tackling stubborn East Sussex limescale—we built this business
+            on simple, honest standards.
+          </p>
+          <p>
+            Coming from a family background rooted in care and practical graft, we know how
+            important it is to be respectful, dependable, and thorough when you're invited
+            into someone's home. That also means we're happy to liaise with family members
+            arranging regular visits on behalf of elderly parents or relatives.
+          </p>
+          <p>
+            <strong>Turn up on time. Work hard. Be friendly.</strong> Or as we like to say around
+            here: <em>“I come, I clean, I leave.”</em> No fuss, no mess—just a bathroom or
+            home that feels genuinely fresh and spotless.
+          </p>
+        </div>
+
+        <aside class="why-card reveal">
+          <h3>Why Eastbourne homes choose us</h3>
+          <ul>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% bleach-free, surface-safe products &amp; kit</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Public liability insured for peace of mind</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Happy to coordinate with family for elderly relatives</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Out-of-hours &amp; emergency cleans on request</li>
           </ul>
         </aside>
       </div>
     </section>
 
-    <!-- Services & Rates -->
-    <section id="services" class="section-alt">
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="steps" id="how">
       <div class="container">
-        <div class="section-header">
-          <span>Services &amp; Pricing</span>
-          <h2>Clear rates for regular upkeep &amp; deep resets</h2>
-          <p>Flexible weekly, fortnightly, or one-off bookings tailored to your home. Sole trader below the VAT threshold—the price quoted is the price you pay.</p>
-        </div>
-
-        <div class="services-grid">
-          <article class="service-card">
-            <div>
-              <span class="service-tag">Recurring or One-Off</span>
-              <h3>Regular Domestic Clean</h3>
-              <div class="price">£20<small>/hr (2-hr min)</small></div>
-              <p>Consistent weekly or fortnightly home upkeep covering kitchens, bathrooms, dusting, vacuuming, and mopping.</p>
-              <ul class="service-features">
-                <li>£40 minimum booking (2 hours)</li>
-                <li>All sprays &amp; colour-coded cloths supplied</li>
-                <li>Uses your household vacuum &amp; mop</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="service-card featured">
-            <div>
-              <span class="service-tag">Most Popular Reset</span>
-              <h3>Deep Bathroom Reset</h3>
-              <div class="price">£45 – £75 <small>fixed</small></div>
-              <p>Intensive limescale removal and sanitation to restore shower screens, chrome taps, tiles, and grout lines.</p>
-              <ul class="service-features">
-                <li>Hard-water limescale &amp; glass descaling</li>
-                <li>Tile grout &amp; silicone scrubbing</li>
-                <li>Extractor fan, bath, basin &amp; toilet sanitised</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="service-card">
-            <div>
-              <span class="service-tag">Fume-Free Specialist</span>
-              <h3>Oven &amp; Appliance Resets</h3>
-              <div class="price">From £30 <small>fixed</small></div>
-              <p>Non-caustic, fume-free degreasing and deep cleaning for kitchen ovens, hobs, and washing machines.</p>
-              <ul class="service-features">
-                <li>Single Oven &amp; Hob: £55 – £65</li>
-                <li>Double / Range Oven: £75 – £95</li>
-                <li>Washing Machine Refresh: £30 – £45 (£20–£25 add-on)</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bleach-Free Approach -->
-    <section id="bleach-free">
-      <div class="container">
-        <div class="section-header">
-          <span>Safe Chemistry</span>
-          <h2>Why 100% chlorine-bleach-free matters</h2>
-          <p>Traditional bleach masks stains without removing limescale and leaves harsh fumes behind. Our specialist caddy uses targeted, safe alternatives.</p>
-        </div>
-
-        <div class="promise-grid">
-          <div class="promise-card">
-            <div class="promise-icon">01</div>
-            <h3>Family &amp; Pet Friendly</h3>
-            <p>Ideal for homes with young children, dogs, cats, or respiratory sensitivities—leaving your home fresh without chemical eye or throat irritation.</p>
+        <span class="eyebrow">How it works</span>
+        <h2>From first hello to sparkling clean</h2>
+        <div class="steps-grid">
+          <div class="step reveal">
+            <div class="num">1</div>
+            <h3>Say hello</h3>
+            <p>Call, WhatsApp, text <strong>07512 763201</strong> or send the form below — tell us about your bathroom or home.</p>
           </div>
-          <div class="promise-card">
-            <div class="promise-icon">02</div>
-            <h3>True Limescale Removal</h3>
-            <p>Eastbourne has notoriously hard water. We use targeted, chrome-safe descalers that actually dissolve mineral deposits rather than bleaching over them.</p>
+          <div class="step reveal">
+            <div class="num">2</div>
+            <h3>Get your free quote</h3>
+            <p>A clear, honest price with no hidden extras — and a day and time that works for you.</p>
           </div>
-          <div class="promise-card">
-            <div class="promise-icon">03</div>
-            <h3>Fume-Free Oven Care</h3>
-            <p>We strictly avoid harsh caustic soda vapours inside occupied homes, using non-caustic carbon-lifting gels and precision glass scrapers instead.</p>
+          <div class="step reveal">
+            <div class="num">3</div>
+            <h3>Relax — we've got this</h3>
+            <p>We arrive on time with everything we need, and we only leave when you're delighted.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Coverage Areas -->
-    <section id="areas" class="section-alt">
+    <!-- ================= FAQ ================= -->
+    <section class="faq" id="faq">
       <div class="container">
-        <div class="areas-box">
+        <span class="eyebrow">Quick answers</span>
+        <h2>Common questions before you book</h2>
+        <p class="section-lead">Everything you might want to check before inviting us into your home.</p>
+
+        <div class="faq-list">
+          <details class="faq-item reveal" open>
+            <summary>Do I need to supply any cleaning products or equipment? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">No — we bring everything we need, including 100% bleach-free, surface-safe products, specialist descalers, microfibre cloths, and equipment. If you have a specific product you prefer us to use on natural stone or delicate surfaces, just let us know.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Do you offer out-of-hours or emergency cleans? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Yes. Outside our regular Mon–Sat 8am–6pm hours, we offer early morning, evening, and Sunday slots as well as short-notice emergency cleans when available. For urgent bookings, calling or messaging WhatsApp on <strong>07512 763201</strong> is the fastest way to reach us.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Can I book regular cleaning for an elderly parent or relative? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Yes, gladly. You can arrange quotes, scheduling, and updates directly with us on your relative's behalf, and we send the same friendly faces each visit so they always know who is arriving at the door.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>What is included in a bathroom deep clean? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Full descaling of shower screens, taps, shower heads and bath fittings, deep grout and tile scrubbing, toilet sanitising, sink and vanity detailing, extractor grilles, mirrors, skirting boards, and floor mopping.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>How do I get an exact fixed quote? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Just text or WhatsApp a couple of quick photos of your bathroom or rooms to <strong>07512 763201</strong>, or use the quote form below. We'll confirm a clear price before any work starts.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Do I need to be home while you clean? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Not at all — whichever you prefer. Many regular customers are out at work and arrange key access, while others prefer to be home when we arrive.</div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>Are regular cleans tied into a contract? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">No long-term contracts. You can pause, reschedule, or adjust your weekly or fortnightly visits whenever life gets busy — just give us reasonable notice.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AREAS COVERED ================= -->
+    <section class="coverage" id="areas">
+      <div class="container">
+        <span class="eyebrow">Local coverage</span>
+        <h2>Proudly serving Eastbourne (BN21–BN23)</h2>
+        <p class="section-lead">Based in Eastbourne, we currently cover residential homes, flats and rental properties across BN21, BN22 and BN23.</p>
+
+        <div class="postcode-bar reveal">
           <div>
-            <span class="service-tag">Local East Sussex Coverage</span>
-            <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 12px;">Zero travel fees across Eastbourne</h2>
-            <p style="color: var(--text-muted);">
-              Based in Hampden Park, we cover all core Eastbourne neighbourhoods with no travel surcharge. Scheduled visits to outer villages are available with a 2.5–3 hour minimum booking or a £10–£15 travel contribution.
-            </p>
+            <h3>Check your postcode</h3>
+            <p>We cover all streets in these Eastbourne postcode districts:</p>
+            <div class="pc-badges">
+              <span class="pc-badge">BN21</span>
+              <span class="pc-badge">BN22</span>
+              <span class="pc-badge">BN23</span>
+            </div>
           </div>
+
           <div>
-            <strong style="font-size: 0.9rem; color: var(--primary-dark);">Core Territory (£0 Travel Fee):</strong>
-            <div class="area-chips">
-              <span class="chip">Hampden Park</span>
-              <span class="chip">Eastbourne Central</span>
-              <span class="chip">Old Town</span>
-              <span class="chip">Willingdon</span>
-              <span class="chip">Sovereign Harbour</span>
-              <span class="chip">Polegate</span>
-              <span class="chip">Pevensey Bay</span>
-              <span class="chip">Westham</span>
-            </div>
-            <div style="margin-top: 16px;">
-              <strong style="font-size: 0.9rem; color: var(--text-muted);">Outer Scheduled Areas:</strong>
-              <div class="area-chips">
-                <span class="chip outer">Hailsham</span>
-                <span class="chip outer">Heathfield</span>
-                <span class="chip outer">Surrounding Villages</span>
-              </div>
-            </div>
+            <form class="pc-form" id="postcodeForm">
+              <label for="pc-input" class="sr-only">Enter your postcode</label>
+              <input type="text" id="pc-input" name="postcode" placeholder="e.g. BN21 3AB" maxlength="10" autocomplete="postal-code" />
+              <button type="submit" class="btn btn-gold">Check</button>
+            </form>
+            <div class="pc-result" id="pcResult" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="areas-grid">
+          <div class="area-card reveal">
+            <h3>BN21 — Town &amp; Old Town</h3>
+            <p>Eastbourne Town Centre, Old Town, Upperton, Rodmill, Ocklynge &amp; surrounding residential roads.</p>
+          </div>
+          <div class="area-card reveal">
+            <h3>BN22 — Hampden Park &amp; Willingdon</h3>
+            <p>Hampden Park, Willingdon, Roselands, Bridgemere &amp; Seaside.</p>
+          </div>
+          <div class="area-card reveal">
+            <h3>BN23 — Sovereign Harbour &amp; Langney</h3>
+            <p>Sovereign Harbour, Langney, Shinewater, Stone Cross, Westham &amp; Pevensey Bay.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact & Quote Form -->
-    <section id="quote">
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact">
       <div class="container">
-        <div class="section-header">
-          <span>Book or Enquire</span>
-          <h2>Get a fast, no-obligation quote</h2>
-          <p>Fill in a few quick details below to open a pre-filled email straight to us, or call/text directly.</p>
-        </div>
+        <span class="eyebrow">Get in touch</span>
+        <h2>Get your free quote</h2>
+        <p class="section-lead">Tell us a little about your bathroom or home and what you need — we'll come back to you the same day.</p>
 
         <div class="contact-grid">
-          <div class="contact-info">
-            <div class="contact-card">
-              <h4>Phone / Text</h4>
-              <a href="tel:07512763201">07512 763201</a>
+          <div class="info-cards">
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.9 2.2z"/></svg></div>
+              <div>
+                <b>Call or text</b>
+                <a href="tel:+447512763201">07512 763201</a>
+                <span class="info-sub"><a href="sms:+447512763201">Send an SMS</a> for quick photo quotes</span>
+              </div>
             </div>
-            <div class="contact-card">
-              <h4>Email</h4>
-              <a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a>
+
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+              <div>
+                <b>WhatsApp</b>
+                <a href="https://wa.me/447512763201?text=Hi%20Williams%20Family%20Cleaning%2C%20I%27d%20like%20a%20quote%20please." target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+                <span class="info-sub">Fastest way to send bathroom photos</span>
+              </div>
             </div>
-            <div class="contact-card">
-              <h4>Base &amp; Availability</h4>
-              <p>Hampden Park, Eastbourne • Flexible daytime &amp; weekend slots</p>
+
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 7l10 6 10-6"/></svg></div>
+              <div>
+                <b>Email us</b>
+                <a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+              <div>
+                <b>Opening hours</b>
+                <span class="val">Mon–Sat, 8am–6pm</span>
+                <span class="info-sub">Out-of-hours &amp; emergency cleans available on request</span>
+              </div>
+            </div>
+
+            <div class="info-card reveal">
+              <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div>
+                <b>Where we work</b>
+                <span class="val">Eastbourne (BN21, BN22 &amp; BN23)</span>
+              </div>
             </div>
           </div>
 
-          <form class="quote-form" id="quoteForm">
-            <div class="form-row">
+          <form class="quote-form reveal" id="quoteForm" action="https://formspree.io/f/mqpqrleg" method="POST" novalidate>
+            <h3>Request a free quote</h3>
+            <p>Fill this in and we'll reply — usually the same day.</p>
+
+            <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input type="text" id="f-name" name="name" autocomplete="name" placeholder="e.g. Alex Taylor" required />
+            </div>
+
+            <div class="field-row">
               <div class="field">
-                <label for="clientName">Your Name</label>
-                <input type="text" id="clientName" name="clientName" placeholder="e.g. Sarah Jenkins" required />
+                <label for="f-phone">Phone number <small>(or email)</small></label>
+                <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="e.g. 07512 345678" />
               </div>
               <div class="field">
-                <label for="postcode">Area / Postcode</label>
-                <input type="text" id="postcode" name="postcode" placeholder="e.g. Old Town / BN21" required />
+                <label for="f-email">Email address <small>(optional)</small></label>
+                <input type="email" id="f-email" name="email" autocomplete="email" placeholder="e.g. alex@example.com" />
               </div>
             </div>
 
-            <div class="form-row">
+            <div class="field-row">
               <div class="field">
-                <label for="serviceType">Service Needed</label>
-                <select id="serviceType" name="serviceType">
-                  <option value="Regular Domestic Clean (£20/hr)">Regular Domestic Clean (£20/hr)</option>
-                  <option value="Deep Bathroom Reset (£45-£75)">Deep Bathroom Reset (£45–£75)</option>
-                  <option value="Oven & Hob Deep Clean (£55-£95)">Oven &amp; Hob Deep Clean (£55–£95)</option>
-                  <option value="Washing Machine Deep Clean (£30-£45)">Washing Machine Deep Clean (£30–£45)</option>
-                  <option value="Full Home Deep Clean">Full Home Deep Clean</option>
+                <label for="f-service">What do you need?</label>
+                <select id="f-service" name="service" required>
+                  <option value="" disabled selected>Choose a service…</option>
+                  <option value="Bathroom deep clean &amp; limescale removal (from £45)">Bathroom deep clean &amp; limescale removal (from £45)</option>
+                  <option value="Regular maintenance care (from £16/hr)">Regular maintenance care (from £16/hr)</option>
+                  <option value="One-off deep clean (from £120)">One-off deep clean (from £120)</option>
+                  <option value="End of tenancy clean (from £140)">End of tenancy clean (from £140)</option>
+                  <option value="Kitchen &amp; appliance clean (from £45)">Kitchen &amp; appliance clean (from £45)</option>
+                  <option value="Glass, mirrors &amp; shower screens (from £25)">Glass, mirrors &amp; shower screens (from £25)</option>
+                  <option value="Out-of-hours / emergency clean">Out-of-hours / emergency clean</option>
+                  <option value="Something else">Something else</option>
                 </select>
               </div>
               <div class="field">
-                <label for="frequency">Frequency</label>
-                <select id="frequency" name="frequency">
-                  <option value="One-Off">One-Off</option>
-                  <option value="Weekly">Weekly</option>
-                  <option value="Fortnightly">Fortnightly</option>
-                </select>
+                <label for="f-area">Your area / postcode</label>
+                <input type="text" id="f-area" name="area" autocomplete="postal-code" placeholder="e.g. Old Town, BN21" />
               </div>
             </div>
 
             <div class="field">
-              <label for="notes">Property Details &amp; Surfaces</label>
-              <textarea id="notes" name="notes" rows="3" placeholder="Number of bedrooms/bathrooms, preferred days, or any natural stone surfaces (marble, limestone, travertine)..."></textarea>
+              <label for="f-msg">Tell us about your home</label>
+              <textarea id="f-msg" name="message" placeholder="How many bathrooms, any stubborn limescale areas, preferred day/time (or if it's urgent)…"></textarea>
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Send Quote Enquiry</button>
-              <button type="button" id="copyEnquiryBtn" class="btn btn-outline">Copy Message Text</button>
-              <span class="status-msg" id="statusMsg">Copied to clipboard!</span>
+              <button type="submit" class="btn btn-teal" id="submitBtn" style="width:100%;">
+                Send my request
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+              </button>
             </div>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+            <p class="form-note">
+              Need an urgent clean or want to include a photo? Message us on <a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong></a> or call/text <strong>07512 763201</strong>.
+              <button type="button" class="text-link-btn" data-open-privacy>Privacy notice</button>.
+            </p>
           </form>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ================= FOOTER ================= -->
   <footer>
     <div class="container">
-      <p><strong>Williams Family Cleaning</strong> • Proprietor: Lee Williams (Sole Trader) • Eastbourne, East Sussex</p>
-      <p style="margin-top: 6px; font-size: 0.82rem;">100% Chlorine-Bleach-Free • Public Liability Insured • COSHH Compliant</p>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <div>
+              <b>Williams Family Cleaning</b>
+              <small>Bathroom Specialists</small>
+            </div>
+          </div>
+          <p class="blurb">A family-run, 100% bleach-free cleaning company in Eastbourne you can rely on. Brilliant bathrooms, happier homes.</p>
+        </div>
+
+        <div>
+          <h4>Quick links</h4>
+          <ul>
+            <li><a href="#services">Services &amp; prices</a></li>
+            <li><a href="#included">What's included</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#faq">Common questions</a></li>
+            <li><a href="#areas">Areas covered (BN21–BN23)</a></li>
+            <li><button type="button" data-open-privacy>Privacy notice</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="tel:+447512763201">07512 763201</a></li>
+            <li><a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
+            <li><a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a></li>
+            <li>Eastbourne · BN21, BN22 &amp; BN23</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Lee Williams. All rights reserved.</span>
+        <span>Bathroom &amp; Limescale Specialists · 100% Bleach-Free · Eastbourne</span>
+      </div>
     </div>
   </footer>
 
+  <!-- ================= PRIVACY NOTICE MODAL ================= -->
+  <dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="dialog-head">
+      <h3 id="privacyTitle">Privacy Notice (UK GDPR)</h3>
+      <button type="button" class="dialog-close" id="closePrivacy" aria-label="Close privacy notice">&times;</button>
+    </div>
+    <p><strong>How we use your details:</strong> When you send a quote request via our website form (powered by Formspree), WhatsApp, text, or email, we collect your name, contact details, postcode/area, and cleaning enquiry solely to prepare your quote and arrange any requested booking.</p>
+    <p><strong>No third-party sharing:</strong> We never sell your details or use them for spam marketing. Enquiry messages are only kept for as long as needed to reply and manage your clean.</p>
+    <p><strong>Your rights:</strong> You can ask us to update or delete your contact details at any time by emailing <a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a> or calling <a href="tel:+447512763201">07512 763201</a>.</p>
+  </dialog>
+
+  <!-- ================= MOBILE STICKY BAR ================= -->
+  <div class="mobile-bar" aria-label="Quick contact actions">
+    <a href="tel:+447512763201" class="mb-call">Call</a>
+    <a href="https://wa.me/447512763201?text=Hi%20Williams%20Family%20Cleaning%2C%20I%27d%20like%20a%20free%20quote%20please." target="_blank" rel="noopener noreferrer" class="mb-wa">WhatsApp</a>
+    <a href="#contact" class="mb-quote">Free quote</a>
+  </div>
+
   <script>
-    const form = document.getElementById('quoteForm');
-    const copyBtn = document.getElementById('copyEnquiryBtn');
-    const statusMsg = document.getElementById('statusMsg');
+    document.documentElement.classList.add('js');
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    function buildMessage() {
-      const name = document.getElementById('clientName').value.trim() || 'Client';
-      const area = document.getElementById('postcode').value.trim() || 'Eastbourne';
-      const service = document.getElementById('serviceType').value;
-      const freq = document.getElementById('frequency').value;
-      const notes = document.getElementById('notes').value.trim() || 'None specified';
+    // Sticky header shadow
+    const header = document.querySelector('header');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
-      return `Hi Lee,\n\nI'd like a quote from Williams Family Cleaning:\n\n` +
-        `• Name: ${name}\n` +
-        `• Area / Postcode: ${area}\n` +
-        `• Service: ${service}\n` +
-        `• Frequency: ${freq}\n` +
-        `• Notes / Surfaces: ${notes}\n\n` +
-        `Thanks!`;
+    // Accessible mobile menu
+    const navBtn = document.getElementById('navBtn');
+    const mainNav = document.getElementById('main-nav');
+    function setMenu(open, returnFocus = false) {
+      mainNav.classList.toggle('open', open);
+      navBtn.setAttribute('aria-expanded', String(open));
+      if (!open && returnFocus) navBtn.focus();
     }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const area = document.getElementById('postcode').value.trim() || 'Eastbourne';
-      const service = document.getElementById('serviceType').value;
-      const subject = encodeURIComponent(`Cleaning Quote Enquiry - ${service} (${area})`);
-      const body = encodeURIComponent(buildMessage());
-      window.location.href = `mailto:williamsfamilycleaners@gmail.com?subject=${subject}&body=${body}`;
+    navBtn.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mainNav.classList.contains('open')) setMenu(false, true);
+    });
+    document.addEventListener('click', e => {
+      if (mainNav.classList.contains('open') && !header.contains(e.target)) setMenu(false);
     });
 
-    copyBtn.addEventListener('click', async function () {
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // What's included tabs (with arrow-key navigation)
+    const incTabs = Array.from(document.querySelectorAll('.inc-tab'));
+    const incPanels = Array.from(document.querySelectorAll('.inc-panel'));
+    function activateTab(tab) {
+      incTabs.forEach(t => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      incPanels.forEach(p => {
+        p.hidden = p.id !== tab.getAttribute('aria-controls');
+      });
+    }
+    incTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = incTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + incTabs.length) % incTabs.length];
+          activateTab(next);
+          next.focus();
+        }
+      });
+    });
+
+    // Postcode quick-check (BN21 - BN23)
+    const pcForm = document.getElementById('postcodeForm');
+    const pcInput = document.getElementById('pc-input');
+    const pcResult = document.getElementById('pcResult');
+    const areaInput = document.getElementById('f-area');
+
+    pcForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = pcInput.value.trim().toUpperCase().replace(/\s+/g, ' ');
+      const compact = raw.replace(/\s+/g, '');
+      if (!compact) {
+        pcResult.textContent = 'Enter the start of your postcode (e.g. BN21) to check.';
+        return;
+      }
+      const match = compact.match(/^BN2([123])/);
+      if (match) {
+        const district = 'BN2' + match[1];
+        pcResult.innerHTML = 'Great news — we cover <strong>' + district + '</strong>! <button type="button" id="usePostcodeBtn">Use ' + raw + ' in quote form →</button>';
+        document.getElementById('usePostcodeBtn').addEventListener('click', () => {
+          areaInput.value = raw;
+          quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          quoteForm.classList.add('highlighted');
+          setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
+          setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 450);
+        });
+      } else {
+        pcResult.innerHTML = 'We mainly cover <strong>BN21, BN22 &amp; BN23</strong>, though we can sometimes help nearby depending on the job — <a href="#contact">message us to check</a>.';
+      }
+    });
+
+    // Privacy Notice modal
+    const privacyDialog = document.getElementById('privacyDialog');
+    const closePrivacy = document.getElementById('closePrivacy');
+    let lastPrivacyTrigger = null;
+    document.querySelectorAll('[data-open-privacy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lastPrivacyTrigger = btn;
+        privacyDialog.showModal();
+      });
+    });
+    closePrivacy.addEventListener('click', () => privacyDialog.close());
+    privacyDialog.addEventListener('click', e => {
+      if (e.target === privacyDialog) privacyDialog.close();
+    });
+    privacyDialog.addEventListener('close', () => {
+      if (lastPrivacyTrigger) lastPrivacyTrigger.focus();
+    });
+
+    // Service card / emergency banner -> prefill quote form & scroll
+    const quoteForm = document.getElementById('quoteForm');
+    const serviceSelect = document.getElementById('f-service');
+    document.querySelectorAll('[data-service]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-service');
+        for (const opt of serviceSelect.options) {
+          if (opt.value === val || opt.text === val) {
+            serviceSelect.value = opt.value;
+            break;
+          }
+        }
+        quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        quoteForm.classList.add('highlighted');
+        setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
+        setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 450);
+      });
+    });
+
+    // Formspree submission with WhatsApp/email fallback if offline
+    const FORM_ENDPOINT = 'https://formspree.io/f/mqpqrleg';
+    const CONTACT_EMAIL = 'williamsfamilycleaners@gmail.com';
+    const WHATSAPP_NUMBER = '447512763201';
+    const formStatus = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitBtnDefault = submitBtn.innerHTML;
+
+    function showStatus(html, isError = false) {
+      formStatus.innerHTML = html;
+      formStatus.className = 'form-status visible' + (isError ? ' error' : '');
+    }
+
+    function actionButtonsHtml(service, summary) {
+      const waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Williams Family Cleaning,\n\n' + summary);
+      const mailHref = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Quote request — ' + service) + '&body=' + encodeURIComponent(summary);
+      return (
+        '<div class="status-buttons">' +
+          '<a class="btn btn-wa" href="' + waHref + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>' +
+          '<a class="btn btn-teal" href="' + mailHref + '">Open Email App</a>' +
+          '<button type="button" class="btn btn-outline" id="copySummaryBtn">Copy Details</button>' +
+        '</div>'
+      );
+    }
+
+    quoteForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const name = quoteForm.name.value.trim();
+      const phone = quoteForm.phone.value.trim();
+      const email = quoteForm.email.value.trim();
+      const service = quoteForm.service.value;
+      const area = quoteForm.area.value.trim();
+      const message = quoteForm.message.value.trim();
+
+      if (!name) {
+        showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true);
+        quoteForm.name.focus();
+        return;
+      }
+      if (!phone && !email) {
+        showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true);
+        quoteForm.phone.focus();
+        return;
+      }
+      if (!service) {
+        showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true);
+        quoteForm.service.focus();
+        return;
+      }
+
+      const payload = {
+        name,
+        phone: phone || '(not provided)',
+        service,
+        area: area || '(not provided)',
+        message: message || '(not provided)',
+        _subject: 'Quote request — ' + service
+      };
+      if (email) payload.email = email;
+
+      const summary =
+        'Name: ' + name + '\n' +
+        (phone ? 'Phone: ' + phone + '\n' : '') +
+        (email ? 'Email: ' + email + '\n' : '') +
+        'Service: ' + service + '\n' +
+        (area ? 'Area: ' + area + '\n' : '') +
+        '\nDetails:\n' + (message || '(not specified)');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
       try {
-        await navigator.clipboard.writeText(buildMessage());
-        statusMsg.style.display = 'inline';
-        setTimeout(() => { statusMsg.style.display = 'none'; }, 3000);
-      } catch (err) {
-        alert('Please select and copy your details manually.');
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Request failed');
+        quoteForm.reset();
+        const safeName = name.replace(/[<>&"]/g, '');
+        showStatus('<h4>Request sent — thank you, ' + safeName + '!</h4><p>We’ve received your details and will be in touch today. Need to send a bathroom photo too? Message us on WhatsApp anytime.</p>');
+      } catch {
+        showStatus('<h4>Could not send automatically</h4><p>Please send your request in one tap using WhatsApp or your email app below:</p>' + actionButtonsHtml(service, summary), true);
+        const copyBtn = document.getElementById('copySummaryBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(summary);
+              copyBtn.textContent = 'Copied!';
+            } catch {
+              copyBtn.textContent = 'Copy manually';
+            }
+          });
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitBtnDefault;
       }
     });
   </script>
 </body>
 </html>
+```
+
+*(If your `logo.png` is bright blue and you'd prefer a palette that matches it directly instead—like **Rich Midnight Navy + Warm Coral/Amber**—let me know and I can swap the `:root` variables in seconds.)*
