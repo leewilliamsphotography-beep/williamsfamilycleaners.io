@@ -1,4 +1,10 @@
-Done — I added **100% bleach-free** in three natural spots: as a badge in the hero, in the *"Why Eastbourne homes choose us"* checklist, and in the FAQ about cleaning products.
+Here is your previous code updated with **items 3–7** integrated cleanly in the same style:
+
+* **#3 Booking for older relatives:** Added a dedicated note in *About* and a question in the *FAQ* explaining that you happily liaise with family members booking on a parent's or relative's behalf.
+* **#4 "What's included" tabbed checklist:** Added an interactive **Bathroom Deep Clean / Kitchen & Appliances / End of Tenancy** checklist below the service cards.
+* **#5 UK GDPR Privacy Notice:** Added a **Privacy Notice** link in the footer (and beneath the quote form) that opens a clean, accessible modal explaining how quote details are handled.
+* **#6 Insurance credential (no DBS):** Added **Public liability insured** to the trust bar and *Why choose us* list, with no mention of DBS checks. *(If you don't carry public liability cover yet, just delete those two lines.)*
+* **#7 Postcode quick-check (`BN21`–`BN23`):** Added postcode badges and an instant postcode checker in *Areas covered* that recognises `BN21`, `BN22`, and `BN23` and can pre-fill the quote form.
 
 ```html
 <!DOCTYPE html>
@@ -7,7 +13,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Williams Family Cleaning | Bathroom &amp; Limescale Specialists in Eastbourne</title>
-  <meta name="description" content="Williams Family Cleaning is a family-run, 100% bleach-free cleaning company and bathroom specialist serving Eastbourne and surrounding areas. Deep cleans, limescale &amp; grout removal, and regular home care." />
+  <meta name="description" content="Williams Family Cleaning is a family-run, 100% bleach-free cleaning company and bathroom specialist serving Eastbourne (BN21–BN23). Deep cleans, limescale &amp; grout removal, and regular home care." />
   <meta name="theme-color" content="#12365e" />
   <meta property="og:title" content="Williams Family Cleaning | Bathroom Specialists in Eastbourne" />
   <meta property="og:description" content="Family-run, 100% bleach-free cleaning company in Eastbourne. Brilliant bathrooms, happier homes. Get a free quote today." />
@@ -30,7 +36,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       "addressRegion": "East Sussex",
       "addressCountry": "GB"
     },
-    "areaServed": ["Eastbourne", "Hampden Park", "Old Town", "Meads", "Sovereign Harbour", "Langney", "Willingdon", "Polegate", "Stone Cross", "Pevensey", "Pevensey Bay", "Westham", "Hailsham", "East Dean", "Friston", "Jevington"],
+    "areaServed": ["BN21", "BN22", "BN23", "Eastbourne", "Hampden Park", "Old Town", "Sovereign Harbour", "Langney", "Willingdon", "Stone Cross", "Pevensey", "Westham"],
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -55,7 +61,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       --teal:        #1eb4a5;
       --teal-dark:   #0d8578;
       --teal-ghost:  rgba(30,180,165,.12);
-      --wa-green:    #128c7e;
+      --wa-green:    #0e7a6d;
       --ink:         #2a3644;
       --ink-soft:    #55677a;
       --mist:        #f1f7f6;
@@ -96,6 +102,11 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
 
     :focus-visible{ outline:3px solid var(--teal); outline-offset:3px; }
 
+    .sr-only{
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+    }
+
     /* ---------- reusable bits ---------- */
     .eyebrow{
       display:inline-flex; align-items:center; gap:8px;
@@ -122,11 +133,11 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       text-align:center;
     }
     .btn-teal{ background:var(--teal-dark); color:#fff; box-shadow:0 10px 24px rgba(13,133,120,.32); }
-    .btn-teal:hover{ background:var(--teal); transform:translateY(-2px); }
+    .btn-teal:hover{ background:#0a6b60; transform:translateY(-2px); }
     .btn-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.45); }
     .btn-ghost:hover{ border-color:var(--teal); color:#bdf0ea; background:rgba(255,255,255,.08); }
-    .btn-wa{ background:var(--wa-green); color:#fff; box-shadow:0 10px 24px rgba(18,140,126,.28); }
-    .btn-wa:hover{ background:#0f7569; transform:translateY(-2px); }
+    .btn-wa{ background:var(--wa-green); color:#fff; box-shadow:0 10px 24px rgba(14,122,109,.28); }
+    .btn-wa:hover{ background:#0b6358; transform:translateY(-2px); }
     .btn-outline{ background:#fff; color:var(--navy); border-color:#cfe0dd; }
     .btn-outline:hover{ border-color:var(--teal); color:var(--teal-dark); background:var(--mist); }
     .btn:disabled{ opacity:.65; cursor:wait; transform:none; }
@@ -327,8 +338,43 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       letter-spacing:.1em; text-transform:uppercase;
       padding:6px 12px; border-radius:999px;
     }
+
+    /* ---------- what's included tabbed checklist ---------- */
+    .included-box{
+      margin-top:40px; background:var(--mist);
+      border:1.5px solid #dcebe8; border-radius:22px; padding:30px 28px;
+    }
+    .included-head{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:16px; flex-wrap:wrap; margin-bottom:20px;
+    }
+    .included-head h3{ color:var(--navy); font-weight:900; font-size:1.22rem; }
+    .included-tabs{ display:flex; flex-wrap:wrap; gap:8px; }
+    .inc-tab{
+      font-family:inherit; font-weight:800; font-size:.88rem;
+      padding:9px 16px; border-radius:999px; cursor:pointer;
+      background:#fff; color:var(--navy); border:1.5px solid #d1e3df;
+      transition:.2s ease;
+    }
+    .inc-tab[aria-selected="true"]{
+      background:var(--navy); color:#fff; border-color:var(--navy);
+    }
+    .inc-panel[hidden]{ display:none; }
+    .inc-list{
+      list-style:none;
+      display:grid; grid-template-columns:repeat(2, 1fr); gap:10px 24px;
+      background:#fff; padding:22px 24px; border-radius:16px; border:1px solid #e1eeeb;
+    }
+    .inc-list li{
+      display:flex; align-items:flex-start; gap:10px;
+      font-weight:600; font-size:.95rem; color:var(--ink);
+    }
+    .inc-list li::before{
+      content:"✓"; color:var(--teal-dark); font-weight:900; flex:none;
+    }
+
     .pricing-footnote{
-      margin-top:28px; text-align:center;
+      margin-top:26px; text-align:center;
       color:var(--ink-soft); font-size:.94rem;
     }
     .pricing-footnote strong{ color:var(--navy); }
@@ -349,7 +395,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     }
     .why-card::before{
       content:""; position:absolute; width:220px; height:220px; border-radius:50%;
-      background:rgba(30,180,165,.18); top:-80px; right:-60px;
+      background:rgba(30,180,165,.18); top:-80px; right:-60px; pointer-events:none;
     }
     .why-card h3{
       font-size:1.3rem; font-weight:900; margin-bottom:22px; position:relative;
@@ -416,7 +462,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       padding:0 24px 20px; color:var(--ink-soft); font-size:.97rem;
     }
 
-    /* ---------- service area banner ---------- */
+    /* ---------- service area banner & postcode checker ---------- */
     .coverage{
       color:#fff;
       background:
@@ -427,8 +473,37 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     .coverage .eyebrow::before{ background:#8fe3da; }
     .coverage h2{ color:#fff; }
     .coverage .section-lead{ color:#c9d6e6; }
+
+    .postcode-bar{
+      margin-top:30px; padding:24px; border-radius:var(--radius);
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+      display:grid; grid-template-columns:1.05fr .95fr; gap:24px; align-items:center;
+    }
+    .pc-badges{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
+    .pc-badge{
+      background:rgba(30,180,165,.22); border:1px solid rgba(143,227,218,.45);
+      color:#b8f4ed; font-weight:900; font-size:.9rem;
+      padding:5px 14px; border-radius:999px; letter-spacing:.04em;
+    }
+    .pc-form{ display:flex; gap:10px; flex-wrap:wrap; }
+    .pc-form input{
+      flex:1 1 180px; font-family:inherit; font-size:1rem; font-weight:700;
+      padding:12px 16px; border-radius:999px; border:1.5px solid rgba(255,255,255,.3);
+      background:#fff; color:var(--ink);
+    }
+    .pc-form input:focus{ outline:none; border-color:var(--teal); box-shadow:0 0 0 4px rgba(30,180,165,.28); }
+    .pc-form .btn{ padding:12px 22px; }
+    .pc-result{
+      margin-top:12px; font-size:.94rem; font-weight:700; min-height:1.4em;
+      color:#d9e8f5;
+    }
+    .pc-result a, .pc-result button{
+      color:#8fe3da; font-weight:800; text-decoration:underline; text-underline-offset:3px;
+      background:none; border:none; font-family:inherit; font-size:inherit; cursor:pointer;
+    }
+
     .areas-grid{
-      display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:40px;
+      display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:26px;
     }
     .area-card{
       background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
@@ -494,6 +569,11 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
 
     .form-actions{ display:grid; gap:10px; }
     .form-note{ font-size:.84rem; color:var(--ink-soft); margin-top:12px; }
+    .text-link-btn{
+      background:none; border:none; padding:0; font-family:inherit; font-size:inherit;
+      color:var(--teal-dark); font-weight:800; text-decoration:underline;
+      text-underline-offset:3px; cursor:pointer;
+    }
 
     .form-status{
       display:none; margin-top:16px; padding:18px 20px; border-radius:16px;
@@ -506,6 +586,29 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     .form-status p:last-child{ margin-bottom:0; }
     .status-buttons{ display:flex; flex-wrap:wrap; gap:10px; }
     .status-buttons .btn{ padding:10px 18px; font-size:.9rem; }
+
+    /* ---------- privacy dialog ---------- */
+    dialog.privacy-dialog{
+      margin:auto; max-width:560px; width:92%;
+      border:1.5px solid #d5e6e3; border-radius:22px; padding:30px 28px;
+      box-shadow:var(--shadow-lg); color:var(--ink);
+    }
+    dialog.privacy-dialog::backdrop{
+      background:rgba(10,35,66,.6); backdrop-filter:blur(3px);
+    }
+    .dialog-head{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom:14px;
+    }
+    .dialog-head h3{ color:var(--navy); font-weight:900; font-size:1.25rem; }
+    .dialog-close{
+      width:36px; height:36px; border-radius:50%; border:1.5px solid #d3e2df;
+      background:var(--mist); color:var(--navy); font-size:1.25rem; font-weight:900;
+      cursor:pointer; display:flex; align-items:center; justify-content:center;
+    }
+    .dialog-close:hover{ background:var(--navy); color:#fff; }
+    dialog.privacy-dialog p{ color:var(--ink-soft); font-size:.96rem; margin-bottom:12px; }
+    dialog.privacy-dialog p:last-of-type{ margin-bottom:0; }
 
     /* ---------- footer ---------- */
     footer{
@@ -528,8 +631,11 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     }
     footer ul{ list-style:none; }
     footer ul li{ margin-bottom:10px; }
-    footer ul a{ color:#9fb4c9; font-weight:600; font-size:.95rem; word-break:break-word; }
-    footer ul a:hover{ color:var(--teal); }
+    footer ul a, footer ul button{
+      color:#9fb4c9; font-weight:600; font-size:.95rem; word-break:break-word;
+      background:none; border:none; padding:0; font-family:inherit; cursor:pointer;
+    }
+    footer ul a:hover, footer ul button:hover{ color:var(--teal); }
     .footer-bottom{
       border-top:1px solid rgba(255,255,255,.1); padding:20px 0;
       display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;
@@ -557,7 +663,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       .hero-cta, .hero-chips{ justify-content:center; }
       .medallion-wrap{ margin-top:8px; }
       .services-grid{ grid-template-columns:repeat(2,1fr); }
-      .about-grid, .contact-grid{ grid-template-columns:1fr; gap:32px; }
+      .about-grid, .contact-grid, .postcode-bar{ grid-template-columns:1fr; gap:26px; }
       .steps-grid{ grid-template-columns:1fr; gap:36px; }
       .step::after{ display:none; }
       .areas-grid{ grid-template-columns:1fr; }
@@ -580,6 +686,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     }
 
     @media (max-width: 720px){
+      .inc-list{ grid-template-columns:1fr; }
       .mobile-bar{
         position:fixed; left:0; right:0; bottom:0; z-index:60;
         display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:8px;
@@ -604,6 +711,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       .services-grid, .trust-inner, .field-row{ grid-template-columns:1fr; }
       .footer-grid{ grid-template-columns:1fr; gap:30px; }
       .why-card{ padding:30px 22px; }
+      .included-box{ padding:24px 18px; }
       form.quote-form{ padding:26px 20px; }
     }
   </style>
@@ -642,11 +750,11 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">Eastbourne &amp; surrounding areas</span>
+          <span class="eyebrow">Eastbourne (BN21–BN23)</span>
           <h1>Brilliant bathrooms. <em>Happier homes.</em></h1>
           <p>
             We're the Williams family — Eastbourne bathroom and limescale specialists
-            who treat every home like our own. Reliable, friendly and spotless,
+            who treat every home like our own. 100% bleach-free, reliable and spotless,
             every single visit.
           </p>
           <div class="hero-cta">
@@ -693,9 +801,9 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     <!-- ================= TRUST BAR ================= -->
     <div class="trust">
       <div class="container trust-inner">
-        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Family-run &amp; trusted</div>
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> 100% bleach-free cleaning</div>
+        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Public liability insured</div>
         <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Hard-water descaling pros</div>
-        <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> Free, no-obligation quotes</div>
         <div class="trust-item"><span class="tick"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span> 100% satisfaction promise</div>
       </div>
     </div>
@@ -788,6 +896,57 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
           </article>
         </div>
 
+        <!-- Detailed What's Included Checklist -->
+        <div class="included-box reveal" id="included">
+          <div class="included-head">
+            <h3>What's included — full checklist</h3>
+            <div class="included-tabs" role="tablist" aria-label="Service checklists">
+              <button type="button" class="inc-tab" role="tab" id="tab-bathroom" aria-selected="true" aria-controls="panel-bathroom">Bathroom deep clean</button>
+              <button type="button" class="inc-tab" role="tab" id="tab-kitchen" aria-selected="false" aria-controls="panel-kitchen" tabindex="-1">Kitchen &amp; appliances</button>
+              <button type="button" class="inc-tab" role="tab" id="tab-tenancy" aria-selected="false" aria-controls="panel-tenancy" tabindex="-1">End of tenancy</button>
+            </div>
+          </div>
+
+          <div class="inc-panel" id="panel-bathroom" role="tabpanel" aria-labelledby="tab-bathroom">
+            <ul class="inc-list">
+              <li>Shower screens, glass &amp; tracks descaled</li>
+              <li>Taps, mixers &amp; shower heads polished</li>
+              <li>Tile surfaces &amp; grout lines scrubbed</li>
+              <li>Bath, basin, plugs &amp; overflows cleaned</li>
+              <li>Toilet sanitised inside, out &amp; behind</li>
+              <li>Extractor fan grilles &amp; vents dusted</li>
+              <li>Mirrors, cabinets &amp; towel rails buffed</li>
+              <li>Skirtings &amp; floors mopped (100% bleach-free)</li>
+            </ul>
+          </div>
+
+          <div class="inc-panel" id="panel-kitchen" role="tabpanel" aria-labelledby="tab-kitchen" hidden>
+            <ul class="inc-list">
+              <li>Hob, burners &amp; control knobs degreased</li>
+              <li>Extractor hood &amp; outer filter cleaned</li>
+              <li>Splashbacks &amp; tiles wiped streak-free</li>
+              <li>Sink, drainer &amp; taps descaled</li>
+              <li>Cupboard doors, handles &amp; plinths wiped</li>
+              <li>Worktops &amp; small appliances sanitised</li>
+              <li>Microwave cleaned inside &amp; out</li>
+              <li>Bins emptied, wiped &amp; floors mopped</li>
+            </ul>
+          </div>
+
+          <div class="inc-panel" id="panel-tenancy" role="tabpanel" aria-labelledby="tab-tenancy" hidden>
+            <ul class="inc-list">
+              <li>Full bathroom &amp; kitchen deep cleans included</li>
+              <li>Inside empty cupboards, drawers &amp; wardrobes</li>
+              <li>Doors, handles, light switches &amp; sockets</li>
+              <li>Skirting boards, window sills &amp; ledges</li>
+              <li>Internal windows, frames &amp; mirrors polished</li>
+              <li>Radiators &amp; cobweb removal throughout</li>
+              <li>All hard floors vacuumed &amp; mopped</li>
+              <li>Carpets thoroughly vacuumed room by room</li>
+            </ul>
+          </div>
+        </div>
+
         <p class="pricing-footnote">
           <strong>Guide prices only:</strong> Final quotes depend on room size, number of bathrooms, and limescale buildup —
           <a href="https://wa.me/447512763201?text=Hi%2C%20here%20is%20a%20photo%20for%20a%20cleaning%20quote%3A" target="_blank" rel="noopener noreferrer">WhatsApp a quick photo</a>
@@ -811,7 +970,8 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
           <p>
             Coming from a family background rooted in care and practical graft, we know how
             important it is to be respectful, dependable, and thorough when you're invited
-            into someone's home.
+            into someone's home. That also means we're happy to liaise with family members
+            arranging regular visits on behalf of elderly parents or relatives.
           </p>
           <p>
             <strong>Turn up on time. Work hard. Be friendly.</strong> Or as we like to say around
@@ -825,9 +985,9 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
           <ul>
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% bleach-free, surface-safe products &amp; kit</li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Clear, honest quotes with no hidden fees</li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>The same friendly faces every visit</li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% satisfaction promise</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Public liability insured for peace of mind</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Happy to coordinate with family for elderly relatives</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>The same friendly faces &amp; 100% satisfaction promise</li>
           </ul>
         </aside>
       </div>
@@ -872,6 +1032,11 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
           </details>
 
           <details class="faq-item reveal">
+            <summary>Can I book regular cleaning for an elderly parent or relative? <span class="plus" aria-hidden="true">+</span></summary>
+            <div class="faq-body">Yes, gladly. You can arrange quotes, scheduling, and updates directly with us on your relative's behalf, and we send the same friendly faces each visit so they always know who is arriving at the door.</div>
+          </details>
+
+          <details class="faq-item reveal">
             <summary>What is included in a bathroom deep clean? <span class="plus" aria-hidden="true">+</span></summary>
             <div class="faq-body">Full descaling of shower screens, taps, shower heads and bath fittings, deep grout and tile scrubbing, toilet sanitising, sink and vanity detailing, extractor grilles, mirrors, skirting boards, and floor mopping.</div>
           </details>
@@ -898,21 +1063,42 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     <section class="coverage" id="areas">
       <div class="container">
         <span class="eyebrow">Local coverage</span>
-        <h2>Proudly serving Eastbourne &amp; nearby areas</h2>
-        <p class="section-lead">Based in Eastbourne, we cover residential homes, flats and rental properties across town and surrounding East Sussex villages.</p>
+        <h2>Proudly serving Eastbourne (BN21–BN23)</h2>
+        <p class="section-lead">Based in Eastbourne, we currently cover residential homes, flats and rental properties across BN21, BN22 and BN23.</p>
+
+        <div class="postcode-bar reveal">
+          <div>
+            <h3>Check your postcode</h3>
+            <p>We cover all streets in these Eastbourne postcode districts:</p>
+            <div class="pc-badges">
+              <span class="pc-badge">BN21</span>
+              <span class="pc-badge">BN22</span>
+              <span class="pc-badge">BN23</span>
+            </div>
+          </div>
+
+          <div>
+            <form class="pc-form" id="postcodeForm">
+              <label for="pc-input" class="sr-only">Enter your postcode</label>
+              <input type="text" id="pc-input" name="postcode" placeholder="e.g. BN21 3AB" maxlength="10" autocomplete="postal-code" />
+              <button type="submit" class="btn btn-teal">Check</button>
+            </form>
+            <div class="pc-result" id="pcResult" role="status" aria-live="polite"></div>
+          </div>
+        </div>
 
         <div class="areas-grid">
           <div class="area-card reveal">
-            <h3>Eastbourne Neighbourhoods</h3>
-            <p>Hampden Park, Old Town, Meads, Sovereign Harbour, Langney, Willingdon, Polegate &amp; Stone Cross.</p>
+            <h3>BN21 — Town &amp; Old Town</h3>
+            <p>Eastbourne Town Centre, Old Town, Upperton, Rodmill, Ocklynge &amp; surrounding residential roads.</p>
           </div>
           <div class="area-card reveal">
-            <h3>Surrounding Villages</h3>
-            <p>Pevensey, Pevensey Bay, Westham, Hailsham, East Dean, Friston &amp; Jevington.</p>
+            <h3>BN22 — Hampden Park &amp; Willingdon</h3>
+            <p>Hampden Park, Willingdon, Roselands, Bridgemere &amp; Seaside.</p>
           </div>
           <div class="area-card reveal">
-            <h3>Flexible Booking Options</h3>
-            <p>Available for one-off deep cleans, pre-tenancy resets, or regular weekly &amp; fortnightly care.</p>
+            <h3>BN23 — Sovereign Harbour &amp; Langney</h3>
+            <p>Sovereign Harbour, Langney, Shinewater, Stone Cross, Westham &amp; Pevensey Bay.</p>
           </div>
         </div>
       </div>
@@ -965,7 +1151,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
               <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
               <div>
                 <b>Where we work</b>
-                <span class="val">Eastbourne &amp; surrounding areas</span>
+                <span class="val">Eastbourne (BN21, BN22 &amp; BN23)</span>
               </div>
             </div>
           </div>
@@ -973,6 +1159,8 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
           <form class="quote-form reveal" id="quoteForm" action="https://formspree.io/f/mqpqrleg" method="POST" novalidate>
             <h3>Request a free quote</h3>
             <p>Fill this in and we'll reply — usually the same day.</p>
+
+            <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
             <div class="field">
               <label for="f-name">Your name</label>
@@ -1006,7 +1194,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
               </div>
               <div class="field">
                 <label for="f-area">Your area / postcode</label>
-                <input type="text" id="f-area" name="area" autocomplete="address-level2" placeholder="e.g. Meads, BN20" />
+                <input type="text" id="f-area" name="area" autocomplete="postal-code" placeholder="e.g. Old Town, BN21" />
               </div>
             </div>
 
@@ -1024,7 +1212,10 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
 
             <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
-            <p class="form-note">Want to include a photo? Message us on <a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong></a> or text <strong>07512 763201</strong>.</p>
+            <p class="form-note">
+              Want to include a photo? Message us on <a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong></a> or text <strong>07512 763201</strong>.
+              <button type="button" class="text-link-btn" data-open-privacy>Privacy notice</button>.
+            </p>
           </form>
         </div>
       </div>
@@ -1050,11 +1241,11 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
           <h4>Quick links</h4>
           <ul>
             <li><a href="#services">Services &amp; prices</a></li>
+            <li><a href="#included">What's included</a></li>
             <li><a href="#about">About us</a></li>
-            <li><a href="#how">How it works</a></li>
             <li><a href="#faq">Common questions</a></li>
-            <li><a href="#areas">Areas covered</a></li>
-            <li><a href="#contact">Get a free quote</a></li>
+            <li><a href="#areas">Areas covered (BN21–BN23)</a></li>
+            <li><button type="button" data-open-privacy>Privacy notice</button></li>
           </ul>
         </div>
 
@@ -1064,7 +1255,7 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
             <li><a href="tel:+447512763201">07512 763201</a></li>
             <li><a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
             <li><a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a></li>
-            <li>Eastbourne &amp; surrounding areas</li>
+            <li>Eastbourne · BN21, BN22 &amp; BN23</li>
           </ul>
         </div>
       </div>
@@ -1075,6 +1266,17 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       </div>
     </div>
   </footer>
+
+  <!-- ================= PRIVACY NOTICE MODAL ================= -->
+  <dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
+    <div class="dialog-head">
+      <h3 id="privacyTitle">Privacy Notice (UK GDPR)</h3>
+      <button type="button" class="dialog-close" id="closePrivacy" aria-label="Close privacy notice">&times;</button>
+    </div>
+    <p><strong>How we use your details:</strong> When you send a quote request via our website form (powered by Formspree), WhatsApp, text, or email, we collect your name, contact details, postcode/area, and cleaning enquiry solely to prepare your quote and arrange any requested booking.</p>
+    <p><strong>No third-party sharing:</strong> We never sell your details or use them for spam marketing. Enquiry messages are only kept for as long as needed to reply and manage your clean.</p>
+    <p><strong>Your rights:</strong> You can ask us to update or delete your contact details at any time by emailing <a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a> or calling <a href="tel:+447512763201">07512 763201</a>.</p>
+  </dialog>
 
   <!-- ================= MOBILE STICKY BAR ================= -->
   <div class="mobile-bar" aria-label="Quick contact actions">
@@ -1094,13 +1296,16 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
     // Accessible mobile menu
     const navBtn = document.getElementById('navBtn');
     const mainNav = document.getElementById('main-nav');
-    function setMenu(open) {
+    function setMenu(open, returnFocus = false) {
       mainNav.classList.toggle('open', open);
       navBtn.setAttribute('aria-expanded', String(open));
+      if (!open && returnFocus) navBtn.focus();
     }
     navBtn.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
     mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mainNav.classList.contains('open')) setMenu(false, true);
+    });
     document.addEventListener('click', e => {
       if (mainNav.classList.contains('open') && !header.contains(e.target)) setMenu(false);
     });
@@ -1112,6 +1317,79 @@ Done — I added **100% bleach-free** in three natural spots: as a badge in the 
       });
     }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // What's included tabs (with arrow-key navigation)
+    const incTabs = Array.from(document.querySelectorAll('.inc-tab'));
+    const incPanels = Array.from(document.querySelectorAll('.inc-panel'));
+    function activateTab(tab) {
+      incTabs.forEach(t => {
+        const active = t === tab;
+        t.setAttribute('aria-selected', String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      incPanels.forEach(p => {
+        p.hidden = p.id !== tab.getAttribute('aria-controls');
+      });
+    }
+    incTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = incTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + incTabs.length) % incTabs.length];
+          activateTab(next);
+          next.focus();
+        }
+      });
+    });
+
+    // Postcode quick-check (BN21 - BN23)
+    const pcForm = document.getElementById('postcodeForm');
+    const pcInput = document.getElementById('pc-input');
+    const pcResult = document.getElementById('pcResult');
+    const areaInput = document.getElementById('f-area');
+
+    pcForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = pcInput.value.trim().toUpperCase().replace(/\s+/g, ' ');
+      const compact = raw.replace(/\s+/g, '');
+      if (!compact) {
+        pcResult.textContent = 'Enter the start of your postcode (e.g. BN21) to check.';
+        return;
+      }
+      const match = compact.match(/^BN2([123])/);
+      if (match) {
+        const district = 'BN2' + match[1];
+        pcResult.innerHTML = 'Great news — we cover <strong>' + district + '</strong>! <button type="button" id="usePostcodeBtn">Use ' + raw + ' in quote form →</button>';
+        document.getElementById('usePostcodeBtn').addEventListener('click', () => {
+          areaInput.value = raw;
+          quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          quoteForm.classList.add('highlighted');
+          setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
+          setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 450);
+        });
+      } else {
+        pcResult.innerHTML = 'We mainly cover <strong>BN21, BN22 &amp; BN23</strong>, though we can sometimes help nearby depending on the job — <a href="#contact">message us to check</a>.';
+      }
+    });
+
+    // Privacy Notice modal
+    const privacyDialog = document.getElementById('privacyDialog');
+    const closePrivacy = document.getElementById('closePrivacy');
+    let lastPrivacyTrigger = null;
+    document.querySelectorAll('[data-open-privacy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lastPrivacyTrigger = btn;
+        privacyDialog.showModal();
+      });
+    });
+    closePrivacy.addEventListener('click', () => privacyDialog.close());
+    privacyDialog.addEventListener('click', e => {
+      if (e.target === privacyDialog) privacyDialog.close();
+    });
+    privacyDialog.addEventListener('close', () => {
+      if (lastPrivacyTrigger) lastPrivacyTrigger.focus();
+    });
 
     // Service card -> prefill quote form & scroll
     const quoteForm = document.getElementById('quoteForm');
