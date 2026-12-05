@@ -144,8 +144,13 @@
     .btn-outline:hover{ border-color:var(--accent-dark); color:var(--accent-dark); background:var(--mist); }
     .btn:disabled{ opacity:.65; cursor:wait; transform:none; }
 
-    .logo-img{
-      width:auto; height:auto; object-fit:contain; flex:none;
+    .logo-mark{
+      background-image:var(--logo);
+      background-size:contain;
+      background-repeat:no-repeat;
+      background-position:center;
+      display:inline-block;
+      flex:none;
     }
 
     /* ---------- header ---------- */
@@ -161,8 +166,9 @@
       gap:18px; padding:10px 0;
     }
     .brand{ display:flex; align-items:center; gap:10px; }
-    .brand .logo-img{
-      height:46px; max-width:210px;
+    .brand .logo-mark{
+      width:185px; height:52px;
+      background-position:left center;
     }
 
     nav.main-nav{ display:flex; align-items:center; gap:24px; }
@@ -243,16 +249,16 @@
       position:relative;
       background:#fff;
       border-radius:24px;
-      padding:28px 26px;
+      padding:26px 24px;
       display:flex; align-items:center; justify-content:center;
-      min-height:195px;
       box-shadow:
         0 28px 65px rgba(0,0,0,.35),
         0 0 0 8px rgba(43,186,235,.18);
       animation:float 7s ease-in-out infinite;
     }
-    .logo-card .logo-img{
-      width:100%; max-height:145px;
+    .logo-card .logo-mark{
+      width:100%;
+      height:155px;
     }
     .showcase-meta{
       display:grid; grid-template-columns:1fr 1fr; gap:12px;
@@ -645,9 +651,14 @@
     .field input[aria-invalid="true"], .field select[aria-invalid="true"]{
       border-color:#c9423e; box-shadow:0 0 0 3px rgba(201,66,62,.16);
     }
-    .field textarea{ resize:vertical; min-height:104px; }
+    .field textarea{ resize:vertical; min-height:112px; }
 
-    /* quick-tap helper chips */
+    /* quick-tap helper chips (toggleable) */
+    .msg-label-row{
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      margin-bottom:6px;
+    }
+    .msg-label-row label{ margin-bottom:0; }
     .quick-chips{
       display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px;
     }
@@ -661,7 +672,7 @@
     .q-chip:hover{
       border-color:var(--accent-dark); color:var(--accent-dark);
     }
-    .q-chip.added{
+    .q-chip[aria-pressed="true"]{
       background:var(--accent-dark); color:#fff; border-color:var(--accent-dark);
     }
     .field-tip{
@@ -742,10 +753,10 @@
     .footer-logo-box{
       display:inline-flex; align-items:center; justify-content:center;
       background:#fff; border-radius:14px; padding:10px 14px;
-      margin-bottom:16px; max-width:250px;
+      margin-bottom:16px; width:240px;
     }
-    .footer-logo-box .logo-img{
-      max-height:54px; width:100%;
+    .footer-logo-box .logo-mark{
+      width:100%; height:56px;
     }
     footer p.blurb{ font-size:.94rem; max-width:340px; }
     footer h4{
@@ -833,9 +844,9 @@
       header{ position:relative; }
       section{ padding:64px 0; }
       .hero{ padding:56px 0 72px; }
-      .brand .logo-img{ height:40px; max-width:185px; }
-      .logo-card{ padding:22px 18px; min-height:165px; }
-      .logo-card .logo-img{ max-height:120px; }
+      .brand .logo-mark{ width:165px; height:46px; }
+      .logo-card{ padding:22px 18px; }
+      .logo-card .logo-mark{ height:128px; }
       .showcase-stat{ text-align:center; }
       .services-grid, .trust-inner, .field-row{ grid-template-columns:1fr; }
       .footer-grid{ grid-template-columns:1fr; gap:30px; }
@@ -854,7 +865,7 @@
   <header id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Williams Family Cleaners — home">
-        <img class="logo-img" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" />
+        <span class="logo-mark" role="img" aria-label="Williams Family Cleaners — Bathroom Specialists"></span>
       </a>
 
       <button type="button" class="hamburger" id="navBtn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
@@ -917,7 +928,7 @@
         <div class="showcase-wrap">
           <div class="showcase-stack">
             <div class="logo-card">
-              <img class="logo-img" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" />
+              <span class="logo-mark" role="img" aria-label="Williams Family Cleaners logo"></span>
               <svg class="spark s1" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
               <svg class="spark s2" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
             </div>
@@ -1386,13 +1397,21 @@
             </div>
 
             <div class="field">
-              <label for="f-msg">Tell us about your home <small>(tap to add quick details)</small></label>
-              <div class="quick-chips" aria-label="Quick detail suggestions">
-                <button type="button" class="q-chip" data-chip="1 bathroom">1 bathroom</button>
-                <button type="button" class="q-chip" data-chip="2 bathrooms">2 bathrooms</button>
-                <button type="button" class="q-chip" data-chip="Heavy limescale buildup">Heavy limescale</button>
-                <button type="button" class="q-chip" data-chip="Shower screen &amp; grout refresh">Shower screen &amp; grout</button>
-                <button type="button" class="q-chip" data-chip="Urgent / out-of-hours slot needed">Urgent / out-of-hours</button>
+              <div class="msg-label-row">
+                <label for="f-msg">Tell us about your home <small>(tap to add or remove)</small></label>
+                <button type="button" id="clearChipsBtn" class="text-link-btn" style="font-size:.8rem; display:none;">Clear selected</button>
+              </div>
+              <div class="quick-chips" role="group" aria-label="Quick detail suggestions">
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="1 bathroom">1 bathroom</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="2 bathrooms">2 bathrooms</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="3+ bathrooms">3+ bathrooms</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="Heavy limescale buildup">Heavy limescale</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="Shower screen and grout refresh">Shower screen &amp; grout</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="Toilet and tap descaling">Toilet &amp; tap descaling</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="Kitchen and oven degrease">Kitchen / oven</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="Weekly or fortnightly regular visits">Weekly / fortnightly</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="Pets in the home">Pets at home</button>
+                <button type="button" class="q-chip" aria-pressed="false" data-chip="Urgent / out-of-hours slot needed">Urgent / out-of-hours</button>
               </div>
               <textarea id="f-msg" name="message" placeholder="How many bathrooms, any stubborn limescale areas, preferred day/time (or if it's urgent)…"></textarea>
               <span class="field-tip">Tip: Sending 1–2 quick photos on WhatsApp often gets you an exact fixed price even faster.</span>
@@ -1433,7 +1452,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-logo-box">
-            <img class="logo-img" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" />
+            <span class="logo-mark" role="img" aria-label="Williams Family Cleaners — Bathroom Specialists"></span>
           </div>
           <p class="blurb">A family-run, 100% bleach-free cleaning company in Eastbourne you can rely on. Brilliant bathrooms, happier homes.</p>
         </div>
@@ -1633,19 +1652,71 @@
       });
     });
 
-    // Quick-tap detail chips in quote form
+    // Toggleable quick-tap detail chips in quote form
     const msgField = document.getElementById('f-msg');
-    document.querySelectorAll('[data-chip]').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const phrase = chip.getAttribute('data-chip');
-        const current = msgField.value.trim();
-        if (!current.toLowerCase().includes(phrase.toLowerCase())) {
-          msgField.value = current ? current + '\n• ' + phrase : '• ' + phrase;
+    const quickChips = Array.from(document.querySelectorAll('[data-chip]'));
+    const clearChipsBtn = document.getElementById('clearChipsBtn');
+
+    function normalizePhrase(str) {
+      return str
+        .replace(/^[•\-*]\s*/, '')
+        .replace(/&amp;/gi, '&')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
+    function syncChipStates() {
+      const normalizedLines = msgField.value.split('\n').map(normalizePhrase);
+      let anyActive = false;
+      quickChips.forEach(chip => {
+        const target = normalizePhrase(chip.dataset.chip);
+        const active = normalizedLines.includes(target);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) anyActive = true;
+      });
+      if (clearChipsBtn) {
+        clearChipsBtn.style.display = anyActive ? 'inline' : 'none';
+      }
+    }
+
+    quickChips.forEach(chip => {
+      chip.addEventListener('click', (e) => {
+        e.preventDefault();
+        const phrase = chip.dataset.chip.trim();
+        const target = normalizePhrase(phrase);
+        const lines = msgField.value
+          .split('\n')
+          .map(line => line.trim())
+          .filter(Boolean);
+
+        const exists = lines.some(line => normalizePhrase(line) === target);
+
+        if (exists) {
+          msgField.value = lines
+            .filter(line => normalizePhrase(line) !== target)
+            .join('\n');
+        } else {
+          lines.push('• ' + phrase);
+          msgField.value = lines.join('\n');
         }
-        chip.classList.add('added');
-        msgField.focus();
+        syncChipStates();
       });
     });
+
+    if (clearChipsBtn) {
+      clearChipsBtn.addEventListener('click', () => {
+        const chipTargets = new Set(quickChips.map(c => normalizePhrase(c.dataset.chip)));
+        msgField.value = msgField.value
+          .split('\n')
+          .map(line => line.trim())
+          .filter(line => line && !chipTargets.has(normalizePhrase(line)))
+          .join('\n');
+        syncChipStates();
+      });
+    }
+
+    msgField.addEventListener('input', syncChipStates);
 
     // Formspree submission with WhatsApp/email fallback if offline
     const FORM_ENDPOINT = 'https://formspree.io/f/mqpqrleg';
@@ -1740,7 +1811,7 @@
         });
         if (!res.ok) throw new Error('Request failed');
         quoteForm.reset();
-        document.querySelectorAll('.q-chip.added').forEach(c => c.classList.remove('added'));
+        syncChipStates();
         const safeName = name.replace(/[<>&"]/g, '');
         showStatus('<h4>Request sent — thank you, ' + safeName + '!</h4><p>We’ve received your details and will be in touch today. Need to send a bathroom photo too? Message us on WhatsApp anytime.</p>');
       } catch {
