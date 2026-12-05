@@ -9,15 +9,17 @@
   <meta property="og:title" content="Williams Family Cleaners | Bathroom Specialists in Eastbourne" />
   <meta property="og:description" content="Family-run, 100% bleach-free cleaning company in Eastbourne. Brilliant bathrooms, happier homes. Get a free quote today." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="logo.png" />
+  <meta property="og:url" content="https://williamsfamilycleaners.co.uk/" />
+  <meta property="og:image" content="https://williamsfamilycleaners.co.uk/logo.png" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Williams Family Cleaners",
+    "url": "https://williamsfamilycleaners.co.uk/",
     "description": "Family-run, 100% bleach-free cleaning company in Eastbourne. Bathroom and limescale specialists offering deep cleans, regular home care, end of tenancy, kitchen cleaning, and out-of-hours emergency cleans.",
-    "image": "logo.png",
+    "image": "https://williamsfamilycleaners.co.uk/logo.png",
     "telephone": "+447512763201",
     "email": "williamsfamilycleaners@gmail.com",
     "priceRange": "££",
@@ -142,10 +144,8 @@
     .btn-outline:hover{ border-color:var(--accent-dark); color:var(--accent-dark); background:var(--mist); }
     .btn:disabled{ opacity:.65; cursor:wait; transform:none; }
 
-    .logo-mark{
-      background-image:var(--logo);
-      background-size:contain; background-repeat:no-repeat; background-position:center;
-      display:inline-block; flex:none;
+    .logo-img{
+      width:auto; height:auto; object-fit:contain; flex:none;
     }
 
     /* ---------- header ---------- */
@@ -158,16 +158,11 @@
     header.scrolled{ box-shadow:0 4px 24px rgba(14,33,56,.12); }
     .header-inner{
       display:flex; align-items:center; justify-content:space-between;
-      gap:18px; padding:12px 0;
+      gap:18px; padding:10px 0;
     }
-    .brand{ display:flex; align-items:center; gap:12px; }
-    .brand .logo-mark{ width:52px; height:52px; }
-    .brand-name{
-      font-weight:900; color:var(--brand); font-size:1.15rem; line-height:1.15;
-    }
-    .brand-name small{
-      display:block; font-size:.72rem; font-weight:800;
-      letter-spacing:.22em; text-transform:uppercase; color:var(--accent-dark);
+    .brand{ display:flex; align-items:center; gap:10px; }
+    .brand .logo-img{
+      height:46px; max-width:210px;
     }
 
     nav.main-nav{ display:flex; align-items:center; gap:24px; }
@@ -202,7 +197,7 @@
         radial-gradient(900px 480px at 85% -10%, rgba(42,182,181,.32), transparent 60%),
         radial-gradient(650px 460px at -10% 110%, rgba(43,186,235,.18), transparent 55%),
         linear-gradient(150deg, var(--brand) 0%, var(--brand-deep) 100%);
-      padding:88px 0 98px;
+      padding:84px 0 94px;
     }
     .hero::before{
       content:""; position:absolute; inset:0; pointer-events:none;
@@ -213,8 +208,8 @@
         radial-gradient(circle at 88% 66%, rgba(43,186,235,.10) 0 90px, transparent 91px);
     }
     .hero-grid{
-      position:relative; display:grid; grid-template-columns:1.15fr .85fr;
-      gap:48px; align-items:center;
+      position:relative; display:grid; grid-template-columns:1.12fr .88fr;
+      gap:44px; align-items:center;
     }
     .hero .eyebrow{ color:var(--gold); }
     .hero .eyebrow::before{ background:var(--gold); }
@@ -239,28 +234,49 @@
     }
     .chip svg{ color:var(--gold); }
 
-    /* hero logo medallion */
-    .medallion-wrap{ display:flex; justify-content:center; }
-    .medallion{
-      position:relative; width:min(330px, 76vw); aspect-ratio:1;
-      border-radius:50%; background:#fff;
+    /* hero horizontal logo card */
+    .showcase-wrap{ display:flex; justify-content:center; }
+    .showcase-stack{ width:min(450px, 100%); display:grid; gap:14px; }
+    .logo-card{
+      position:relative;
+      background:#fff;
+      border-radius:24px;
+      padding:28px 26px;
       display:flex; align-items:center; justify-content:center;
+      min-height:195px;
       box-shadow:
-        0 30px 70px rgba(0,0,0,.35),
-        0 0 0 12px rgba(43,186,235,.18),
-        0 0 0 26px rgba(255,255,255,.05);
+        0 28px 65px rgba(0,0,0,.35),
+        0 0 0 8px rgba(43,186,235,.18);
       animation:float 7s ease-in-out infinite;
     }
-    .medallion .logo-mark{ width:82%; height:82%; }
+    .logo-card .logo-img{
+      width:100%; max-height:145px;
+    }
+    .showcase-meta{
+      display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    }
+    .showcase-stat{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:16px;
+      padding:14px 16px;
+      text-align:left;
+    }
+    .showcase-stat b{
+      display:block; color:var(--gold); font-size:1.05rem; font-weight:900;
+    }
+    .showcase-stat span{
+      display:block; color:#c9d6e6; font-size:.84rem; font-weight:600; margin-top:2px;
+    }
     .spark{
       position:absolute; color:var(--gold); opacity:.95;
       animation:twinkle 3.4s ease-in-out infinite;
+      filter:drop-shadow(0 4px 10px rgba(0,0,0,.25));
     }
-    .spark.s1{ top:-6px; right:8%; animation-delay:.4s; }
-    .spark.s2{ bottom:6%; left:-14px; animation-delay:1.4s; }
-    .spark.s3{ top:24%; left:-8%; animation-delay:2.2s; }
-    @keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
-    @keyframes twinkle{ 0%,100%{ transform:scale(.7); opacity:.4;} 50%{ transform:scale(1.15); opacity:1;} }
+    .spark.s1{ top:-12px; right:18px; animation-delay:.4s; }
+    .spark.s2{ bottom:-10px; left:22px; animation-delay:1.4s; }
+    @keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+    @keyframes twinkle{ 0%,100%{ transform:scale(.78); opacity:.55;} 50%{ transform:scale(1.12); opacity:1;} }
 
     /* ---------- trust bar ---------- */
     .trust{
@@ -594,6 +610,9 @@
     .field input:focus, .field select:focus, .field textarea:focus{
       outline:none; border-color:var(--accent-dark); box-shadow:0 0 0 4px var(--accent-ghost);
     }
+    .field input[aria-invalid="true"], .field select[aria-invalid="true"]{
+      border-color:#c9423e; box-shadow:0 0 0 3px rgba(201,66,62,.16);
+    }
     .field textarea{ resize:vertical; min-height:104px; }
 
     .form-actions{ display:grid; gap:10px; }
@@ -644,14 +663,15 @@
       background:var(--brand-deep); color:#9fb4c9; padding:60px 0 0;
     }
     .footer-grid{
-      display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; padding-bottom:44px;
+      display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:40px; padding-bottom:44px;
     }
-    .footer-brand{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
-    .footer-brand .logo-mark{ width:54px; height:54px; }
-    .footer-brand b{ color:#fff; font-size:1.15rem; font-weight:900; display:block; line-height:1.2; }
-    .footer-brand small{
-      color:var(--gold); font-size:.7rem; font-weight:800;
-      letter-spacing:.2em; text-transform:uppercase;
+    .footer-logo-box{
+      display:inline-flex; align-items:center; justify-content:center;
+      background:#fff; border-radius:14px; padding:10px 14px;
+      margin-bottom:16px; max-width:250px;
+    }
+    .footer-logo-box .logo-img{
+      max-height:54px; width:100%;
     }
     footer p.blurb{ font-size:.94rem; max-width:340px; }
     footer h4{
@@ -680,7 +700,7 @@
 
     @media (prefers-reduced-motion: reduce){
       html{ scroll-behavior:auto; }
-      .medallion, .spark{ animation:none; }
+      .logo-card, .spark{ animation:none; }
       html.js .reveal{ opacity:1; transform:none; transition:none; }
       .card, .btn, .hamburger span{ transition:none; }
     }
@@ -690,7 +710,7 @@
       .hero-grid{ grid-template-columns:1fr; text-align:center; }
       .hero p{ margin-inline:auto; }
       .hero-cta, .hero-chips{ justify-content:center; }
-      .medallion-wrap{ margin-top:8px; }
+      .showcase-wrap{ margin-top:8px; }
       .services-grid{ grid-template-columns:repeat(2,1fr); }
       .about-grid, .contact-grid, .postcode-bar{ grid-template-columns:1fr; gap:26px; }
       .steps-grid{ grid-template-columns:1fr; gap:36px; }
@@ -731,12 +751,16 @@
       .mobile-bar .mb-call{ background:var(--mist); color:var(--brand); }
       .mobile-bar .mb-wa{ background:var(--wa-green); color:#fff; }
       .mobile-bar .mb-quote{ background:var(--gold); color:var(--gold-ink); }
-      footer{ padding-bottom:76px; }
+      footer{ padding-bottom:92px; }
     }
 
     @media (max-width: 640px){
       section{ padding:64px 0; }
-      .hero{ padding:58px 0 74px; }
+      .hero{ padding:56px 0 72px; }
+      .brand .logo-img{ height:40px; max-width:185px; }
+      .logo-card{ padding:22px 18px; min-height:165px; }
+      .logo-card .logo-img{ max-height:120px; }
+      .showcase-stat{ text-align:center; }
       .services-grid, .trust-inner, .field-row{ grid-template-columns:1fr; }
       .footer-grid{ grid-template-columns:1fr; gap:30px; }
       .why-card{ padding:30px 22px; }
@@ -754,10 +778,7 @@
   <header id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Williams Family Cleaners — home">
-        <span class="logo-mark" aria-hidden="true"></span>
-        <span class="brand-name">Williams Family Cleaners
-          <small>Bathroom Specialists</small>
-        </span>
+        <img class="logo-img" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" />
       </a>
 
       <button type="button" class="hamburger" id="navBtn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
@@ -817,12 +838,23 @@
           </div>
         </div>
 
-        <div class="medallion-wrap">
-          <div class="medallion">
-            <span class="logo-mark" role="img" aria-label="Williams Family Cleaners logo"></span>
-            <svg class="spark s1" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
-            <svg class="spark s2" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
-            <svg class="spark s3" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+        <div class="showcase-wrap">
+          <div class="showcase-stack">
+            <div class="logo-card">
+              <img class="logo-img" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" />
+              <svg class="spark s1" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+              <svg class="spark s2" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+            </div>
+            <div class="showcase-meta">
+              <div class="showcase-stat">
+                <b>100% Bleach-Free</b>
+                <span>Safe on chrome, glass, stone &amp; family homes</span>
+              </div>
+              <div class="showcase-stat">
+                <b>From £45 / bath</b>
+                <span>Hard-water limescale &amp; grout restoration</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1237,12 +1269,12 @@
                 <label for="f-service">What do you need?</label>
                 <select id="f-service" name="service" required>
                   <option value="" disabled selected>Choose a service…</option>
-                  <option value="Bathroom deep clean &amp; limescale removal (from £45)">Bathroom deep clean &amp; limescale removal (from £45)</option>
+                  <option value="Bathroom deep clean & limescale removal (from £45)">Bathroom deep clean &amp; limescale removal (from £45)</option>
                   <option value="Regular maintenance care (from £16/hr)">Regular maintenance care (from £16/hr)</option>
                   <option value="One-off deep clean (from £120)">One-off deep clean (from £120)</option>
                   <option value="End of tenancy clean (from £140)">End of tenancy clean (from £140)</option>
-                  <option value="Kitchen &amp; appliance clean (from £45)">Kitchen &amp; appliance clean (from £45)</option>
-                  <option value="Glass, mirrors &amp; shower screens (from £25)">Glass, mirrors &amp; shower screens (from £25)</option>
+                  <option value="Kitchen & appliance clean (from £45)">Kitchen &amp; appliance clean (from £45)</option>
+                  <option value="Glass, mirrors & shower screens (from £25)">Glass, mirrors &amp; shower screens (from £25)</option>
                   <option value="Out-of-hours / emergency clean">Out-of-hours / emergency clean</option>
                   <option value="Something else">Something else</option>
                 </select>
@@ -1282,12 +1314,8 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-brand">
-            <span class="logo-mark" aria-hidden="true"></span>
-            <div>
-              <b>Williams Family Cleaners</b>
-              <small>Bathroom Specialists</small>
-            </div>
+          <div class="footer-logo-box">
+            <img class="logo-img" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" />
           </div>
           <p class="blurb">A family-run, 100% bleach-free cleaning company in Eastbourne you can rely on. Brilliant bathrooms, happier homes.</p>
         </div>
@@ -1473,6 +1501,12 @@
     const submitBtn = document.getElementById('submitBtn');
     const submitBtnDefault = submitBtn.innerHTML;
 
+    function clearInvalid() {
+      ['name', 'phone', 'email', 'service'].forEach(k => quoteForm[k].removeAttribute('aria-invalid'));
+    }
+    quoteForm.addEventListener('input', clearInvalid);
+    quoteForm.addEventListener('change', clearInvalid);
+
     function showStatus(html, isError = false) {
       formStatus.innerHTML = html;
       formStatus.className = 'form-status visible' + (isError ? ' error' : '');
@@ -1492,6 +1526,7 @@
 
     quoteForm.addEventListener('submit', async (ev) => {
       ev.preventDefault();
+      clearInvalid();
       const name = quoteForm.name.value.trim();
       const phone = quoteForm.phone.value.trim();
       const email = quoteForm.email.value.trim();
@@ -1500,16 +1535,20 @@
       const message = quoteForm.message.value.trim();
 
       if (!name) {
+        quoteForm.name.setAttribute('aria-invalid', 'true');
         showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true);
         quoteForm.name.focus();
         return;
       }
       if (!phone && !email) {
+        quoteForm.phone.setAttribute('aria-invalid', 'true');
+        quoteForm.email.setAttribute('aria-invalid', 'true');
         showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true);
         quoteForm.phone.focus();
         return;
       }
       if (!service) {
+        quoteForm.service.setAttribute('aria-invalid', 'true');
         showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true);
         quoteForm.service.focus();
         return;
@@ -1566,4 +1605,4 @@
     });
   </script>
 </body>
-</html> 
+</html>
