@@ -173,8 +173,10 @@
       content:""; position:absolute; left:0; bottom:-6px;
       width:0; height:3px; border-radius:2px; background:var(--gold); transition:.25s;
     }
-    nav.main-nav a:not(.btn):hover{ color:var(--brand); }
-    nav.main-nav a:not(.btn):hover::after{ width:100%; }
+    nav.main-nav a:not(.btn):hover,
+    nav.main-nav a:not(.btn).active{ color:var(--brand); }
+    nav.main-nav a:not(.btn):hover::after,
+    nav.main-nav a:not(.btn).active::after{ width:100%; }
     nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; color:#fff; }
 
     .hamburger{
@@ -359,6 +361,20 @@
       padding:6px 12px; border-radius:999px;
     }
 
+    /* ---------- pricing guide strip ---------- */
+    .price-guide-grid{
+      margin-top:24px;
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;
+    }
+    .guide-pill{
+      background:var(--mist); border:1px solid var(--border);
+      border-radius:14px; padding:14px 16px;
+      font-size:.9rem; color:var(--ink-soft);
+    }
+    .guide-pill b{
+      display:block; color:var(--brand); font-weight:800; margin-bottom:2px;
+    }
+
     /* ---------- out-of-hours / emergency banner ---------- */
     .urgent-banner{
       margin-top:26px;
@@ -426,14 +442,15 @@
     /* ---------- about ---------- */
     .about{ background:var(--mist); }
     .about-grid{
-      display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:center;
+      display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:start;
     }
     .about p{ color:var(--ink-soft); margin-bottom:16px; font-size:1.03rem; }
     .about p strong{ color:var(--brand); }
     .about p em{ color:var(--accent-dark); font-weight:800; font-style:italic; }
+    .about-aside{ display:grid; gap:18px; }
     .why-card{
       background:linear-gradient(155deg, var(--brand) 0%, var(--brand-deep) 100%);
-      color:#fff; border-radius:24px; padding:40px 36px;
+      color:#fff; border-radius:24px; padding:36px 34px;
       box-shadow:var(--shadow-lg); position:relative; overflow:hidden;
     }
     .why-card::before{
@@ -441,7 +458,7 @@
       background:rgba(43,186,235,.16); top:-80px; right:-60px; pointer-events:none;
     }
     .why-card h3{
-      font-size:1.3rem; font-weight:900; margin-bottom:22px; position:relative;
+      font-size:1.3rem; font-weight:900; margin-bottom:20px; position:relative;
     }
     .why-card ul{ list-style:none; position:relative; }
     .why-card li{
@@ -453,6 +470,21 @@
     .why-card li .tick{
       flex:none; width:26px; height:26px; margin-top:2px; border-radius:50%;
       background:var(--gold); color:var(--gold-ink); display:flex; align-items:center; justify-content:center;
+    }
+    .feedback-card{
+      background:#fff; border:1.5px solid var(--border);
+      border-radius:20px; padding:22px 24px;
+    }
+    .feedback-card .fb-tag{
+      display:inline-block; font-size:.72rem; font-weight:800;
+      letter-spacing:.12em; text-transform:uppercase;
+      color:var(--accent-dark); margin-bottom:6px;
+    }
+    .feedback-card p{
+      font-size:.94rem; color:var(--ink-soft); margin-bottom:10px;
+    }
+    .feedback-card a{
+      font-weight:800; font-size:.92rem; text-decoration:underline; text-underline-offset:3px;
     }
 
     /* ---------- how it works ---------- */
@@ -615,7 +647,49 @@
     }
     .field textarea{ resize:vertical; min-height:104px; }
 
+    /* quick-tap helper chips */
+    .quick-chips{
+      display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px;
+    }
+    .q-chip{
+      font-family:inherit; font-size:.8rem; font-weight:800;
+      padding:6px 12px; border-radius:999px;
+      background:#fff; color:var(--brand);
+      border:1.5px solid #cfe2df; cursor:pointer;
+      transition:.18s ease;
+    }
+    .q-chip:hover{
+      border-color:var(--accent-dark); color:var(--accent-dark);
+    }
+    .q-chip.added{
+      background:var(--accent-dark); color:#fff; border-color:var(--accent-dark);
+    }
+    .field-tip{
+      display:block; font-size:.82rem; color:var(--ink-soft); margin-top:6px;
+    }
+
+    /* relative booking checkbox */
+    .check-field{
+      display:flex; align-items:flex-start; gap:10px;
+      margin-bottom:18px; padding:12px 14px;
+      background:#fff; border:1.5px solid #d3e2df; border-radius:12px;
+      cursor:pointer;
+    }
+    .check-field input[type="checkbox"]{
+      width:18px; height:18px; margin-top:2px; accent-color:var(--accent-dark); flex:none; cursor:pointer;
+    }
+    .check-field span{
+      font-size:.9rem; font-weight:700; color:var(--brand); line-height:1.4;
+    }
+    .check-field small{
+      display:block; font-weight:600; color:var(--ink-soft); font-size:.82rem; margin-top:2px;
+    }
+
     .form-actions{ display:grid; gap:10px; }
+    .trust-micro{
+      text-align:center; font-size:.82rem; font-weight:700;
+      color:var(--accent-dark); margin-top:10px;
+    }
     .form-note{ font-size:.84rem; color:var(--ink-soft); margin-top:12px; }
     .text-link-btn{
       background:none; border:none; padding:0; font-family:inherit; font-size:inherit;
@@ -712,6 +786,7 @@
       .hero-cta, .hero-chips{ justify-content:center; }
       .showcase-wrap{ margin-top:8px; }
       .services-grid{ grid-template-columns:repeat(2,1fr); }
+      .price-guide-grid{ grid-template-columns:1fr; }
       .about-grid, .contact-grid, .postcode-bar{ grid-template-columns:1fr; gap:26px; }
       .steps-grid{ grid-template-columns:1fr; gap:36px; }
       .step::after{ display:none; }
@@ -755,6 +830,7 @@
     }
 
     @media (max-width: 640px){
+      header{ position:relative; }
       section{ padding:64px 0; }
       .hero{ padding:56px 0 72px; }
       .brand .logo-img{ height:40px; max-width:185px; }
@@ -958,6 +1034,22 @@
           </article>
         </div>
 
+        <!-- What affects your quote -->
+        <div class="price-guide-grid reveal">
+          <div class="guide-pill">
+            <b>Standard bathroom (from £45)</b>
+            Single bath/shower, basin, toilet, screen &amp; light-to-moderate limescale.
+          </div>
+          <div class="guide-pill">
+            <b>Larger or heavy buildup</b>
+            Separate bath + walk-in shower, en-suites, or heavy grout/scale quoted upfront.
+          </div>
+          <div class="guide-pill">
+            <b>Multi-room bundle</b>
+            Combine a bathroom deep clean with kitchen or glass refresh for one fixed price.
+          </div>
+        </div>
+
         <!-- Out-of-hours & emergency clean banner -->
         <div class="urgent-banner reveal">
           <div class="urgent-copy">
@@ -967,7 +1059,7 @@
             <div>
               <span class="urgent-tag">Short notice &amp; flexible hours</span>
               <h3>Out-of-hours &amp; emergency cleans available</h3>
-              <p>Need an urgent clean before guests arrive, after a messy mishap, or outside our usual Mon–Sat 8am–6pm hours? Early morning, evening, and Sunday slots are available on request.</p>
+              <p>Need an urgent clean before guests arrive, after a messy mishap, or outside our usual Mon–Sat 8am–6pm hours? Early morning, evening, and Sunday slots are available on request (a modest out-of-hours supplement applies, confirmed upfront before we attend).</p>
             </div>
           </div>
           <div class="urgent-actions">
@@ -1060,15 +1152,23 @@
           </p>
         </div>
 
-        <aside class="why-card reveal">
-          <h3>Why Eastbourne homes choose us</h3>
-          <ul>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% bleach-free, surface-safe products &amp; kit</li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Public liability insured for peace of mind</li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Happy to coordinate with family for elderly relatives</li>
-            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Out-of-hours &amp; emergency cleans on request</li>
-          </ul>
+        <aside class="about-aside reveal">
+          <div class="why-card">
+            <h3>Why Eastbourne homes choose us</h3>
+            <ul>
+              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
+              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% bleach-free, surface-safe products &amp; kit</li>
+              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Public liability insured for peace of mind</li>
+              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Happy to coordinate with family for elderly relatives</li>
+              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Out-of-hours &amp; emergency cleans on request</li>
+            </ul>
+          </div>
+
+          <div class="feedback-card">
+            <span class="fb-tag">Local Eastbourne customers</span>
+            <p>We never publish fake star ratings or made-up testimonials — every review we share will come directly from real Eastbourne households we've cleaned for.</p>
+            <a href="#contact">Book your clean &amp; share your feedback →</a>
+          </div>
         </aside>
       </div>
     </section>
@@ -1113,7 +1213,7 @@
 
           <details class="faq-item reveal">
             <summary>Do you offer out-of-hours or emergency cleans? <span class="plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">Yes. Outside our regular Mon–Sat 8am–6pm hours, we offer early morning, evening, and Sunday slots as well as short-notice emergency cleans when available. For urgent bookings, calling or messaging WhatsApp on <strong>07512 763201</strong> is the fastest way to reach us.</div>
+            <div class="faq-body">Yes. Outside our regular Mon–Sat 8am–6pm hours, we offer early morning, evening, and Sunday slots as well as short-notice emergency cleans when available. A small out-of-hours supplement applies and is always agreed upfront before we attend. For urgent bookings, calling or messaging WhatsApp on <strong>07512 763201</strong> is the fastest way to reach us.</div>
           </details>
 
           <details class="faq-item reveal">
@@ -1286,9 +1386,25 @@
             </div>
 
             <div class="field">
-              <label for="f-msg">Tell us about your home</label>
+              <label for="f-msg">Tell us about your home <small>(tap to add quick details)</small></label>
+              <div class="quick-chips" aria-label="Quick detail suggestions">
+                <button type="button" class="q-chip" data-chip="1 bathroom">1 bathroom</button>
+                <button type="button" class="q-chip" data-chip="2 bathrooms">2 bathrooms</button>
+                <button type="button" class="q-chip" data-chip="Heavy limescale buildup">Heavy limescale</button>
+                <button type="button" class="q-chip" data-chip="Shower screen &amp; grout refresh">Shower screen &amp; grout</button>
+                <button type="button" class="q-chip" data-chip="Urgent / out-of-hours slot needed">Urgent / out-of-hours</button>
+              </div>
               <textarea id="f-msg" name="message" placeholder="How many bathrooms, any stubborn limescale areas, preferred day/time (or if it's urgent)…"></textarea>
+              <span class="field-tip">Tip: Sending 1–2 quick photos on WhatsApp often gets you an exact fixed price even faster.</span>
             </div>
+
+            <label class="check-field" for="f-relative">
+              <input type="checkbox" id="f-relative" name="for_relative" value="Yes" />
+              <span>
+                Booking on behalf of an elderly parent or relative
+                <small>We'll coordinate scheduling, updates, and keyholder details directly with you.</small>
+              </span>
+            </label>
 
             <div class="form-actions">
               <button type="submit" class="btn btn-teal" id="submitBtn" style="width:100%;">
@@ -1296,6 +1412,8 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
               </button>
             </div>
+
+            <p class="trust-micro">100% bleach-free · Public liability insured · No long-term contracts</p>
 
             <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
@@ -1372,9 +1490,29 @@
     document.documentElement.classList.add('js');
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Sticky header shadow
+    const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+    // Sticky header shadow + active section nav link
     const header = document.querySelector('header');
-    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+    const navLinks = Array.from(document.querySelectorAll('nav.main-nav a:not(.btn)'));
+    const observedSections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function updateScrollState() {
+      header.classList.toggle('scrolled', scrollY > 8);
+      const marker = scrollY + 140;
+      let currentId = '';
+      for (const sec of observedSections) {
+        if (sec.offsetTop <= marker) currentId = sec.id;
+      }
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    }
+    addEventListener('scroll', updateScrollState, { passive: true });
+    updateScrollState();
 
     // Accessible mobile menu
     const navBtn = document.getElementById('navBtn');
@@ -1426,6 +1564,15 @@
       });
     });
 
+    // Helper to jump smoothly to quote form & highlight
+    const quoteForm = document.getElementById('quoteForm');
+    function jumpToQuoteForm() {
+      quoteForm.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
+      quoteForm.classList.add('highlighted');
+      setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
+      setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), prefersReducedMotion ? 50 : 450);
+    }
+
     // Postcode quick-check (BN21 - BN23)
     const pcForm = document.getElementById('postcodeForm');
     const pcInput = document.getElementById('pc-input');
@@ -1446,10 +1593,7 @@
         pcResult.innerHTML = 'Great news — we cover <strong>' + district + '</strong>! <button type="button" id="usePostcodeBtn">Use ' + raw + ' in quote form →</button>';
         document.getElementById('usePostcodeBtn').addEventListener('click', () => {
           areaInput.value = raw;
-          quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          quoteForm.classList.add('highlighted');
-          setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
-          setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 450);
+          jumpToQuoteForm();
         });
       } else {
         pcResult.innerHTML = 'We mainly cover <strong>BN21, BN22 &amp; BN23</strong>, though we can sometimes help nearby depending on the job — <a href="#contact">message us to check</a>.';
@@ -1475,7 +1619,6 @@
     });
 
     // Service card / emergency banner -> prefill quote form & scroll
-    const quoteForm = document.getElementById('quoteForm');
     const serviceSelect = document.getElementById('f-service');
     document.querySelectorAll('[data-service]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1486,10 +1629,21 @@
             break;
           }
         }
-        quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        quoteForm.classList.add('highlighted');
-        setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
-        setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 450);
+        jumpToQuoteForm();
+      });
+    });
+
+    // Quick-tap detail chips in quote form
+    const msgField = document.getElementById('f-msg');
+    document.querySelectorAll('[data-chip]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const phrase = chip.getAttribute('data-chip');
+        const current = msgField.value.trim();
+        if (!current.toLowerCase().includes(phrase.toLowerCase())) {
+          msgField.value = current ? current + '\n• ' + phrase : '• ' + phrase;
+        }
+        chip.classList.add('added');
+        msgField.focus();
       });
     });
 
@@ -1533,6 +1687,7 @@
       const service = quoteForm.service.value;
       const area = quoteForm.area.value.trim();
       const message = quoteForm.message.value.trim();
+      const forRelative = quoteForm.for_relative.checked;
 
       if (!name) {
         quoteForm.name.setAttribute('aria-invalid', 'true');
@@ -1559,6 +1714,7 @@
         phone: phone || '(not provided)',
         service,
         area: area || '(not provided)',
+        for_relative: forRelative ? 'Yes — booking on behalf of elderly parent/relative' : 'No',
         message: message || '(not provided)',
         _subject: 'Quote request — ' + service
       };
@@ -1570,6 +1726,7 @@
         (email ? 'Email: ' + email + '\n' : '') +
         'Service: ' + service + '\n' +
         (area ? 'Area: ' + area + '\n' : '') +
+        (forRelative ? 'Booking on behalf of elderly parent/relative: Yes\n' : '') +
         '\nDetails:\n' + (message || '(not specified)');
 
       submitBtn.disabled = true;
@@ -1583,6 +1740,7 @@
         });
         if (!res.ok) throw new Error('Request failed');
         quoteForm.reset();
+        document.querySelectorAll('.q-chip.added').forEach(c => c.classList.remove('added'));
         const safeName = name.replace(/[<>&"]/g, '');
         showStatus('<h4>Request sent — thank you, ' + safeName + '!</h4><p>We’ve received your details and will be in touch today. Need to send a bathroom photo too? Message us on WhatsApp anytime.</p>');
       } catch {
