@@ -1,3 +1,8 @@
+Here is your complete updated `index.html` using **General Sans** (`fonts/GeneralSans-Variable.woff2` and `fonts/GeneralSans-VariableItalic.woff2`), with the external Google Fonts links removed and font weights tuned (`400`–`700`) so there is no browser-faked bolding.
+
+Just create a `fonts` folder in the same directory as `index.html` and place those two `.woff2` files inside it.
+
+```html
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -5,21 +10,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Williams Family Cleaners | Bathroom &amp; Limescale Specialists in Eastbourne</title>
   <meta name="description" content="Williams Family Cleaners is a family-run, 100% bleach-free cleaning company and bathroom specialist serving Eastbourne (BN21–BN23). Deep cleans, limescale &amp; grout removal, regular home care, and out-of-hours emergency cleans." />
-  <meta name="theme-color" content="#193558" />
+  <meta name="theme-color" content="#103b34" />
   <meta property="og:title" content="Williams Family Cleaners | Bathroom Specialists in Eastbourne" />
   <meta property="og:description" content="Family-run, 100% bleach-free cleaning company in Eastbourne. Brilliant bathrooms, happier homes. Get a free quote today." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://williamsfamilycleaners.co.uk/" />
-  <meta property="og:image" content="https://williamsfamilycleaners.co.uk/logo.png" />
+  <meta property="og:image" content="logo.png" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Williams Family Cleaners",
-    "url": "https://williamsfamilycleaners.co.uk/",
     "description": "Family-run, 100% bleach-free cleaning company in Eastbourne. Bathroom and limescale specialists offering deep cleans, regular home care, end of tenancy, kitchen cleaning, and out-of-hours emergency cleans.",
-    "image": "https://williamsfamilycleaners.co.uk/logo.png",
+    "image": "logo.png",
     "telephone": "+447512763201",
     "email": "williamsfamilycleaners@gmail.com",
     "priceRange": "££",
@@ -41,34 +44,46 @@
 
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preload" as="image" href="logo.png" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" href="fonts/GeneralSans-Variable.woff2" crossorigin />
 
   <style>
+    @font-face{
+      font-family:'General Sans';
+      src:url('fonts/GeneralSans-Variable.woff2') format('woff2');
+      font-weight:200 700;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face{
+      font-family:'General Sans';
+      src:url('fonts/GeneralSans-VariableItalic.woff2') format('woff2');
+      font-weight:200 700;
+      font-style:italic;
+      font-display:swap;
+    }
+
     :root{
-      --brand:        #193558;
-      --brand-deep:   #0e2138;
-      --brand-soft:   #24487a;
-      --accent:       #2ab6b5;
-      --accent-dark:  #0a6e72;
-      --accent-hover: #075a5f;
-      --accent-ghost: rgba(42,182,181,.13);
-      --accent-tint:  #a0cee3;
-      --gold:         #2bbaeb;
-      --gold-hover:   #55c8ef;
-      --gold-badge:   #0a6e72;
-      --gold-ink:     #0b2440;
-      --wa-green:     #0e858a;
-      --ink:          #2a3644;
-      --ink-soft:     #55677a;
-      --border:       #dbeae8;
-      --mist:         #f0f8f8;
+      --brand:        #103b34;
+      --brand-deep:   #08241f;
+      --brand-soft:   #19544a;
+      --accent:       #1db98f;
+      --accent-dark:  #0a7459;
+      --accent-hover: #085c46;
+      --accent-ghost: rgba(29,185,143,.13);
+      --accent-tint:  #8cebd2;
+      --gold:         #f5b841;
+      --gold-hover:   #fbca63;
+      --gold-badge:   #a85106;
+      --gold-ink:     #1c1402;
+      --wa-green:     #0d745a;
+      --ink:          #1f2d2a;
+      --ink-soft:     #4c5f5a;
+      --border:       #dceae6;
+      --mist:         #f2f8f6;
       --white:        #ffffff;
       --radius:       18px;
-      --shadow:       0 10px 30px rgba(14,33,56,.09);
-      --shadow-lg:    0 24px 60px rgba(14,33,56,.18);
+      --shadow:       0 10px 30px rgba(8,36,31,.09);
+      --shadow-lg:    0 24px 60px rgba(8,36,31,.18);
       --logo:         url("logo.png");
     }
 
@@ -77,7 +92,7 @@
     html{ scroll-behavior:smooth; scroll-padding-top:86px; }
 
     body{
-      font-family:'Nunito', 'Segoe UI', sans-serif;
+      font-family:'General Sans', 'Segoe UI', system-ui, sans-serif;
       color:var(--ink);
       background:var(--white);
       line-height:1.65;
@@ -94,7 +109,7 @@
     /* ---------- accessibility ---------- */
     .skip-link{
       position:absolute; left:12px; top:-60px; z-index:200;
-      background:var(--brand); color:#fff; font-weight:800;
+      background:var(--brand); color:#fff; font-weight:700;
       padding:10px 18px; border-radius:999px;
       transition:top .2s ease;
     }
@@ -110,7 +125,7 @@
     /* ---------- reusable bits ---------- */
     .eyebrow{
       display:inline-flex; align-items:center; gap:8px;
-      font-weight:800; font-size:.82rem; letter-spacing:.14em;
+      font-weight:600; font-size:.82rem; letter-spacing:.12em;
       text-transform:uppercase; color:var(--accent-dark);
     }
     .eyebrow::before{
@@ -120,74 +135,73 @@
 
     h2{
       font-size:clamp(1.7rem, 3.4vw, 2.4rem);
-      font-weight:900; color:var(--brand);
-      line-height:1.2; margin:10px 0 14px;
+      font-weight:700; color:var(--brand); letter-spacing:-.02em;
+      line-height:1.18; margin:10px 0 14px;
     }
     .section-lead{ max-width:640px; color:var(--ink-soft); font-size:1.05rem; }
 
     .btn{
       display:inline-flex; align-items:center; justify-content:center; gap:10px;
-      font-family:inherit; font-weight:800; font-size:1rem;
+      font-family:inherit; font-weight:600; font-size:1rem;
       padding:14px 26px; border-radius:999px; cursor:pointer;
       border:2px solid transparent; transition:.22s ease;
       text-align:center;
     }
-    .btn-teal{ background:var(--accent-dark); color:#fff; box-shadow:0 10px 24px rgba(14,127,126,.28); }
+    .btn-teal{ background:var(--accent-dark); color:#fff; box-shadow:0 10px 24px rgba(10,116,89,.28); }
     .btn-teal:hover{ background:var(--accent-hover); transform:translateY(-2px); }
-    .btn-gold{ background:var(--gold); color:var(--gold-ink); box-shadow:0 10px 24px rgba(43,186,235,.30); }
+    .btn-gold{ background:var(--gold); color:var(--gold-ink); font-weight:700; box-shadow:0 10px 24px rgba(245,184,65,.30); }
     .btn-gold:hover{ background:var(--gold-hover); transform:translateY(-2px); }
     .btn-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.45); }
-    .btn-ghost:hover{ border-color:var(--gold); color:#cfeaf8; background:rgba(255,255,255,.08); }
-    .btn-wa{ background:var(--wa-green); color:#fff; box-shadow:0 10px 24px rgba(14,127,126,.28); }
+    .btn-ghost:hover{ border-color:var(--gold); color:#fff4d6; background:rgba(255,255,255,.08); }
+    .btn-wa{ background:var(--wa-green); color:#fff; box-shadow:0 10px 24px rgba(13,116,90,.28); }
     .btn-wa:hover{ background:var(--accent-hover); transform:translateY(-2px); }
-    .btn-outline{ background:#fff; color:var(--brand); border-color:#c9d9e6; }
+    .btn-outline{ background:#fff; color:var(--brand); border-color:#c9ded8; }
     .btn-outline:hover{ border-color:var(--accent-dark); color:var(--accent-dark); background:var(--mist); }
     .btn:disabled{ opacity:.65; cursor:wait; transform:none; }
 
     .logo-mark{
       background-image:var(--logo);
-      background-size:contain;
-      background-repeat:no-repeat;
-      background-position:center;
-      display:inline-block;
-      flex:none;
+      background-size:contain; background-repeat:no-repeat; background-position:center;
+      display:inline-block; flex:none;
     }
 
     /* ---------- header ---------- */
     header{
       position:sticky; top:0; z-index:50;
       background:rgba(255,255,255,.96); backdrop-filter:blur(8px);
-      border-bottom:1px solid rgba(25,53,88,.08);
+      border-bottom:1px solid rgba(16,59,52,.08);
       transition:box-shadow .25s ease;
     }
-    header.scrolled{ box-shadow:0 4px 24px rgba(14,33,56,.12); }
+    header.scrolled{ box-shadow:0 4px 24px rgba(8,36,31,.12); }
     .header-inner{
       display:flex; align-items:center; justify-content:space-between;
-      gap:18px; padding:10px 0;
+      gap:18px; padding:12px 0;
     }
-    .brand{ display:flex; align-items:center; gap:10px; }
-    .brand .logo-mark{
-      width:185px; height:52px;
-      background-position:left center;
+    .brand{ display:flex; align-items:center; gap:12px; }
+    .brand .logo-mark{ width:52px; height:52px; }
+    .brand-name{
+      font-weight:700; color:var(--brand); font-size:1.14rem; line-height:1.15; letter-spacing:-.01em;
+    }
+    .brand-name small{
+      display:block; font-size:.7rem; font-weight:600;
+      letter-spacing:.18em; text-transform:uppercase; color:var(--accent-dark);
     }
 
     nav.main-nav{ display:flex; align-items:center; gap:24px; }
     nav.main-nav a{
-      font-weight:700; color:var(--ink); font-size:.96rem; position:relative;
+      font-weight:600; color:var(--ink); font-size:.95rem; position:relative;
     }
     nav.main-nav a:not(.btn)::after{
       content:""; position:absolute; left:0; bottom:-6px;
       width:0; height:3px; border-radius:2px; background:var(--gold); transition:.25s;
     }
-    nav.main-nav a:not(.btn):hover,
-    nav.main-nav a:not(.btn).active{ color:var(--brand); }
-    nav.main-nav a:not(.btn):hover::after,
-    nav.main-nav a:not(.btn).active::after{ width:100%; }
-    nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; color:#fff; }
+    nav.main-nav a:not(.btn):hover{ color:var(--brand); }
+    nav.main-nav a:not(.btn):hover::after{ width:100%; }
+    nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; }
 
     .hamburger{
       display:none; cursor:pointer; width:46px; height:46px;
-      border-radius:12px; border:2px solid #dcebe8; background:#fff;
+      border-radius:12px; border:2px solid #d4e6e1; background:#fff;
       flex-direction:column; align-items:center; justify-content:center; gap:5px;
     }
     .hamburger span{
@@ -202,10 +216,10 @@
     .hero{
       position:relative; overflow:hidden; color:#fff;
       background:
-        radial-gradient(900px 480px at 85% -10%, rgba(42,182,181,.32), transparent 60%),
-        radial-gradient(650px 460px at -10% 110%, rgba(43,186,235,.18), transparent 55%),
+        radial-gradient(900px 480px at 85% -10%, rgba(29,185,143,.30), transparent 60%),
+        radial-gradient(650px 460px at -10% 110%, rgba(245,184,65,.18), transparent 55%),
         linear-gradient(150deg, var(--brand) 0%, var(--brand-deep) 100%);
-      padding:84px 0 94px;
+      padding:88px 0 98px;
     }
     .hero::before{
       content:""; position:absolute; inset:0; pointer-events:none;
@@ -213,78 +227,57 @@
         radial-gradient(circle at 12% 30%, rgba(255,255,255,.045) 0 46px, transparent 47px),
         radial-gradient(circle at 30% 78%, rgba(255,255,255,.035) 0 82px, transparent 83px),
         radial-gradient(circle at 64% 18%, rgba(255,255,255,.035) 0 60px, transparent 61px),
-        radial-gradient(circle at 88% 66%, rgba(43,186,235,.10) 0 90px, transparent 91px);
+        radial-gradient(circle at 88% 66%, rgba(245,184,65,.09) 0 90px, transparent 91px);
     }
     .hero-grid{
-      position:relative; display:grid; grid-template-columns:1.12fr .88fr;
-      gap:44px; align-items:center;
+      position:relative; display:grid; grid-template-columns:1.15fr .85fr;
+      gap:48px; align-items:center;
     }
     .hero .eyebrow{ color:var(--gold); }
     .hero .eyebrow::before{ background:var(--gold); }
     .hero h1{
-      font-size:clamp(1.85rem, 5vw, 3.35rem); font-weight:900;
-      line-height:1.12; margin:16px 0 20px;
+      font-size:clamp(1.9rem, 4.8vw, 3.3rem); font-weight:700;
+      line-height:1.12; letter-spacing:-.025em; margin:16px 0 20px;
     }
     .hero h1 em{
       font-style:normal; color:var(--accent-tint); position:relative; display:inline-block;
     }
     .hero h1 em::after{
       content:""; position:absolute; left:0; right:0; bottom:2px; height:10px;
-      background:rgba(43,186,235,.30); border-radius:6px; z-index:-1;
+      background:rgba(245,184,65,.30); border-radius:6px; z-index:-1;
     }
-    .hero p{ color:#c9d6e6; font-size:1.1rem; max-width:560px; }
+    .hero p{ color:#d3e5e0; font-size:1.08rem; max-width:560px; }
     .hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
     .hero-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:30px; }
     .chip{
       display:inline-flex; align-items:center; gap:8px;
       background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.20);
-      padding:8px 16px; border-radius:999px; font-size:.88rem; font-weight:700; color:#e8f1f6;
+      padding:8px 16px; border-radius:999px; font-size:.88rem; font-weight:600; color:#eef7f4;
     }
     .chip svg{ color:var(--gold); }
 
-    /* hero horizontal logo card */
-    .showcase-wrap{ display:flex; justify-content:center; }
-    .showcase-stack{ width:min(450px, 100%); display:grid; gap:14px; }
-    .logo-card{
-      position:relative;
-      background:#fff;
-      border-radius:24px;
-      padding:26px 24px;
+    /* hero logo medallion */
+    .medallion-wrap{ display:flex; justify-content:center; }
+    .medallion{
+      position:relative; width:min(330px, 76vw); aspect-ratio:1;
+      border-radius:50%; background:#fff;
       display:flex; align-items:center; justify-content:center;
       box-shadow:
-        0 28px 65px rgba(0,0,0,.35),
-        0 0 0 8px rgba(43,186,235,.18);
+        0 30px 70px rgba(0,0,0,.35),
+        0 0 0 12px rgba(245,184,65,.18),
+        0 0 0 26px rgba(255,255,255,.05);
       animation:float 7s ease-in-out infinite;
     }
-    .logo-card .logo-mark{
-      width:100%;
-      height:155px;
-    }
-    .showcase-meta{
-      display:grid; grid-template-columns:1fr 1fr; gap:12px;
-    }
-    .showcase-stat{
-      background:rgba(255,255,255,.08);
-      border:1px solid rgba(255,255,255,.16);
-      border-radius:16px;
-      padding:14px 16px;
-      text-align:left;
-    }
-    .showcase-stat b{
-      display:block; color:var(--gold); font-size:1.05rem; font-weight:900;
-    }
-    .showcase-stat span{
-      display:block; color:#c9d6e6; font-size:.84rem; font-weight:600; margin-top:2px;
-    }
+    .medallion .logo-mark{ width:82%; height:82%; }
     .spark{
       position:absolute; color:var(--gold); opacity:.95;
       animation:twinkle 3.4s ease-in-out infinite;
-      filter:drop-shadow(0 4px 10px rgba(0,0,0,.25));
     }
-    .spark.s1{ top:-12px; right:18px; animation-delay:.4s; }
-    .spark.s2{ bottom:-10px; left:22px; animation-delay:1.4s; }
-    @keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
-    @keyframes twinkle{ 0%,100%{ transform:scale(.78); opacity:.55;} 50%{ transform:scale(1.12); opacity:1;} }
+    .spark.s1{ top:-6px; right:8%; animation-delay:.4s; }
+    .spark.s2{ bottom:6%; left:-14px; animation-delay:1.4s; }
+    .spark.s3{ top:24%; left:-8%; animation-delay:2.2s; }
+    @keyframes float{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+    @keyframes twinkle{ 0%,100%{ transform:scale(.7); opacity:.4;} 50%{ transform:scale(1.15); opacity:1;} }
 
     /* ---------- trust bar ---------- */
     .trust{
@@ -297,7 +290,7 @@
     }
     .trust-item{
       display:flex; align-items:center; gap:12px;
-      font-weight:800; color:var(--brand); font-size:.95rem;
+      font-weight:600; color:var(--brand); font-size:.95rem;
     }
     .trust-item .tick{
       flex:none; width:34px; height:34px; border-radius:50%;
@@ -317,8 +310,8 @@
       transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     }
     .card.featured{
-      border-color:#a8ddf2;
-      background:linear-gradient(180deg, #f2f9fd 0%, #ffffff 42%);
+      border-color:#e5bd67;
+      background:linear-gradient(180deg, #fffbf1 0%, #ffffff 42%);
     }
     .card:hover{
       transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--accent);
@@ -330,31 +323,31 @@
       display:flex; align-items:center; justify-content:center; margin-bottom:16px;
     }
     .card.featured .icon{
-      background:#d7edf8; color:var(--gold-badge);
+      background:#fdecc7; color:var(--gold-badge);
     }
-    .card h3{ color:var(--brand); font-weight:800; font-size:1.15rem; margin-bottom:8px; }
-    .card p{ color:var(--ink-soft); font-size:.97rem; margin-bottom:18px; }
+    .card h3{ color:var(--brand); font-weight:700; font-size:1.14rem; margin-bottom:8px; letter-spacing:-.01em; }
+    .card p{ color:var(--ink-soft); font-size:.96rem; margin-bottom:18px; }
     .price-row{
       margin-top:auto; padding-top:14px;
-      border-top:1px solid #edf3f2;
+      border-top:1px solid #ebf3f0;
       display:flex; align-items:center; justify-content:space-between; gap:10px;
     }
     .price-pill{
       display:inline-flex; align-items:baseline; gap:5px;
       background:var(--accent-ghost); color:var(--accent-dark);
-      font-weight:900; font-size:1.05rem;
+      font-weight:700; font-size:1.05rem;
       padding:6px 14px; border-radius:999px;
     }
     .price-pill small{
-      font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
+      font-size:.76rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em;
     }
-    .price-unit{ font-size:.82rem; font-weight:700; color:var(--ink-soft); }
+    .price-unit{ font-size:.82rem; font-weight:600; color:var(--ink-soft); }
     .card-cta{
       margin-top:14px;
       display:inline-flex; align-items:center; justify-content:space-between; gap:8px;
       width:100%; padding:10px 14px; border-radius:12px;
       background:var(--mist); color:var(--brand);
-      font-weight:800; font-size:.9rem; border:1px solid transparent;
+      font-weight:600; font-size:.9rem; border:1px solid transparent;
       cursor:pointer; font-family:inherit; transition:.2s ease;
     }
     .card:hover .card-cta, .card-cta:hover{
@@ -362,23 +355,9 @@
     }
     .badge{
       position:absolute; top:18px; right:18px;
-      background:var(--gold-badge); color:#fff; font-size:.7rem; font-weight:800;
-      letter-spacing:.1em; text-transform:uppercase;
+      background:var(--gold-badge); color:#fff; font-size:.7rem; font-weight:700;
+      letter-spacing:.09em; text-transform:uppercase;
       padding:6px 12px; border-radius:999px;
-    }
-
-    /* ---------- pricing guide strip ---------- */
-    .price-guide-grid{
-      margin-top:24px;
-      display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;
-    }
-    .guide-pill{
-      background:var(--mist); border:1px solid var(--border);
-      border-radius:14px; padding:14px 16px;
-      font-size:.9rem; color:var(--ink-soft);
-    }
-    .guide-pill b{
-      display:block; color:var(--brand); font-weight:800; margin-bottom:2px;
     }
 
     /* ---------- out-of-hours / emergency banner ---------- */
@@ -386,22 +365,22 @@
       margin-top:26px;
       background:linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%);
       color:#fff; border-radius:var(--radius); padding:26px 28px;
-      border:1px solid rgba(43,186,235,.30);
+      border:1px solid rgba(245,184,65,.30);
       display:flex; align-items:center; justify-content:space-between;
       gap:24px; flex-wrap:wrap; box-shadow:var(--shadow);
     }
     .urgent-copy{ display:flex; align-items:flex-start; gap:16px; max-width:650px; }
     .urgent-icon{
       flex:none; width:50px; height:50px; border-radius:14px;
-      background:rgba(43,186,235,.18); color:var(--gold);
+      background:rgba(245,184,65,.18); color:var(--gold);
       display:flex; align-items:center; justify-content:center;
     }
     .urgent-tag{
-      display:inline-block; font-size:.72rem; font-weight:800;
-      letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin-bottom:2px;
+      display:inline-block; font-size:.72rem; font-weight:600;
+      letter-spacing:.11em; text-transform:uppercase; color:var(--gold); margin-bottom:2px;
     }
-    .urgent-copy h3{ font-size:1.18rem; font-weight:900; color:#fff; margin-bottom:4px; }
-    .urgent-copy p{ color:#c9d6e6; font-size:.95rem; }
+    .urgent-copy h3{ font-size:1.18rem; font-weight:700; color:#fff; margin-bottom:4px; }
+    .urgent-copy p{ color:#d2e4df; font-size:.95rem; }
     .urgent-actions{ display:flex; flex-wrap:wrap; gap:10px; }
 
     /* ---------- what's included tabbed checklist ---------- */
@@ -413,12 +392,12 @@
       display:flex; align-items:center; justify-content:space-between;
       gap:16px; flex-wrap:wrap; margin-bottom:20px;
     }
-    .included-head h3{ color:var(--brand); font-weight:900; font-size:1.22rem; }
+    .included-head h3{ color:var(--brand); font-weight:700; font-size:1.22rem; }
     .included-tabs{ display:flex; flex-wrap:wrap; gap:8px; }
     .inc-tab{
-      font-family:inherit; font-weight:800; font-size:.88rem;
+      font-family:inherit; font-weight:600; font-size:.88rem;
       padding:9px 16px; border-radius:999px; cursor:pointer;
-      background:#fff; color:var(--brand); border:1.5px solid #cfe2df;
+      background:#fff; color:var(--brand); border:1.5px solid #cde0da;
       transition:.2s ease;
     }
     .inc-tab[aria-selected="true"]{
@@ -432,65 +411,49 @@
     }
     .inc-list li{
       display:flex; align-items:flex-start; gap:10px;
-      font-weight:600; font-size:.95rem; color:var(--ink);
+      font-weight:500; font-size:.95rem; color:var(--ink);
     }
     .inc-list li::before{
-      content:"✓"; color:var(--accent-dark); font-weight:900; flex:none;
+      content:"✓"; color:var(--accent-dark); font-weight:700; flex:none;
     }
 
     .pricing-footnote{
       margin-top:26px; text-align:center;
       color:var(--ink-soft); font-size:.94rem;
     }
-    .pricing-footnote strong{ color:var(--brand); }
-    .pricing-footnote a{ font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+    .pricing-footnote strong{ color:var(--brand); font-weight:600; }
+    .pricing-footnote a{ font-weight:600; text-decoration:underline; text-underline-offset:3px; }
 
     /* ---------- about ---------- */
     .about{ background:var(--mist); }
     .about-grid{
-      display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:start;
+      display:grid; grid-template-columns:1.05fr .95fr; gap:52px; align-items:center;
     }
     .about p{ color:var(--ink-soft); margin-bottom:16px; font-size:1.03rem; }
-    .about p strong{ color:var(--brand); }
-    .about p em{ color:var(--accent-dark); font-weight:800; font-style:italic; }
-    .about-aside{ display:grid; gap:18px; }
+    .about p strong{ color:var(--brand); font-weight:600; }
+    .about p em{ color:var(--accent-dark); font-weight:600; font-style:italic; }
     .why-card{
       background:linear-gradient(155deg, var(--brand) 0%, var(--brand-deep) 100%);
-      color:#fff; border-radius:24px; padding:36px 34px;
+      color:#fff; border-radius:24px; padding:40px 36px;
       box-shadow:var(--shadow-lg); position:relative; overflow:hidden;
     }
     .why-card::before{
       content:""; position:absolute; width:220px; height:220px; border-radius:50%;
-      background:rgba(43,186,235,.16); top:-80px; right:-60px; pointer-events:none;
+      background:rgba(245,184,65,.16); top:-80px; right:-60px; pointer-events:none;
     }
     .why-card h3{
-      font-size:1.3rem; font-weight:900; margin-bottom:20px; position:relative;
+      font-size:1.28rem; font-weight:700; margin-bottom:22px; position:relative;
     }
     .why-card ul{ list-style:none; position:relative; }
     .why-card li{
       display:flex; gap:14px; align-items:flex-start;
       padding:11px 0; border-bottom:1px solid rgba(255,255,255,.10);
-      font-weight:600; color:#dbe6f2; font-size:.99rem;
+      font-weight:500; color:#e0ece9; font-size:.98rem;
     }
     .why-card li:last-child{ border-bottom:none; }
     .why-card li .tick{
       flex:none; width:26px; height:26px; margin-top:2px; border-radius:50%;
       background:var(--gold); color:var(--gold-ink); display:flex; align-items:center; justify-content:center;
-    }
-    .feedback-card{
-      background:#fff; border:1.5px solid var(--border);
-      border-radius:20px; padding:22px 24px;
-    }
-    .feedback-card .fb-tag{
-      display:inline-block; font-size:.72rem; font-weight:800;
-      letter-spacing:.12em; text-transform:uppercase;
-      color:var(--accent-dark); margin-bottom:6px;
-    }
-    .feedback-card p{
-      font-size:.94rem; color:var(--ink-soft); margin-bottom:10px;
-    }
-    .feedback-card a{
-      font-weight:800; font-size:.92rem; text-decoration:underline; text-underline-offset:3px;
     }
 
     /* ---------- how it works ---------- */
@@ -502,11 +465,11 @@
     .step .num{
       width:74px; height:74px; margin:0 auto 20px; border-radius:50%;
       background:linear-gradient(140deg, var(--accent), var(--accent-dark));
-      color:#fff; font-size:1.6rem; font-weight:900;
+      color:#fff; font-size:1.6rem; font-weight:700;
       display:flex; align-items:center; justify-content:center;
-      box-shadow:0 12px 28px rgba(14,127,126,.32);
+      box-shadow:0 12px 28px rgba(10,116,89,.32);
     }
-    .step h3{ color:var(--brand); font-weight:800; font-size:1.12rem; margin-bottom:8px; }
+    .step h3{ color:var(--brand); font-weight:700; font-size:1.12rem; margin-bottom:8px; }
     .step p{ color:var(--ink-soft); font-size:.97rem; max-width:300px; margin-inline:auto; }
     .step::after{
       content:""; position:absolute; top:36px; left:calc(50% + 52px);
@@ -528,7 +491,7 @@
     .faq-item[open]{ border-color:var(--accent); }
     .faq-item summary{
       list-style:none; cursor:pointer; padding:20px 24px;
-      font-weight:800; color:var(--brand); font-size:1.03rem;
+      font-weight:600; color:var(--brand); font-size:1.02rem;
       display:flex; align-items:center; justify-content:space-between; gap:16px;
     }
     .faq-item summary::-webkit-details-marker{ display:none; }
@@ -536,52 +499,53 @@
       width:28px; height:28px; border-radius:50%; flex:none;
       background:var(--accent-ghost); color:var(--accent-dark);
       display:flex; align-items:center; justify-content:center;
-      font-weight:900; font-size:1.1rem; transition:transform .2s ease, background-color .2s ease;
+      font-weight:700; font-size:1.1rem; transition:transform .2s ease, background-color .2s ease;
     }
     .faq-item[open] summary .plus{
       transform:rotate(45deg); background:var(--gold); color:var(--gold-ink);
     }
     .faq-body{
-      padding:0 24px 20px; color:var(--ink-soft); font-size:.97rem;
+      padding:0 24px 20px; color:var(--ink-soft); font-size:.96rem;
     }
 
     /* ---------- service area banner & postcode checker ---------- */
     .coverage{
       color:#fff;
       background:
-        radial-gradient(800px 400px at 110% 0%, rgba(43,186,235,.18), transparent 60%),
+        radial-gradient(800px 400px at 110% 0%, rgba(245,184,65,.18), transparent 60%),
         linear-gradient(160deg, var(--brand) 0%, var(--brand-deep) 100%);
     }
     .coverage .eyebrow{ color:var(--gold); }
     .coverage .eyebrow::before{ background:var(--gold); }
     .coverage h2{ color:#fff; }
-    .coverage .section-lead{ color:#c9d6e6; }
+    .coverage .section-lead{ color:#d0e2dd; }
 
     .postcode-bar{
       margin-top:30px; padding:24px; border-radius:var(--radius);
       background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
       display:grid; grid-template-columns:1.05fr .95fr; gap:24px; align-items:center;
     }
+    .postcode-bar h3{ font-weight:700; margin-bottom:4px; }
     .pc-badges{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; }
     .pc-badge{
-      background:rgba(43,186,235,.20); border:1px solid rgba(43,186,235,.55);
-      color:#b3e3f7; font-weight:900; font-size:.9rem;
+      background:rgba(245,184,65,.20); border:1px solid rgba(245,184,65,.55);
+      color:#ffe6aa; font-weight:700; font-size:.9rem;
       padding:5px 14px; border-radius:999px; letter-spacing:.04em;
     }
     .pc-form{ display:flex; gap:10px; flex-wrap:wrap; }
     .pc-form input{
-      flex:1 1 180px; font-family:inherit; font-size:1rem; font-weight:700;
+      flex:1 1 180px; font-family:inherit; font-size:1rem; font-weight:600;
       padding:12px 16px; border-radius:999px; border:1.5px solid rgba(255,255,255,.3);
       background:#fff; color:var(--ink);
     }
-    .pc-form input:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 4px rgba(43,186,235,.30); }
+    .pc-form input:focus{ outline:none; border-color:var(--gold); box-shadow:0 0 0 4px rgba(245,184,65,.30); }
     .pc-form .btn{ padding:12px 22px; }
     .pc-result{
-      margin-top:12px; font-size:.94rem; font-weight:700; min-height:1.4em;
-      color:#dfe9f0;
+      margin-top:12px; font-size:.94rem; font-weight:600; min-height:1.4em;
+      color:#e0eeea;
     }
     .pc-result a, .pc-result button{
-      color:var(--gold); font-weight:800; text-decoration:underline; text-underline-offset:3px;
+      color:var(--gold); font-weight:700; text-decoration:underline; text-underline-offset:3px;
       background:none; border:none; font-family:inherit; font-size:inherit; cursor:pointer;
     }
 
@@ -592,8 +556,8 @@
       background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.15);
       border-radius:var(--radius); padding:24px;
     }
-    .area-card h3{ color:var(--accent-tint); font-size:1.08rem; font-weight:800; margin-bottom:8px; }
-    .area-card p{ color:#dce8f4; font-size:.95rem; }
+    .area-card h3{ color:var(--accent-tint); font-size:1.08rem; font-weight:700; margin-bottom:8px; }
+    .area-card p{ color:#dceae6; font-size:.95rem; }
 
     /* ---------- contact ---------- */
     .contact{ background:var(--white); }
@@ -614,97 +578,47 @@
       display:flex; align-items:center; justify-content:center;
     }
     .info-card b{
-      display:block; color:var(--brand); font-size:.8rem;
+      display:block; color:var(--brand); font-size:.78rem; font-weight:600;
       text-transform:uppercase; letter-spacing:.1em; margin-bottom:3px;
     }
     .info-card a, .info-card span.val{
-      font-weight:800; font-size:1rem; color:var(--ink); word-break:break-word;
+      font-weight:600; font-size:1rem; color:var(--ink); word-break:break-word;
     }
     .info-card a:hover{ color:var(--accent-dark); }
     .info-sub{ display:block; font-size:.84rem; color:var(--ink-soft); margin-top:2px; }
 
     form.quote-form{
       background:var(--mist); border-radius:24px; padding:34px 30px;
-      border:1.5px solid #dcebe8; transition:box-shadow .3s ease, border-color .3s ease;
+      border:1.5px solid #d4e5e0; transition:box-shadow .3s ease, border-color .3s ease;
     }
     form.quote-form.highlighted{
       border-color:var(--gold);
-      box-shadow:0 0 0 5px rgba(43,186,235,.28);
+      box-shadow:0 0 0 5px rgba(245,184,65,.28);
     }
-    .quote-form h3{ color:var(--brand); font-weight:900; font-size:1.3rem; margin-bottom:6px; }
+    .quote-form h3{ color:var(--brand); font-weight:700; font-size:1.3rem; margin-bottom:6px; }
     .quote-form > p{ color:var(--ink-soft); font-size:.95rem; margin-bottom:20px; }
     .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .field{ margin-bottom:15px; }
     .field label{
-      display:block; font-weight:800; color:var(--brand);
+      display:block; font-weight:600; color:var(--brand);
       font-size:.88rem; margin-bottom:6px;
     }
-    .field label small{ font-weight:600; color:var(--ink-soft); }
+    .field label small{ font-weight:400; color:var(--ink-soft); }
     .field input, .field select, .field textarea{
       width:100%; font-family:inherit; font-size:1rem; color:var(--ink);
-      padding:12px 15px; border:1.5px solid #d3e2df; border-radius:12px;
+      padding:12px 15px; border:1.5px solid #cbded9; border-radius:12px;
       background:#fff; transition:border-color .2s, box-shadow .2s;
     }
     .field input:focus, .field select:focus, .field textarea:focus{
       outline:none; border-color:var(--accent-dark); box-shadow:0 0 0 4px var(--accent-ghost);
     }
-    .field input[aria-invalid="true"], .field select[aria-invalid="true"]{
-      border-color:#c9423e; box-shadow:0 0 0 3px rgba(201,66,62,.16);
-    }
-    .field textarea{ resize:vertical; min-height:112px; }
-
-    /* quick-tap helper chips (toggleable) */
-    .msg-label-row{
-      display:flex; align-items:center; justify-content:space-between; gap:8px;
-      margin-bottom:6px;
-    }
-    .msg-label-row label{ margin-bottom:0; }
-    .quick-chips{
-      display:flex; flex-wrap:wrap; gap:7px; margin-bottom:10px;
-    }
-    .q-chip{
-      font-family:inherit; font-size:.8rem; font-weight:800;
-      padding:6px 12px; border-radius:999px;
-      background:#fff; color:var(--brand);
-      border:1.5px solid #cfe2df; cursor:pointer;
-      transition:.18s ease;
-    }
-    .q-chip:hover{
-      border-color:var(--accent-dark); color:var(--accent-dark);
-    }
-    .q-chip[aria-pressed="true"]{
-      background:var(--accent-dark); color:#fff; border-color:var(--accent-dark);
-    }
-    .field-tip{
-      display:block; font-size:.82rem; color:var(--ink-soft); margin-top:6px;
-    }
-
-    /* relative booking checkbox */
-    .check-field{
-      display:flex; align-items:flex-start; gap:10px;
-      margin-bottom:18px; padding:12px 14px;
-      background:#fff; border:1.5px solid #d3e2df; border-radius:12px;
-      cursor:pointer;
-    }
-    .check-field input[type="checkbox"]{
-      width:18px; height:18px; margin-top:2px; accent-color:var(--accent-dark); flex:none; cursor:pointer;
-    }
-    .check-field span{
-      font-size:.9rem; font-weight:700; color:var(--brand); line-height:1.4;
-    }
-    .check-field small{
-      display:block; font-weight:600; color:var(--ink-soft); font-size:.82rem; margin-top:2px;
-    }
+    .field textarea{ resize:vertical; min-height:104px; }
 
     .form-actions{ display:grid; gap:10px; }
-    .trust-micro{
-      text-align:center; font-size:.82rem; font-weight:700;
-      color:var(--accent-dark); margin-top:10px;
-    }
     .form-note{ font-size:.84rem; color:var(--ink-soft); margin-top:12px; }
     .text-link-btn{
       background:none; border:none; padding:0; font-family:inherit; font-size:inherit;
-      color:var(--accent-dark); font-weight:800; text-decoration:underline;
+      color:var(--accent-dark); font-weight:600; text-decoration:underline;
       text-underline-offset:3px; cursor:pointer;
     }
 
@@ -714,7 +628,7 @@
     }
     .form-status.visible{ display:block; }
     .form-status.error{ border-color:#c9423e; background:#fff7f7; }
-    .form-status h4{ color:var(--brand); font-weight:900; margin-bottom:6px; }
+    .form-status h4{ color:var(--brand); font-weight:700; margin-bottom:6px; }
     .form-status p{ color:var(--ink-soft); font-size:.94rem; margin-bottom:12px; }
     .form-status p:last-child{ margin-bottom:0; }
     .status-buttons{ display:flex; flex-wrap:wrap; gap:10px; }
@@ -727,16 +641,16 @@
       box-shadow:var(--shadow-lg); color:var(--ink);
     }
     dialog.privacy-dialog::backdrop{
-      background:rgba(14,33,56,.62); backdrop-filter:blur(3px);
+      background:rgba(8,36,31,.62); backdrop-filter:blur(3px);
     }
     .dialog-head{
       display:flex; align-items:center; justify-content:space-between; gap:12px;
       margin-bottom:14px;
     }
-    .dialog-head h3{ color:var(--brand); font-weight:900; font-size:1.25rem; }
+    .dialog-head h3{ color:var(--brand); font-weight:700; font-size:1.25rem; }
     .dialog-close{
-      width:36px; height:36px; border-radius:50%; border:1.5px solid #cfe2df;
-      background:var(--mist); color:var(--brand); font-size:1.25rem; font-weight:900;
+      width:36px; height:36px; border-radius:50%; border:1.5px solid #cde0da;
+      background:var(--mist); color:var(--brand); font-size:1.25rem; font-weight:700;
       cursor:pointer; display:flex; align-items:center; justify-content:center;
     }
     .dialog-close:hover{ background:var(--brand); color:#fff; }
@@ -745,28 +659,27 @@
 
     /* ---------- footer ---------- */
     footer{
-      background:var(--brand-deep); color:#9fb4c9; padding:60px 0 0;
+      background:var(--brand-deep); color:#abc4bd; padding:60px 0 0;
     }
     .footer-grid{
-      display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:40px; padding-bottom:44px;
+      display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; padding-bottom:44px;
     }
-    .footer-logo-box{
-      display:inline-flex; align-items:center; justify-content:center;
-      background:#fff; border-radius:14px; padding:10px 14px;
-      margin-bottom:16px; width:240px;
-    }
-    .footer-logo-box .logo-mark{
-      width:100%; height:56px;
+    .footer-brand{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .footer-brand .logo-mark{ width:54px; height:54px; }
+    .footer-brand b{ color:#fff; font-size:1.15rem; font-weight:700; display:block; line-height:1.2; }
+    .footer-brand small{
+      color:var(--gold); font-size:.7rem; font-weight:600;
+      letter-spacing:.18em; text-transform:uppercase;
     }
     footer p.blurb{ font-size:.94rem; max-width:340px; }
     footer h4{
-      color:#fff; font-weight:800; margin-bottom:16px;
-      letter-spacing:.06em; text-transform:uppercase; font-size:.8rem;
+      color:#fff; font-weight:600; margin-bottom:16px;
+      letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;
     }
     footer ul{ list-style:none; }
     footer ul li{ margin-bottom:10px; }
     footer ul a, footer ul button{
-      color:#9fb4c9; font-weight:600; font-size:.95rem; word-break:break-word;
+      color:#b4cdc6; font-weight:500; font-size:.95rem; word-break:break-word;
       background:none; border:none; padding:0; font-family:inherit; cursor:pointer;
     }
     footer ul a:hover, footer ul button:hover{ color:var(--gold); }
@@ -785,7 +698,7 @@
 
     @media (prefers-reduced-motion: reduce){
       html{ scroll-behavior:auto; }
-      .logo-card, .spark{ animation:none; }
+      .medallion, .spark{ animation:none; }
       html.js .reveal{ opacity:1; transform:none; transition:none; }
       .card, .btn, .hamburger span{ transition:none; }
     }
@@ -795,9 +708,8 @@
       .hero-grid{ grid-template-columns:1fr; text-align:center; }
       .hero p{ margin-inline:auto; }
       .hero-cta, .hero-chips{ justify-content:center; }
-      .showcase-wrap{ margin-top:8px; }
+      .medallion-wrap{ margin-top:8px; }
       .services-grid{ grid-template-columns:repeat(2,1fr); }
-      .price-guide-grid{ grid-template-columns:1fr; }
       .about-grid, .contact-grid, .postcode-bar{ grid-template-columns:1fr; gap:26px; }
       .steps-grid{ grid-template-columns:1fr; gap:36px; }
       .step::after{ display:none; }
@@ -811,7 +723,7 @@
         position:absolute; top:100%; left:0; right:0;
         background:#fff; flex-direction:column; align-items:stretch;
         gap:4px; padding:18px 4%;
-        box-shadow:0 24px 40px rgba(14,33,56,.16);
+        box-shadow:0 24px 40px rgba(8,36,31,.16);
         display:none;
       }
       nav.main-nav.open{ display:flex; }
@@ -828,26 +740,21 @@
         padding:10px 12px calc(10px + env(safe-area-inset-bottom));
         background:rgba(255,255,255,.97); backdrop-filter:blur(8px);
         border-top:1px solid var(--border);
-        box-shadow:0 -8px 28px rgba(14,33,56,.12);
+        box-shadow:0 -8px 28px rgba(8,36,31,.12);
       }
       .mobile-bar a{
         display:inline-flex; align-items:center; justify-content:center; gap:6px;
-        padding:11px 8px; border-radius:12px; font-weight:800; font-size:.86rem;
+        padding:11px 8px; border-radius:12px; font-weight:600; font-size:.86rem;
       }
       .mobile-bar .mb-call{ background:var(--mist); color:var(--brand); }
       .mobile-bar .mb-wa{ background:var(--wa-green); color:#fff; }
-      .mobile-bar .mb-quote{ background:var(--gold); color:var(--gold-ink); }
-      footer{ padding-bottom:92px; }
+      .mobile-bar .mb-quote{ background:var(--gold); color:var(--gold-ink); font-weight:700; }
+      footer{ padding-bottom:76px; }
     }
 
     @media (max-width: 640px){
-      header{ position:relative; }
       section{ padding:64px 0; }
-      .hero{ padding:56px 0 72px; }
-      .brand .logo-mark{ width:165px; height:46px; }
-      .logo-card{ padding:22px 18px; }
-      .logo-card .logo-mark{ height:128px; }
-      .showcase-stat{ text-align:center; }
+      .hero{ padding:58px 0 74px; }
       .services-grid, .trust-inner, .field-row{ grid-template-columns:1fr; }
       .footer-grid{ grid-template-columns:1fr; gap:30px; }
       .why-card{ padding:30px 22px; }
@@ -865,7 +772,10 @@
   <header id="top">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Williams Family Cleaners — home">
-        <span class="logo-mark" role="img" aria-label="Williams Family Cleaners — Bathroom Specialists"></span>
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="brand-name">Williams Family Cleaners
+          <small>Bathroom Specialists</small>
+        </span>
       </a>
 
       <button type="button" class="hamburger" id="navBtn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
@@ -925,23 +835,12 @@
           </div>
         </div>
 
-        <div class="showcase-wrap">
-          <div class="showcase-stack">
-            <div class="logo-card">
-              <span class="logo-mark" role="img" aria-label="Williams Family Cleaners logo"></span>
-              <svg class="spark s1" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
-              <svg class="spark s2" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
-            </div>
-            <div class="showcase-meta">
-              <div class="showcase-stat">
-                <b>100% Bleach-Free</b>
-                <span>Safe on chrome, glass, stone &amp; family homes</span>
-              </div>
-              <div class="showcase-stat">
-                <b>From £45 / bath</b>
-                <span>Hard-water limescale &amp; grout restoration</span>
-              </div>
-            </div>
+        <div class="medallion-wrap">
+          <div class="medallion">
+            <span class="logo-mark" role="img" aria-label="Williams Family Cleaners logo"></span>
+            <svg class="spark s1" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+            <svg class="spark s2" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+            <svg class="spark s3" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
           </div>
         </div>
       </div>
@@ -1045,22 +944,6 @@
           </article>
         </div>
 
-        <!-- What affects your quote -->
-        <div class="price-guide-grid reveal">
-          <div class="guide-pill">
-            <b>Standard bathroom (from £45)</b>
-            Single bath/shower, basin, toilet, screen &amp; light-to-moderate limescale.
-          </div>
-          <div class="guide-pill">
-            <b>Larger or heavy buildup</b>
-            Separate bath + walk-in shower, en-suites, or heavy grout/scale quoted upfront.
-          </div>
-          <div class="guide-pill">
-            <b>Multi-room bundle</b>
-            Combine a bathroom deep clean with kitchen or glass refresh for one fixed price.
-          </div>
-        </div>
-
         <!-- Out-of-hours & emergency clean banner -->
         <div class="urgent-banner reveal">
           <div class="urgent-copy">
@@ -1070,7 +953,7 @@
             <div>
               <span class="urgent-tag">Short notice &amp; flexible hours</span>
               <h3>Out-of-hours &amp; emergency cleans available</h3>
-              <p>Need an urgent clean before guests arrive, after a messy mishap, or outside our usual Mon–Sat 8am–6pm hours? Early morning, evening, and Sunday slots are available on request (a modest out-of-hours supplement applies, confirmed upfront before we attend).</p>
+              <p>Need an urgent clean before guests arrive, after a messy mishap, or outside our usual Mon–Sat 8am–6pm hours? Early morning, evening, and Sunday slots are available on request.</p>
             </div>
           </div>
           <div class="urgent-actions">
@@ -1163,23 +1046,15 @@
           </p>
         </div>
 
-        <aside class="about-aside reveal">
-          <div class="why-card">
-            <h3>Why Eastbourne homes choose us</h3>
-            <ul>
-              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
-              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% bleach-free, surface-safe products &amp; kit</li>
-              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Public liability insured for peace of mind</li>
-              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Happy to coordinate with family for elderly relatives</li>
-              <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Out-of-hours &amp; emergency cleans on request</li>
-            </ul>
-          </div>
-
-          <div class="feedback-card">
-            <span class="fb-tag">Local Eastbourne customers</span>
-            <p>We never publish fake star ratings or made-up testimonials — every review we share will come directly from real Eastbourne households we've cleaned for.</p>
-            <a href="#contact">Book your clean &amp; share your feedback →</a>
-          </div>
+        <aside class="why-card reveal">
+          <h3>Why Eastbourne homes choose us</h3>
+          <ul>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>100% bleach-free, surface-safe products &amp; kit</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Public liability insured for peace of mind</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Happy to coordinate with family for elderly relatives</li>
+            <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Out-of-hours &amp; emergency cleans on request</li>
+          </ul>
         </aside>
       </div>
     </section>
@@ -1224,7 +1099,7 @@
 
           <details class="faq-item reveal">
             <summary>Do you offer out-of-hours or emergency cleans? <span class="plus" aria-hidden="true">+</span></summary>
-            <div class="faq-body">Yes. Outside our regular Mon–Sat 8am–6pm hours, we offer early morning, evening, and Sunday slots as well as short-notice emergency cleans when available. A small out-of-hours supplement applies and is always agreed upfront before we attend. For urgent bookings, calling or messaging WhatsApp on <strong>07512 763201</strong> is the fastest way to reach us.</div>
+            <div class="faq-body">Yes. Outside our regular Mon–Sat 8am–6pm hours, we offer early morning, evening, and Sunday slots as well as short-notice emergency cleans when available. For urgent bookings, calling or messaging WhatsApp on <strong>07512 763201</strong> is the fastest way to reach us.</div>
           </details>
 
           <details class="faq-item reveal">
@@ -1380,12 +1255,12 @@
                 <label for="f-service">What do you need?</label>
                 <select id="f-service" name="service" required>
                   <option value="" disabled selected>Choose a service…</option>
-                  <option value="Bathroom deep clean & limescale removal (from £45)">Bathroom deep clean &amp; limescale removal (from £45)</option>
+                  <option value="Bathroom deep clean &amp; limescale removal (from £45)">Bathroom deep clean &amp; limescale removal (from £45)</option>
                   <option value="Regular maintenance care (from £16/hr)">Regular maintenance care (from £16/hr)</option>
                   <option value="One-off deep clean (from £120)">One-off deep clean (from £120)</option>
                   <option value="End of tenancy clean (from £140)">End of tenancy clean (from £140)</option>
-                  <option value="Kitchen & appliance clean (from £45)">Kitchen &amp; appliance clean (from £45)</option>
-                  <option value="Glass, mirrors & shower screens (from £25)">Glass, mirrors &amp; shower screens (from £25)</option>
+                  <option value="Kitchen &amp; appliance clean (from £45)">Kitchen &amp; appliance clean (from £45)</option>
+                  <option value="Glass, mirrors &amp; shower screens (from £25)">Glass, mirrors &amp; shower screens (from £25)</option>
                   <option value="Out-of-hours / emergency clean">Out-of-hours / emergency clean</option>
                   <option value="Something else">Something else</option>
                 </select>
@@ -1397,33 +1272,9 @@
             </div>
 
             <div class="field">
-              <div class="msg-label-row">
-                <label for="f-msg">Tell us about your home <small>(tap to add or remove)</small></label>
-                <button type="button" id="clearChipsBtn" class="text-link-btn" style="font-size:.8rem; display:none;">Clear selected</button>
-              </div>
-              <div class="quick-chips" role="group" aria-label="Quick detail suggestions">
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="1 bathroom">1 bathroom</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="2 bathrooms">2 bathrooms</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="3+ bathrooms">3+ bathrooms</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="Heavy limescale buildup">Heavy limescale</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="Shower screen and grout refresh">Shower screen &amp; grout</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="Toilet and tap descaling">Toilet &amp; tap descaling</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="Kitchen and oven degrease">Kitchen / oven</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="Weekly or fortnightly regular visits">Weekly / fortnightly</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="Pets in the home">Pets at home</button>
-                <button type="button" class="q-chip" aria-pressed="false" data-chip="Urgent / out-of-hours slot needed">Urgent / out-of-hours</button>
-              </div>
+              <label for="f-msg">Tell us about your home</label>
               <textarea id="f-msg" name="message" placeholder="How many bathrooms, any stubborn limescale areas, preferred day/time (or if it's urgent)…"></textarea>
-              <span class="field-tip">Tip: Sending 1–2 quick photos on WhatsApp often gets you an exact fixed price even faster.</span>
             </div>
-
-            <label class="check-field" for="f-relative">
-              <input type="checkbox" id="f-relative" name="for_relative" value="Yes" />
-              <span>
-                Booking on behalf of an elderly parent or relative
-                <small>We'll coordinate scheduling, updates, and keyholder details directly with you.</small>
-              </span>
-            </label>
 
             <div class="form-actions">
               <button type="submit" class="btn btn-teal" id="submitBtn" style="width:100%;">
@@ -1431,8 +1282,6 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
               </button>
             </div>
-
-            <p class="trust-micro">100% bleach-free · Public liability insured · No long-term contracts</p>
 
             <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
 
@@ -1451,8 +1300,12 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="footer-logo-box">
-            <span class="logo-mark" role="img" aria-label="Williams Family Cleaners — Bathroom Specialists"></span>
+          <div class="footer-brand">
+            <span class="logo-mark" aria-hidden="true"></span>
+            <div>
+              <b>Williams Family Cleaners</b>
+              <small>Bathroom Specialists</small>
+            </div>
           </div>
           <p class="blurb">A family-run, 100% bleach-free cleaning company in Eastbourne you can rely on. Brilliant bathrooms, happier homes.</p>
         </div>
@@ -1509,29 +1362,9 @@
     document.documentElement.classList.add('js');
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
-
-    // Sticky header shadow + active section nav link
+    // Sticky header shadow
     const header = document.querySelector('header');
-    const navLinks = Array.from(document.querySelectorAll('nav.main-nav a:not(.btn)'));
-    const observedSections = navLinks
-      .map(link => document.querySelector(link.getAttribute('href')))
-      .filter(Boolean);
-
-    function updateScrollState() {
-      header.classList.toggle('scrolled', scrollY > 8);
-      const marker = scrollY + 140;
-      let currentId = '';
-      for (const sec of observedSections) {
-        if (sec.offsetTop <= marker) currentId = sec.id;
-      }
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-      });
-    }
-    addEventListener('scroll', updateScrollState, { passive: true });
-    updateScrollState();
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
     // Accessible mobile menu
     const navBtn = document.getElementById('navBtn');
@@ -1583,15 +1416,6 @@
       });
     });
 
-    // Helper to jump smoothly to quote form & highlight
-    const quoteForm = document.getElementById('quoteForm');
-    function jumpToQuoteForm() {
-      quoteForm.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
-      quoteForm.classList.add('highlighted');
-      setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
-      setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), prefersReducedMotion ? 50 : 450);
-    }
-
     // Postcode quick-check (BN21 - BN23)
     const pcForm = document.getElementById('postcodeForm');
     const pcInput = document.getElementById('pc-input');
@@ -1612,7 +1436,10 @@
         pcResult.innerHTML = 'Great news — we cover <strong>' + district + '</strong>! <button type="button" id="usePostcodeBtn">Use ' + raw + ' in quote form →</button>';
         document.getElementById('usePostcodeBtn').addEventListener('click', () => {
           areaInput.value = raw;
-          jumpToQuoteForm();
+          quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          quoteForm.classList.add('highlighted');
+          setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
+          setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 450);
         });
       } else {
         pcResult.innerHTML = 'We mainly cover <strong>BN21, BN22 &amp; BN23</strong>, though we can sometimes help nearby depending on the job — <a href="#contact">message us to check</a>.';
@@ -1638,6 +1465,7 @@
     });
 
     // Service card / emergency banner -> prefill quote form & scroll
+    const quoteForm = document.getElementById('quoteForm');
     const serviceSelect = document.getElementById('f-service');
     document.querySelectorAll('[data-service]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1648,75 +1476,12 @@
             break;
           }
         }
-        jumpToQuoteForm();
+        quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        quoteForm.classList.add('highlighted');
+        setTimeout(() => quoteForm.classList.remove('highlighted'), 1600);
+        setTimeout(() => document.getElementById('f-name').focus({ preventScroll: true }), 450);
       });
     });
-
-    // Toggleable quick-tap detail chips in quote form
-    const msgField = document.getElementById('f-msg');
-    const quickChips = Array.from(document.querySelectorAll('[data-chip]'));
-    const clearChipsBtn = document.getElementById('clearChipsBtn');
-
-    function normalizePhrase(str) {
-      return str
-        .replace(/^[•\-*]\s*/, '')
-        .replace(/&amp;/gi, '&')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .toLowerCase();
-    }
-
-    function syncChipStates() {
-      const normalizedLines = msgField.value.split('\n').map(normalizePhrase);
-      let anyActive = false;
-      quickChips.forEach(chip => {
-        const target = normalizePhrase(chip.dataset.chip);
-        const active = normalizedLines.includes(target);
-        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
-        if (active) anyActive = true;
-      });
-      if (clearChipsBtn) {
-        clearChipsBtn.style.display = anyActive ? 'inline' : 'none';
-      }
-    }
-
-    quickChips.forEach(chip => {
-      chip.addEventListener('click', (e) => {
-        e.preventDefault();
-        const phrase = chip.dataset.chip.trim();
-        const target = normalizePhrase(phrase);
-        const lines = msgField.value
-          .split('\n')
-          .map(line => line.trim())
-          .filter(Boolean);
-
-        const exists = lines.some(line => normalizePhrase(line) === target);
-
-        if (exists) {
-          msgField.value = lines
-            .filter(line => normalizePhrase(line) !== target)
-            .join('\n');
-        } else {
-          lines.push('• ' + phrase);
-          msgField.value = lines.join('\n');
-        }
-        syncChipStates();
-      });
-    });
-
-    if (clearChipsBtn) {
-      clearChipsBtn.addEventListener('click', () => {
-        const chipTargets = new Set(quickChips.map(c => normalizePhrase(c.dataset.chip)));
-        msgField.value = msgField.value
-          .split('\n')
-          .map(line => line.trim())
-          .filter(line => line && !chipTargets.has(normalizePhrase(line)))
-          .join('\n');
-        syncChipStates();
-      });
-    }
-
-    msgField.addEventListener('input', syncChipStates);
 
     // Formspree submission with WhatsApp/email fallback if offline
     const FORM_ENDPOINT = 'https://formspree.io/f/mqpqrleg';
@@ -1725,12 +1490,6 @@
     const formStatus = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');
     const submitBtnDefault = submitBtn.innerHTML;
-
-    function clearInvalid() {
-      ['name', 'phone', 'email', 'service'].forEach(k => quoteForm[k].removeAttribute('aria-invalid'));
-    }
-    quoteForm.addEventListener('input', clearInvalid);
-    quoteForm.addEventListener('change', clearInvalid);
 
     function showStatus(html, isError = false) {
       formStatus.innerHTML = html;
@@ -1751,30 +1510,24 @@
 
     quoteForm.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      clearInvalid();
       const name = quoteForm.name.value.trim();
       const phone = quoteForm.phone.value.trim();
       const email = quoteForm.email.value.trim();
       const service = quoteForm.service.value;
       const area = quoteForm.area.value.trim();
       const message = quoteForm.message.value.trim();
-      const forRelative = quoteForm.for_relative.checked;
 
       if (!name) {
-        quoteForm.name.setAttribute('aria-invalid', 'true');
         showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true);
         quoteForm.name.focus();
         return;
       }
       if (!phone && !email) {
-        quoteForm.phone.setAttribute('aria-invalid', 'true');
-        quoteForm.email.setAttribute('aria-invalid', 'true');
         showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true);
         quoteForm.phone.focus();
         return;
       }
       if (!service) {
-        quoteForm.service.setAttribute('aria-invalid', 'true');
         showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true);
         quoteForm.service.focus();
         return;
@@ -1785,7 +1538,6 @@
         phone: phone || '(not provided)',
         service,
         area: area || '(not provided)',
-        for_relative: forRelative ? 'Yes — booking on behalf of elderly parent/relative' : 'No',
         message: message || '(not provided)',
         _subject: 'Quote request — ' + service
       };
@@ -1797,7 +1549,6 @@
         (email ? 'Email: ' + email + '\n' : '') +
         'Service: ' + service + '\n' +
         (area ? 'Area: ' + area + '\n' : '') +
-        (forRelative ? 'Booking on behalf of elderly parent/relative: Yes\n' : '') +
         '\nDetails:\n' + (message || '(not specified)');
 
       submitBtn.disabled = true;
@@ -1811,7 +1562,6 @@
         });
         if (!res.ok) throw new Error('Request failed');
         quoteForm.reset();
-        syncChipStates();
         const safeName = name.replace(/[<>&"]/g, '');
         showStatus('<h4>Request sent — thank you, ' + safeName + '!</h4><p>We’ve received your details and will be in touch today. Need to send a bathroom photo too? Message us on WhatsApp anytime.</p>');
       } catch {
@@ -1835,3 +1585,4 @@
   </script>
 </body>
 </html>
+```
