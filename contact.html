@@ -10,9 +10,21 @@
   <meta name="theme-color" content="#12345e" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#071426" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://williamsfamilycleaners.co.uk/contact.html" />
+  <meta property="og:title" content="Contact &amp; Free Quotes | Williams Family Cleaners — Eastbourne" />
+  <meta property="og:description" content="Get your free cleaning quote. Call, WhatsApp, text, email or use the quote form — serving Eastbourne BN21, BN22 &amp; BN23, Mon–Sat 8am–6pm, out-of-hours on request." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://williamsfamilycleaners.co.uk/contact.html" />
+  <meta property="og:image" content="https://williamsfamilycleaners.co.uk/assets/img/hero-bathroom.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://formspree.io" crossorigin />
 
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preload" as="image" href="logo.png" />
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/GeneralSans-400.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/GeneralSans-700.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/Caprasimo-400.woff2" crossorigin />
 
   <link rel="stylesheet" href="assets/style.css" />
 </head>
@@ -53,7 +65,7 @@
 
   <main id="main">
     <!-- ================= PAGE HERO ================= -->
-    <section class="page-hero page-hero--contact" data-hero-img="assets/img/hero-bathroom.jpg">
+    <section class="page-hero page-hero--contact">
       <div class="container page-hero-inner">
         <span class="eyebrow">Get in touch</span>
         <h1>Get your <em>free quote.</em></h1>
@@ -149,7 +161,7 @@
             <div class="field-row">
               <div class="field">
                 <label for="f-phone">Phone number <small>(or email)</small></label>
-                <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="e.g. 07512 345678" />
+                <input type="tel" id="f-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="e.g. 07512 345678" />
               </div>
               <div class="field">
                 <label for="f-email">Email address <small>(optional)</small></label>
@@ -190,7 +202,7 @@
               </button>
             </div>
 
-            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" tabindex="-1"></div>
 
             <p class="form-note">
               Need an urgent clean or want to include a photo? Message us on <a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer"><strong>WhatsApp</strong></a> or call/text <strong>07512 763201</strong>.
@@ -222,7 +234,7 @@
           <div>
             <form class="pc-form" id="postcodeForm">
               <label for="pc-input" class="sr-only">Enter your postcode</label>
-              <input type="text" id="pc-input" name="postcode" placeholder="e.g. BN21 3AB" maxlength="10" autocomplete="postal-code" />
+              <input type="text" id="pc-input" name="postcode" placeholder="e.g. BN21 3AB" maxlength="10" autocomplete="postal-code" autocapitalize="characters" autocorrect="off" spellcheck="false" />
               <button type="submit" class="btn btn-gold">Check</button>
             </form>
             <div class="pc-result" id="pcResult" role="status" aria-live="polite"></div>

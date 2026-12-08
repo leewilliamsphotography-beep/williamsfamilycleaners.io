@@ -75,11 +75,18 @@
     incTabs.forEach(function (tab, idx) {
       tab.addEventListener('click', function () { activateTab(tab); });
       tab.addEventListener('keydown', function (e) {
+        var tgt = null;
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          tgt = incTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + incTabs.length) % incTabs.length];
+        } else if (e.key === 'Home') {
+          tgt = incTabs[0];
+        } else if (e.key === 'End') {
+          tgt = incTabs[incTabs.length - 1];
+        }
+        if (tgt) {
           e.preventDefault();
-          var next = incTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + incTabs.length) % incTabs.length];
-          activateTab(next);
-          next.focus();
+          activateTab(tgt);
+          tgt.focus();
         }
       });
     });
@@ -210,10 +217,14 @@
 
   if (quoteForm && formStatus && submitBtn) {
     var submitBtnDefault = submitBtn.innerHTML;
+    /* Focusable so validation results / confirmations are announced and
+       keyboard users are moved straight to the message. */
+    formStatus.setAttribute('tabindex', '-1');
 
-    function showStatus(html, isError) {
+    function showStatus(html, isError, focusStatus) {
       formStatus.innerHTML = html;
       formStatus.className = 'form-status visible' + (isError ? ' error' : '');
+      if (focusStatus !== false) formStatus.focus({ preventScroll: false });
     }
 
     function actionButtonsHtml(service, summary) {
@@ -238,17 +249,17 @@
       var message = quoteForm.message.value.trim();
 
       if (!name) {
-        showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true);
+        showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true, false);
         quoteForm.name.focus();
         return;
       }
       if (!phone && !email) {
-        showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true);
+        showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true, false);
         quoteForm.phone.focus();
         return;
       }
       if (!service) {
-        showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true);
+        showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true, false);
         quoteForm.service.focus();
         return;
       }

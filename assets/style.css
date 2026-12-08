@@ -1224,3 +1224,69 @@ footer h4{ letter-spacing:.14em; }
   .card-media img{ transition:none; }
   .card:hover .card-media img{ transform:none; }
 }
+
+/* ============================================================
+   PROFESSIONAL POLISH LAYER — December 2026
+   Bug fixes, finer interaction states, forms & print refinement.
+   ============================================================ */
+
+/* --- bug fix: keep the hero's gold highlight above the navy bg ---
+   The ::after on .hero h1 em uses z-index:-1; without a stacking
+   context it slid behind the hero's opaque background and vanished. */
+.hero{ isolation:isolate; }
+
+/* --- typographic refinement (progressive enhancement) --- */
+h1, h2, h3{ text-wrap:balance; }
+p, .section-lead, .faq-body, .wfc-card__intro{ text-wrap:pretty; }
+
+/* --- calmer taps on mobile --- */
+a, button, summary, .hamburger{ -webkit-tap-highlight-color:transparent; }
+
+/* --- tactile buttons --- */
+.btn:active{ transform:translateY(1px); box-shadow:0 6px 16px rgba(8,27,54,.22); }
+
+/* --- custom select arrow (matches input styling) --- */
+:root{
+  --sel-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a3558' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --sel-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8bdd3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  }
+}
+.field select{
+  appearance:none; -webkit-appearance:none;
+  background-image:var(--sel-arrow);
+  background-repeat:no-repeat;
+  background-position:right 16px center;
+  background-size:14px;
+  padding-right:44px;
+}
+.field input, .field select{ min-height:48px; }
+
+/* --- FAQ & tabs: clearer hover affordance --- */
+.faq-item summary{ transition:color .18s ease; }
+.faq-item summary:hover{ color:var(--accent-text); }
+.faq-item summary:focus-visible{ outline-offset:-3px; border-radius:12px; }
+.inc-tab:hover{ border-color:var(--accent); }
+
+/* --- privacy dialog: never clipped on short screens --- */
+dialog.privacy-dialog{
+  max-height:min(85vh, 720px); overflow:auto; overscroll-behavior:contain;
+}
+
+/* --- form status: gentle entrance (respects reduced motion) --- */
+.form-status.visible{ animation:statusIn .28s ease; }
+@keyframes statusIn{
+  from{ opacity:0; transform:translateY(6px); }
+  to{ opacity:1; transform:none; }
+}
+
+/* --- print: keep every section visible & drop chrome --- */
+@media print{
+  header{ position:static; box-shadow:none; }
+  nav.main-nav, .mobile-bar, .hero-float, .social-row, .cta-band-actions{ display:none !important; }
+  html.js .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+  .card, .wfc-card, .area-card, form.quote-form{ break-inside:avoid; }
+  body{ background:#fff; }
+}
