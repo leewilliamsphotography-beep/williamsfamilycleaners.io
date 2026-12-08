@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Services &amp; Guide Prices | Williams Family Cleaners — Eastbourne</title>
   <meta name="description" content="Bathroom deep cleans from £45, regular home care from £16/hr, one-off deep cleans, end of tenancy, kitchen & appliance cleaning and glass polishing across Eastbourne (BN21–BN23). 100% bleach-free products always included." />
@@ -12,12 +13,6 @@
 
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preload" as="image" href="logo.png" />
-
-  <!-- Caprasimo (open-source Cooper-style display font matching your logo) + General Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/style.css" />
 </head>
@@ -58,7 +53,7 @@
 
   <main id="main">
     <!-- ================= PAGE HERO ================= -->
-    <section class="page-hero">
+    <section class="page-hero page-hero--services" data-hero-img="assets/img/svc-bathroom.jpg">
       <div class="container page-hero-inner">
         <span class="eyebrow">Services &amp; guide prices</span>
         <h1>Professional cleans. <em>Honest prices.</em></h1>
@@ -87,7 +82,11 @@
 
           <article class="card featured reveal" id="svc-bathroom">
             <span class="badge">Our specialty</span>
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 10 6 14a6 6 0 0012 0c0-4-6-11.3-6-11.3z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-bathroom.jpg" alt="Immaculate glass shower screen and chrome after a professional bathroom deep clean" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>Bathroom deep cleans &amp; limescale</h3>
             <p>Stubborn Eastbourne limescale, grout, glass and chrome — we deep-clean and descale every corner until your bathroom sparkles.</p>
             <ul class="svc-list">
@@ -105,10 +104,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="#included" data-tab-link="bathroom">See the full checklist</a>
+          
+            </div>
           </article>
 
           <article class="card reveal" id="svc-regular">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-regular.jpg" alt="A bright, freshly cleaned family living room" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>Regular maintenance care</h3>
             <p>Weekly or fortnightly visits tailored to you — keeping bathrooms, kitchens and living spaces fresh, hygienic and limescale-free.</p>
             <ul class="svc-list">
@@ -126,10 +131,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="https://wa.me/447512763201?text=Hi%2C%20I%27m%20interested%20in%20regular%20cleaning%20visits%20please." target="_blank" rel="noopener noreferrer">Message us about your schedule</a>
+          
+            </div>
           </article>
 
           <article class="card reveal" id="svc-oneoff">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-oneoff.jpg" alt="A pristine bedroom with fresh bedding after a deep clean" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>One-off deep cleans</h3>
             <p>A top-to-bottom reset for when your home needs some extra love — ideal before guests arrive or after busy periods.</p>
             <ul class="svc-list">
@@ -147,10 +158,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="https://wa.me/447512763201?text=Hi%2C%20here%20is%20a%20photo%20for%20a%20cleaning%20quote%3A" target="_blank" rel="noopener noreferrer">Send a photo for an exact price</a>
+          
+            </div>
           </article>
 
           <article class="card reveal" id="svc-tenancy">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-tenancy.jpg" alt="A spotless, empty flat ready for inspection" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>End of tenancy cleaning</h3>
             <p>Moving out or moving in? We hand homes back spotless and inspection-ready, working to a detailed checklist.</p>
             <ul class="svc-list">
@@ -168,10 +185,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="#included" data-tab-link="tenancy">See the full checklist</a>
+          
+            </div>
           </article>
 
           <article class="card reveal" id="svc-kitchen">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v6H4z"/><path d="M6 9v4h12V9"/><path d="M4 13h16v8H4z"/><path d="M10 17h4"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-kitchen.jpg" alt="A gleaming kitchen worktop and stainless sink" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>Kitchen &amp; appliance cleaning</h3>
             <p>Grease, cooker grime and extractor hoods tackled head-on, leaving your kitchen fresh, sanitary and shining.</p>
             <ul class="svc-list">
@@ -189,10 +212,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="#included" data-tab-link="kitchen">See the full checklist</a>
+          
+            </div>
           </article>
 
           <article class="card reveal" id="svc-glass">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-glass.jpg" alt="A squeegee polishing shower glass until it sparkles" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>Glass, mirrors &amp; shower screens</h3>
             <p>Streak-free interior glass, mirrors, shower screens and splashbacks, descaled and polished to crystal clarity.</p>
             <ul class="svc-list">
@@ -210,6 +239,8 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="https://wa.me/447512763201?text=Hi%2C%20here%20is%20a%20photo%20for%20a%20cleaning%20quote%3A" target="_blank" rel="noopener noreferrer">Send a photo for an exact price</a>
+          
+            </div>
           </article>
         </div>
 

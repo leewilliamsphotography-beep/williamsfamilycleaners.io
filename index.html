@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Williams Family Cleaners | Bathroom &amp; Limescale Specialists in Eastbourne</title>
   <meta name="description" content="Williams Family Cleaners is a family-run, 100% bleach-free cleaning company and bathroom specialist serving Eastbourne (BN21–BN23). Deep cleans, limescale &amp; grout removal, regular home care, and out-of-hours emergency cleans." />
@@ -13,7 +14,7 @@
   <meta property="og:description" content="Family-run, 100% bleach-free cleaning company in Eastbourne. Brilliant bathrooms, happier homes. Get a free quote today." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://williamsfamilycleaners.co.uk/" />
-  <meta property="og:image" content="https://williamsfamilycleaners.co.uk/logo.png" />
+  <meta property="og:image" content="https://williamsfamilycleaners.co.uk/assets/img/hero-bathroom.jpg" />
 
   <script type="application/ld+json">
   {
@@ -21,7 +22,7 @@
     "@type": "LocalBusiness",
     "name": "Williams Family Cleaners",
     "url": "https://williamsfamilycleaners.co.uk/",
-    "image": "https://williamsfamilycleaners.co.uk/logo.png",
+    "image": "https://williamsfamilycleaners.co.uk/assets/img/hero-bathroom.jpg",
     "description": "Family-run, 100% bleach-free cleaning company in Eastbourne. Bathroom and limescale specialists offering deep cleans, regular home care, end of tenancy, kitchen cleaning, and out-of-hours emergency cleans.",
     "telephone": "+447512763201",
     "email": "williamsfamilycleaners@gmail.com",
@@ -43,13 +44,7 @@
   </script>
 
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="preload" as="image" href="logo.png" />
-
-  <!-- Caprasimo (open-source Cooper-style display font matching your logo) + General Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="assets/img/hero-bathroom.jpg" fetchpriority="high" />
 
   <link rel="stylesheet" href="assets/style.css" />
 </head>
@@ -130,14 +125,32 @@
           </div>
         </div>
 
-        <div class="medallion-wrap">
-          <div class="medallion-ring">
-            <div class="medallion">
-              <span class="logo-mark" role="img" aria-label="Williams Family Cleaners logo"></span>
-            </div>
-            <svg class="spark s1" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
-            <svg class="spark s2" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
-            <svg class="spark s3" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 5.6L20 9.7l-4.9 4 1.5 6.3-4.6-3.6-4.6 3.6 1.5-6.3-4.9-4 5.9-2.1z"/></svg>
+        <div class="hero-visual reveal">
+          <figure class="hero-photo">
+            <img src="assets/img/hero-bathroom.jpg"
+                 alt="A sparkling clean modern bathroom with gleaming chrome and a streak-free glass shower screen"
+                 width="864" height="1152" fetchpriority="high" decoding="async">
+          </figure>
+
+          <div class="hero-float hf-bleach">
+            <span class="hf-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S6 10 6 14a6 6 0 0012 0c0-4-6-11.3-6-11.3z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg>
+            </span>
+            <span class="hf-text"><b>100% bleach-free</b><small>Safe for every surface</small></span>
+          </div>
+
+          <div class="hero-float hf-quote">
+            <span class="hf-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            </span>
+            <span class="hf-text"><b>Free quotes, fast</b><small>Typically replied to same day</small></span>
+          </div>
+
+          <div class="hero-float hf-family">
+            <span class="hf-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+            </span>
+            <span class="hf-text"><b>Family-run &amp; local</b><small>Serving Eastbourne BN21&ndash;BN23</small></span>
           </div>
         </div>
       </div>
@@ -163,7 +176,11 @@
         <div class="services-grid">
           <article class="card featured reveal">
             <span class="badge">Our specialty</span>
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S6 10 6 14a6 6 0 0012 0c0-4-6-11.3-6-11.3z"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-bathroom.jpg" alt="Immaculate glass shower screen and chrome after a professional bathroom deep clean" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>Bathroom deep cleans &amp; limescale</h3>
             <p>Stubborn Eastbourne limescale, grout, glass and chrome — we deep-clean and descale every corner until your bathroom sparkles.</p>
             <div class="price-row">
@@ -175,10 +192,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="services.html#svc-bathroom">Full details</a>
+          
+            </div>
           </article>
 
           <article class="card reveal">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-regular.jpg" alt="A bright, freshly cleaned family living room" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>Regular maintenance care</h3>
             <p>Weekly or fortnightly visits tailored to you — keeping bathrooms, kitchens and living spaces fresh, hygienic and limescale-free.</p>
             <div class="price-row">
@@ -190,10 +213,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="services.html#svc-regular">Full details</a>
+          
+            </div>
           </article>
 
           <article class="card reveal">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1-2.1-.9 2.1-.9z"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-oneoff.jpg" alt="A pristine bedroom with fresh bedding after a deep clean" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>One-off deep cleans</h3>
             <p>A top-to-bottom reset for when your home needs some extra love — ideal before guests arrive or after busy periods.</p>
             <div class="price-row">
@@ -205,10 +234,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="services.html#svc-oneoff">Full details</a>
+          
+            </div>
           </article>
 
           <article class="card reveal">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-tenancy.jpg" alt="A spotless, empty flat ready for inspection" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>End of tenancy cleaning</h3>
             <p>Moving out or moving in? We hand homes back spotless and inspection-ready, working to a detailed checklist.</p>
             <div class="price-row">
@@ -220,10 +255,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="services.html#svc-tenancy">Full details</a>
+          
+            </div>
           </article>
 
           <article class="card reveal">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v6H4z"/><path d="M6 9v4h12V9"/><path d="M4 13h16v8H4z"/><path d="M10 17h4"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-kitchen.jpg" alt="A gleaming kitchen worktop and stainless sink" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>Kitchen &amp; appliance cleaning</h3>
             <p>Grease, cooker grime and extractor hoods tackled head-on, leaving your kitchen fresh, sanitary and shining.</p>
             <div class="price-row">
@@ -235,10 +276,16 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="services.html#svc-kitchen">Full details</a>
+          
+            </div>
           </article>
 
           <article class="card reveal">
-            <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg></div>
+            
+            <div class="card-media">
+              <img src="assets/img/svc-glass.jpg" alt="A squeegee polishing shower glass until it sparkles" width="880" height="660" loading="lazy" decoding="async">
+            </div>
+            <div class="card-body">
             <h3>Glass, mirrors &amp; shower screens</h3>
             <p>Streak-free interior glass, mirrors, shower screens and splashbacks, descaled and polished to crystal clarity.</p>
             <div class="price-row">
@@ -250,6 +297,8 @@
               <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="card-alt" href="services.html#svc-glass">Full details</a>
+          
+            </div>
           </article>
         </div>
 
@@ -301,7 +350,13 @@
           </a>
         </div>
 
-        <aside class="why-card reveal">
+                <div class="about-visual reveal">
+          <figure class="about-photo">
+            <img src="assets/img/svc-glass.jpg"
+                 alt="A Williams Family Cleaners squeegee polishing a shower screen until it sparkles"
+                 width="880" height="660" loading="lazy" decoding="async">
+          </figure>
+<aside class="why-card">
           <h3>Why Eastbourne homes choose us</h3>
           <ul>
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
@@ -311,6 +366,7 @@
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Out-of-hours &amp; emergency cleans on request</li>
           </ul>
         </aside>
+        </div>
       </div>
     </section>
 

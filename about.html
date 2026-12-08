@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
+  <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us | Williams Family Cleaners — Eastbourne</title>
   <meta name="description" content="Meet the Williams family — a family-run, 100% bleach-free cleaning company in Eastbourne. Find out what we bring to every visit, our hygiene standards, and why Eastbourne homes choose us." />
@@ -12,12 +13,6 @@
 
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preload" as="image" href="logo.png" />
-
-  <!-- Caprasimo (open-source Cooper-style display font matching your logo) + General Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&display=swap" rel="stylesheet" />
-  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/style.css" />
 </head>
@@ -58,7 +53,7 @@
 
   <main id="main">
     <!-- ================= PAGE HERO ================= -->
-    <section class="page-hero">
+    <section class="page-hero page-hero--about" data-hero-img="assets/img/about-caddy.jpg">
       <div class="container page-hero-inner">
         <span class="eyebrow">About us</span>
         <h1>The family behind <em>the sparkle.</em></h1>
@@ -114,7 +109,13 @@
           </a>
         </div>
 
-        <aside class="why-card reveal">
+                  <div class="about-visual reveal">
+            <figure class="about-photo">
+              <img src="assets/img/about-caddy.jpg"
+                   alt="The Williams Family Cleaners kit: bleach-free sprays, descalers, microfibre cloths and scrubbing brushes"
+                   width="880" height="660" loading="lazy" decoding="async">
+            </figure>
+<aside class="why-card">
           <h3>Why Eastbourne homes choose us</h3>
           <ul>
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Specialist Eastbourne hard-water descaling</li>
@@ -124,6 +125,7 @@
             <li><span class="tick"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>Out-of-hours &amp; emergency cleans on request</li>
           </ul>
         </aside>
+          </div>
       </div>
     </section>
 
