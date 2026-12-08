@@ -1,0 +1,308 @@
+/* ============================================================
+   Williams Family Cleaners — shared behaviour
+   One script for all pages; every block checks its elements
+   exist before wiring up.
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  var d = document;
+
+  /* Footer year */
+  var yearEl = d.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* Sticky header shadow */
+  var header = d.querySelector('header');
+  if (header) {
+    addEventListener('scroll', function () {
+      header.classList.toggle('scrolled', scrollY > 8);
+    }, { passive: true });
+  }
+
+  /* Accessible mobile menu */
+  var navBtn = d.getElementById('navBtn');
+  var mainNav = d.getElementById('main-nav');
+  if (navBtn && mainNav) {
+    function setMenu(open, returnFocus) {
+      mainNav.classList.toggle('open', open);
+      navBtn.setAttribute('aria-expanded', String(open));
+      if (!open && returnFocus) navBtn.focus();
+    }
+    navBtn.addEventListener('click', function () {
+      setMenu(!mainNav.classList.contains('open'));
+    });
+    mainNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mainNav.classList.contains('open')) setMenu(false, true);
+    });
+    d.addEventListener('click', function (e) {
+      if (mainNav.classList.contains('open') && header && !header.contains(e.target)) setMenu(false);
+    });
+  }
+
+  /* Scroll reveal */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+    d.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    d.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- "What's included" tabs (services page) ---------- */
+  var incTabs = Array.prototype.slice.call(d.querySelectorAll('.inc-tab'));
+  var incPanels = Array.prototype.slice.call(d.querySelectorAll('.inc-panel'));
+
+  function activateTab(tab) {
+    incTabs.forEach(function (t) {
+      var active = t === tab;
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    incPanels.forEach(function (p) {
+      p.hidden = p.id !== tab.getAttribute('aria-controls');
+    });
+  }
+
+  if (incTabs.length && incPanels.length) {
+    incTabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () { activateTab(tab); });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var next = incTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + incTabs.length) % incTabs.length];
+          activateTab(next);
+          next.focus();
+        }
+      });
+    });
+
+    /* "See the full checklist" links on service cards -> open right tab */
+    d.querySelectorAll('[data-tab-link]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var key = link.getAttribute('data-tab-link');
+        var target = incTabs.filter(function (t) { return t.getAttribute('data-tab') === key; })[0];
+        if (target) activateTab(target);
+        var box = d.getElementById('included');
+        if (box) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* Deep link support: services.html?tab=kitchen (also from other pages) */
+    var tabParam = new URLSearchParams(location.search).get('tab');
+    if (tabParam) {
+      var tabByKey = incTabs.filter(function (t) { return t.getAttribute('data-tab') === tabParam; })[0];
+      if (tabByKey) activateTab(tabByKey);
+    }
+  }
+
+  /* ---------- Postcode quick-check (contact page) ---------- */
+  var pcForm = d.getElementById('postcodeForm');
+  var pcInput = d.getElementById('pc-input');
+  var pcResult = d.getElementById('pcResult');
+  var areaInput = d.getElementById('f-area');
+  var quoteForm = d.getElementById('quoteForm');
+
+  function highlightQuoteForm() {
+    if (!quoteForm) return;
+    quoteForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    quoteForm.classList.add('highlighted');
+    setTimeout(function () { quoteForm.classList.remove('highlighted'); }, 1600);
+    var nameField = d.getElementById('f-name');
+    if (nameField) {
+      setTimeout(function () { nameField.focus({ preventScroll: true }); }, 450);
+    }
+  }
+
+  if (pcForm && pcInput && pcResult) {
+    pcForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var raw = pcInput.value.trim().toUpperCase().replace(/\s+/g, ' ');
+      var compact = raw.replace(/\s+/g, '');
+      if (!compact) {
+        pcResult.textContent = 'Enter the start of your postcode (e.g. BN21) to check.';
+        return;
+      }
+      var match = compact.match(/^BN2([123])/);
+      if (match) {
+        var district = 'BN2' + match[1];
+        pcResult.innerHTML = 'Great news — we cover <strong>' + district + '</strong>! ' +
+          '<button type="button" id="usePostcodeBtn">Use ' + raw + ' in the quote form →</button>';
+        d.getElementById('usePostcodeBtn').addEventListener('click', function () {
+          if (areaInput) areaInput.value = raw;
+          highlightQuoteForm();
+        });
+      } else {
+        pcResult.innerHTML = 'We mainly cover <strong>BN21, BN22 &amp; BN23</strong>, though we can sometimes help nearby depending on the job — <a href="#quoteForm">message us to check</a>.';
+      }
+    });
+  }
+
+  /* ---------- Privacy notice modal (all pages, footer link) ---------- */
+  var privacyDialog = d.getElementById('privacyDialog');
+  var closePrivacy = d.getElementById('closePrivacy');
+  var lastPrivacyTrigger = null;
+  if (privacyDialog && closePrivacy) {
+    d.querySelectorAll('[data-open-privacy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        lastPrivacyTrigger = btn;
+        privacyDialog.showModal();
+      });
+    });
+    closePrivacy.addEventListener('click', function () { privacyDialog.close(); });
+    privacyDialog.addEventListener('click', function (e) {
+      if (e.target === privacyDialog) privacyDialog.close();
+    });
+    privacyDialog.addEventListener('close', function () {
+      if (lastPrivacyTrigger) lastPrivacyTrigger.focus();
+    });
+  }
+
+  /* ---------- Quote form pre-fill from click-through links ---------- */
+  /* contact.html?service=bathroom  ->  pre-selects that service        */
+  var SERVICE_KEYS = {
+    bathroom: 'Bathroom deep clean & limescale removal (from £45)',
+    regular:  'Regular maintenance care (from £16/hr)',
+    oneoff:   'One-off deep clean (from £120)',
+    tenancy:  'End of tenancy clean (from £140)',
+    kitchen:  'Kitchen & appliance clean (from £45)',
+    glass:    'Glass, mirrors & shower screens (from £25)',
+    urgent:   'Out-of-hours / emergency clean',
+    other:    'Something else'
+  };
+
+  var serviceSelect = d.getElementById('f-service');
+
+  if (quoteForm && serviceSelect) {
+    var wanted = new URLSearchParams(location.search).get('service');
+    if (wanted && Object.prototype.hasOwnProperty.call(SERVICE_KEYS, wanted)) {
+      serviceSelect.value = SERVICE_KEYS[wanted];
+      /* Let the visitor see the pre-filled choice */
+      setTimeout(function () {
+        quoteForm.classList.add('highlighted');
+        setTimeout(function () { quoteForm.classList.remove('highlighted'); }, 2200);
+      }, 250);
+    }
+  }
+
+  /* ---------- Contact-page self links ---------- */
+  /* On the contact page, "Get a free quote" buttons jump to the form */
+  if (d.body && d.body.getAttribute('data-page') === 'contact') {
+    d.querySelectorAll('a[href="contact.html#quoteForm"]').forEach(function (a) {
+      a.setAttribute('href', '#quoteForm');
+    });
+  }
+
+  /* ---------- Quote form submission (Formspree + fallbacks) ---------- */
+  var FORM_ENDPOINT = 'https://formspree.io/f/mqpqrleg';
+  var CONTACT_EMAIL = 'williamsfamilycleaners@gmail.com';
+  var WHATSAPP_NUMBER = '447512763201';
+  var formStatus = d.getElementById('formStatus');
+  var submitBtn = d.getElementById('submitBtn');
+
+  if (quoteForm && formStatus && submitBtn) {
+    var submitBtnDefault = submitBtn.innerHTML;
+
+    function showStatus(html, isError) {
+      formStatus.innerHTML = html;
+      formStatus.className = 'form-status visible' + (isError ? ' error' : '');
+    }
+
+    function actionButtonsHtml(service, summary) {
+      var waHref = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Williams Family Cleaners,\n\n' + summary);
+      var mailHref = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Quote request — ' + service) + '&body=' + encodeURIComponent(summary);
+      return (
+        '<div class="status-buttons">' +
+          '<a class="btn btn-wa" href="' + waHref + '" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>' +
+          '<a class="btn btn-teal" href="' + mailHref + '">Open Email App</a>' +
+          '<button type="button" class="btn btn-outline" id="copySummaryBtn">Copy Details</button>' +
+        '</div>'
+      );
+    }
+
+    quoteForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = quoteForm.name.value.trim();
+      var phone = quoteForm.phone.value.trim();
+      var email = quoteForm.email.value.trim();
+      var service = quoteForm.service.value;
+      var area = quoteForm.area.value.trim();
+      var message = quoteForm.message.value.trim();
+
+      if (!name) {
+        showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true);
+        quoteForm.name.focus();
+        return;
+      }
+      if (!phone && !email) {
+        showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true);
+        quoteForm.phone.focus();
+        return;
+      }
+      if (!service) {
+        showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true);
+        quoteForm.service.focus();
+        return;
+      }
+
+      var payload = {
+        name: name,
+        phone: phone || '(not provided)',
+        service: service,
+        area: area || '(not provided)',
+        message: message || '(not provided)',
+        _subject: 'Quote request — ' + service
+      };
+      if (email) payload.email = email;
+
+      var summary =
+        'Name: ' + name + '\n' +
+        (phone ? 'Phone: ' + phone + '\n' : '') +
+        (email ? 'Email: ' + email + '\n' : '') +
+        'Service: ' + service + '\n' +
+        (area ? 'Area: ' + area + '\n' : '') +
+        '\nDetails:\n' + (message || '(not specified)');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Request failed');
+        quoteForm.reset();
+        var safeName = name.replace(/[<>&"]/g, '');
+        showStatus('<h4>Request sent — thank you, ' + safeName + '!</h4><p>We’ve received your details and will be in touch today. Need to send a bathroom photo too? Message us on WhatsApp anytime.</p>', false);
+      }).catch(function () {
+        showStatus('<h4>Could not send automatically</h4><p>Please send your request in one tap using WhatsApp or your email app below:</p>' + actionButtonsHtml(service, summary), true);
+        var copyBtn = d.getElementById('copySummaryBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(summary).then(function () {
+                copyBtn.textContent = 'Copied!';
+              }, function () {
+                copyBtn.textContent = 'Copy manually';
+              });
+            } else {
+              copyBtn.textContent = 'Copy manually';
+            }
+          });
+        }
+      }).finally(function () {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitBtnDefault;
+      });
+    });
+  }
+})();

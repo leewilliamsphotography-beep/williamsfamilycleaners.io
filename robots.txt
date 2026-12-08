@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://williamsfamilycleaners.co.uk/sitemap.xml
