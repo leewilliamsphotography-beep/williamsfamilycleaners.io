@@ -667,6 +667,42 @@ nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; color:#fff; }
 }
 .wfc-card__note a:hover{ color:var(--heading); }
 
+/* ---------- product transparency & safety ---------- */
+.tx{ background:var(--surface-alt); }
+.wfc-card--no::before{ background:var(--gold); }
+.wfc-card--no:hover{ border-color:var(--gold); box-shadow:var(--shadow-lg); }
+.wfc-card--no .wfc-card__icon{ background:#fdf3dd; color:#8a6210; }
+.wfc-card--no .wfc-card__tag{ color:#8a6210; }
+.wfc-card--no .wfc-list__mark{ background:#fdf3dd; color:#8a6210; }
+.wfc-card--no .wfc-card__note{
+  background:#fff8e8; border:1px solid #f0dfb2; border-left:4px solid var(--gold);
+}
+.wfc-card--mask::before{ background:var(--provide-accent); }
+.wfc-card--mask:hover{ border-color:var(--provide-accent); box-shadow:var(--shadow-lg); }
+.wfc-card--mask .wfc-card__icon{ background:var(--provide-tint-bg); color:var(--provide-ink); }
+.wfc-card--mask .wfc-card__tag{ color:var(--provide-ink); }
+.wfc-card--mask .wfc-card__note{
+  background:var(--provide-note-bg); border:1px solid var(--provide-note-bdr); border-left:4px solid var(--provide-accent);
+}
+.wfc-card--you::before{ background:var(--brand); }
+.wfc-card--you:hover{ border-color:var(--brand-soft); box-shadow:var(--shadow-lg); }
+.wfc-card--you .wfc-card__icon{ background:#e9eef5; color:#1a3558; }
+.wfc-card--you .wfc-card__tag{ color:#1a3558; }
+.wfc-card--you .wfc-card__note{
+  background:#f0f4fa; border:1px solid #d5e0ef; border-left:4px solid var(--brand);
+}
+.wfc-card__copy p{ font-size:.95rem; color:var(--ink-soft); margin-bottom:12px; }
+.wfc-card__copy p:last-of-type{ margin-bottom:0; }
+@media (prefers-color-scheme: dark){
+  .wfc-card--no .wfc-card__icon{ background:rgba(247,183,51,.14); color:#f7b733; }
+  .wfc-card--no .wfc-card__tag{ color:#f7b733; }
+  .wfc-card--no .wfc-list__mark{ background:rgba(247,183,51,.14); color:#f7b733; }
+  .wfc-card--no .wfc-card__note{ background:rgba(247,183,51,.08); border-color:rgba(247,183,51,.30); }
+  .wfc-card--you .wfc-card__icon{ background:rgba(159,190,225,.14); color:#b8d2ec; }
+  .wfc-card--you .wfc-card__tag{ color:#b8d2ec; }
+  .wfc-card--you .wfc-card__note{ background:rgba(24,160,219,.07); border-color:rgba(159,190,225,.28); }
+}
+
 /* ---------- how it works ---------- */
 .steps{ background:var(--surface-alt); }
 .steps-grid{

@@ -171,7 +171,7 @@
   var SERVICE_KEYS = {
     bathroom: 'Bathroom deep clean & limescale removal (from £45)',
     regular:  'Regular maintenance care (from £16/hr)',
-    oneoff:   'One-off deep clean (from £120)',
+    oneoff:   'Room-based deep clean (from £120)',
     tenancy:  'End of tenancy clean (from £140)',
     kitchen:  'Kitchen & appliance clean (from £45)',
     glass:    'Glass, mirrors & shower screens (from £25)',
