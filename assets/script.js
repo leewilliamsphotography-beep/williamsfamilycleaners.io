@@ -247,6 +247,8 @@
       var service = quoteForm.service.value;
       var area = quoteForm.area.value.trim();
       var message = quoteForm.message.value.trim();
+      var termsEl = d.getElementById('f-terms');
+      var termsAgreed = termsEl ? termsEl.checked : true;
 
       if (!name) {
         showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true, false);
@@ -263,6 +265,11 @@
         quoteForm.service.focus();
         return;
       }
+      if (termsEl && !termsAgreed) {
+        showStatus('<h4>Please confirm the booking terms</h4><p>Tick the box agreeing to our Booking &amp; Cancellation Terms and cooling-off request before sending.</p>', true, false);
+        termsEl.focus();
+        return;
+      }
 
       var payload = {
         name: name,
@@ -270,6 +277,7 @@
         service: service,
         area: area || '(not provided)',
         message: message || '(not provided)',
+        terms_agreed: termsAgreed ? 'yes' : 'no',
         _subject: 'Quote request — ' + service
       };
       if (email) payload.email = email;
@@ -280,6 +288,7 @@
         (email ? 'Email: ' + email + '\n' : '') +
         'Service: ' + service + '\n' +
         (area ? 'Area: ' + area + '\n' : '') +
+        'Agreed to Booking & Cancellation Terms (incl. cooling-off request): ' + (termsAgreed ? 'Yes' : 'No') + '\n' +
         '\nDetails:\n' + (message || '(not specified)');
 
       submitBtn.disabled = true;
