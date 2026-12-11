@@ -91,7 +91,6 @@
           '<div class="footer-grid">' +
             '<div>' +
               '<div class="footer-brand">' +
-                '<span class="logo-mark" role="img" aria-label="Williams Family Cleaners logo"></span>' +
                 '<span>' +
                   '<b>Williams Family Cleaners</b>' +
                   '<small>Eastbourne &amp; Polegate</small>' +
