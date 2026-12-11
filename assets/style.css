@@ -1349,15 +1349,10 @@ html[data-season="autumn"]{
 /* Winter (Dec–Feb): gentle drifting frost speckles */
 html[data-season="winter"] .hero::after,
 html[data-season="winter"] .page-hero::after{
-  opacity:.42;
-  background-image:
-    radial-gradient(2px 2px at 18% 24%, rgba(255,255,255,.75), transparent),
-    radial-gradient(3px 3px at 42% 68%, rgba(165,243,252,.65), transparent),
-    radial-gradient(2px 2px at 67% 32%, rgba(255,255,255,.70), transparent),
-    radial-gradient(2.5px 2.5px at 84% 74%, rgba(255,255,255,.60), transparent),
-    radial-gradient(2px 2px at 29% 82%, rgba(165,243,252,.55), transparent);
-  background-size:260px 260px;
-  animation:seasonalDrift 26s linear infinite;
+  inset:0;
+  opacity:.22;
+  background:radial-gradient(ellipse 75% 55% at 78% 20%, rgba(165,243,252,.22), transparent 65%);
+  animation:none;
 }
 
 /* Spring (Mar–May): soft mint/cyan light breeze */
