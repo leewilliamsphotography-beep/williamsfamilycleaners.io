@@ -24,7 +24,7 @@
     var linksHtml = navItems.map(function (item) {
       var isCurrent = item.match.indexOf(currentFile) !== -1;
       return '<a href="' + item.href + '"' + (isCurrent ? ' aria-current="page"' : '') + '>' + item.label + '</a>';
-    }).join('\n          ');
+    }).join('      ');
 
     headerMount.innerHTML =
       '<header>' +
