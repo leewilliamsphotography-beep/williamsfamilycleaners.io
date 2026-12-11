@@ -165,8 +165,6 @@ section.tight{ padding:64px 0; }
   background:linear-gradient(90deg, var(--bring-accent), var(--provide-accent));
 }
 
-/* display font reserved for brand moments (h1); section headings
-   use General Sans bold — calmer, more professional hierarchy */
 h1{
   font-family:'Caprasimo', 'General Sans', Georgia, serif;
   font-weight:400;
@@ -320,7 +318,6 @@ nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; color:#fff; }
 }
 .chip svg{ color:var(--gold); flex:none; }
 
-/* hero logo medallion */
 .medallion-wrap{ display:flex; justify-content:center; }
 .medallion-ring{
   position:relative; width:min(330px, 76vw); aspect-ratio:1;
@@ -423,7 +420,6 @@ nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; color:#fff; }
 .card h3{ color:var(--heading); font-weight:700; font-size:1.16rem; margin-bottom:8px; letter-spacing:-.01em; }
 .card > p{ color:var(--ink-soft); font-size:.96rem; margin-bottom:16px; }
 
-/* mini checklist inside service cards */
 .svc-list{
   list-style:none; display:grid; gap:7px; margin-bottom:18px;
 }
@@ -451,9 +447,6 @@ nav.main-nav .btn{ padding:10px 20px; font-size:.92rem; color:#fff; }
 }
 .price-unit{ font-size:.82rem; font-weight:600; color:var(--ink-soft); }
 
-/* whole-card clickable: the CTA link stretches across the card.
-   .card-cta stays static so its ::after resolves against .card
-   (the nearest positioned ancestor) and covers the entire card. */
 .card-cta{
   margin-top:14px;
   display:inline-flex; align-items:center; justify-content:space-between; gap:8px;
@@ -867,6 +860,25 @@ form.quote-form.highlighted{
 }
 .field textarea{ resize:vertical; min-height:104px; }
 
+/* terms & 14-day cooling-off consent row */
+.consent-row{
+  display:flex; align-items:flex-start; gap:11px;
+  margin:4px 0 16px;
+}
+.consent-row input[type="checkbox"]{
+  width:18px; height:18px; min-width:18px;
+  margin-top:3px; flex:0 0 18px;
+  accent-color:var(--accent-dark); cursor:pointer;
+}
+.consent-row label{
+  flex:1; font-size:.88rem; line-height:1.5;
+  font-weight:500; color:var(--ink-soft);
+  cursor:pointer; margin-bottom:0;
+}
+.consent-row label a{
+  font-weight:600; text-decoration:underline; text-underline-offset:3px;
+}
+
 .form-actions{ display:grid; gap:10px; }
 .form-note{ font-size:.84rem; color:var(--ink-soft); margin-top:12px; }
 .text-link-btn{
@@ -1083,13 +1095,11 @@ html.js .reveal.in{ opacity:1; transform:none; }
    Later rules intentionally override the base styles above.
    ============================================================ */
 
-/* ---------- rhythm & type refinements ---------- */
 section{ padding:104px 0; }
 .eyebrow{ font-size:.78rem; letter-spacing:.16em; font-weight:700; }
 .btn{ letter-spacing:.01em; }
 .card-body > p{ color:var(--ink-soft); font-size:.96rem; margin-bottom:16px; }
 
-/* ---------- hero: photo composition ---------- */
 .hero{ padding:96px 0 112px; }
 .hero-grid{ gap:56px; }
 .hero-visual{
@@ -1131,7 +1141,6 @@ section{ padding:104px 0; }
 .hf-quote{ top:46%; right:-34px; animation-delay:1.5s; }
 .hf-family{ bottom:-26px; left:26px; animation-delay:2.6s; }
 
-/* ---------- photo-topped service cards ---------- */
 .card{ padding:0; overflow:hidden; }
 .card-media{
   position:relative; height:188px; overflow:hidden;
@@ -1153,7 +1162,6 @@ section{ padding:104px 0; }
 .card .badge{ z-index:2; top:14px; right:14px; box-shadow:0 8px 20px rgba(8,27,54,.35); }
 .services-grid{ gap:26px; margin-top:48px; }
 
-/* ---------- about: photo + why-card column ---------- */
 .about-visual{ display:flex; flex-direction:column; gap:24px; }
 .about-photo{
   position:relative; border-radius:22px; overflow:hidden;
@@ -1161,7 +1169,6 @@ section{ padding:104px 0; }
 }
 .about-photo img{ width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; display:block; }
 
-/* ---------- subpage heroes with photography ---------- */
 .page-hero[data-hero-img]::after{
   content:""; position:absolute; inset:0; pointer-events:none;
   background:
@@ -1173,7 +1180,6 @@ section{ padding:104px 0; }
 .page-hero--contact{  --hero-photo:url('img/hero-bathroom.jpg'); }
 .page-hero-inner{ position:relative; z-index:1; }
 
-/* ---------- header & footer refinement ---------- */
 header{ backdrop-filter:blur(14px) saturate(1.35); border-bottom:1px solid transparent; }
 header.scrolled{ border-bottom-color:var(--border); box-shadow:0 10px 30px rgba(8,27,54,.10); }
 .brand-name{ font-size:1.16rem; letter-spacing:-.02em; }
@@ -1187,7 +1193,6 @@ footer::before{
 footer h4{ letter-spacing:.14em; }
 .social-btn{ border-radius:50%; }
 
-/* ---------- CTA band & trust bar ---------- */
 .cta-band-inner{ border-radius:28px; padding:52px 48px; }
 .cta-band-inner::before{
   content:""; position:absolute; width:300px; height:300px; border-radius:50%;
@@ -1198,7 +1203,6 @@ footer h4{ letter-spacing:.14em; }
   box-shadow:inset 0 0 0 1.5px rgba(24,160,219,.25);
 }
 
-/* ---------- responsive adjustments for the new visuals ---------- */
 @media (max-width:1020px){
   .hero-visual{ margin-top:14px; }
   .hf-bleach{ left:-8px; }
@@ -1227,25 +1231,17 @@ footer h4{ letter-spacing:.14em; }
 
 /* ============================================================
    PROFESSIONAL POLISH LAYER — December 2026
-   Bug fixes, finer interaction states, forms & print refinement.
    ============================================================ */
 
-/* --- bug fix: keep the hero's gold highlight above the navy bg ---
-   The ::after on .hero h1 em uses z-index:-1; without a stacking
-   context it slid behind the hero's opaque background and vanished. */
 .hero{ isolation:isolate; }
 
-/* --- typographic refinement (progressive enhancement) --- */
 h1, h2, h3{ text-wrap:balance; }
 p, .section-lead, .faq-body, .wfc-card__intro{ text-wrap:pretty; }
 
-/* --- calmer taps on mobile --- */
 a, button, summary, .hamburger{ -webkit-tap-highlight-color:transparent; }
 
-/* --- tactile buttons --- */
 .btn:active{ transform:translateY(1px); box-shadow:0 6px 16px rgba(8,27,54,.22); }
 
-/* --- custom select arrow (matches input styling) --- */
 :root{
   --sel-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a3558' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 }
@@ -1264,25 +1260,21 @@ a, button, summary, .hamburger{ -webkit-tap-highlight-color:transparent; }
 }
 .field input, .field select{ min-height:48px; }
 
-/* --- FAQ & tabs: clearer hover affordance --- */
 .faq-item summary{ transition:color .18s ease; }
 .faq-item summary:hover{ color:var(--accent-text); }
 .faq-item summary:focus-visible{ outline-offset:-3px; border-radius:12px; }
 .inc-tab:hover{ border-color:var(--accent); }
 
-/* --- privacy dialog: never clipped on short screens --- */
 dialog.privacy-dialog{
   max-height:min(85vh, 720px); overflow:auto; overscroll-behavior:contain;
 }
 
-/* --- form status: gentle entrance (respects reduced motion) --- */
 .form-status.visible{ animation:statusIn .28s ease; }
 @keyframes statusIn{
   from{ opacity:0; transform:translateY(6px); }
   to{ opacity:1; transform:none; }
 }
 
-/* --- print: keep every section visible & drop chrome --- */
 @media print{
   header{ position:static; box-shadow:none; }
   nav.main-nav, .mobile-bar, .hero-float, .social-row, .cta-band-actions{ display:none !important; }
