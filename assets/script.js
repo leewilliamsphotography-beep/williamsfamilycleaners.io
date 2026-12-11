@@ -43,7 +43,7 @@
             '</a>' +
             '<nav class="main-nav" id="main-nav" aria-label="Primary Navigation">' +
               linksHtml +
-              '\\n          <a class="btn btn-teal" href="contact.html#quoteForm">Get a free quote</a>' +
+              '       <a class="btn btn-teal" href="contact.html#quoteForm">Get a free quote</a>' +
             '</nav>' +
             '<button class="hamburger" id="navBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">' +
               '<span></span><span></span><span></span>' +
@@ -364,4 +364,4 @@
       });
     });
   }
-})();
+})();f
