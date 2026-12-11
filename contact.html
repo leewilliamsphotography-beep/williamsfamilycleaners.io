@@ -54,7 +54,7 @@
 
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
           <a href="index.html">Home</a>
-          <a href="terms.html">Booking &amp; Cancellation Terms</a>`
+          <a href="terms.html">Booking &amp; Cancellation Terms</a>
           <a href="services.html">Services &amp; prices</a>
           <a href="about.html">About us</a>
           <a href="contact.html" aria-current="page">Contact</a>
@@ -196,6 +196,15 @@
               <textarea id="f-msg" name="message" placeholder="How many bathrooms, any stubborn limescale areas, preferred day/time (or if you need a vacuum/mop option)…"></textarea>
             </div>
 
+            <div class="field">
+              <label for="f-terms" style="display:flex;align-items:flex-start;gap:0.6rem;cursor:pointer;font-weight:normal;">
+                <input type="checkbox" id="f-terms" name="terms_agreed" value="yes" required style="margin-top:0.25rem;flex:0 0 auto;" />
+                <span>
+                  I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Booking &amp; Cancellation Terms</a> and request that Williams Family Cleaners begin work on my chosen date (even if within the 14-day cooling-off period).
+                </span>
+              </label>
+            </div>
+
             <div class="form-actions">
               <button type="submit" class="btn btn-teal" id="submitBtn" style="width:100%;">
                 Send my request
@@ -299,6 +308,7 @@
             <li><a href="services.html#faq">Common questions</a></li>
             <li><a href="about.html">About us</a></li>
             <li><a href="about.html#product-safety">Products &amp; safety</a></li>
+            <li><a href="terms.html">Booking &amp; cancellation terms</a></li>
             <li><a href="contact.html">Areas covered &amp; quote</a></li>
             <li><button type="button" data-open-privacy>Privacy notice</button></li>
           </ul>
