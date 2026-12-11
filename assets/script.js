@@ -29,10 +29,11 @@
     var currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     var navItems = [
       { href: 'index.html', label: 'Home', match: ['index.html', ''] },
-      { href: 'terms.html', label: 'T&Cs', match: ['terms.html'] },
+    
       { href: 'services.html', label: 'Services & prices', match: ['services.html'] },
       { href: 'about.html', label: 'About us', match: ['about.html'] },
       { href: 'contact.html', label: 'Contact', match: ['contact.html'] }
+       { href: 'terms.html', label: 'T&Cs', match: ['terms.html'] },
     ];
 
     var linksHtml = navItems.map(function (item) {
