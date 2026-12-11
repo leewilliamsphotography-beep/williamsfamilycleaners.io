@@ -30,7 +30,6 @@
       '<header>' +
         '<div class="container header-inner">' +
           '<a href="index.html" class="brand">' +
-            '<span class="logo-mark" role="img" aria-label="Williams Family Cleaners logo"></span>' +
             '<span class="brand-name">' +
               'Williams Family Cleaners' +
               '<small>Eastbourne &amp; Polegate</small>' +
