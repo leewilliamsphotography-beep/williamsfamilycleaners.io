@@ -9,6 +9,50 @@
 
   var d = document;
 
+  /* ---------- Shared header injection ---------- */
+  var headerMount = d.getElementById('site-header');
+  if (headerMount) {
+    var currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    var navItems = [
+      { href: 'index.html', label: 'Home', match: ['index.html', ''] },
+      { href: 'terms.html', label: 'T&Cs', match: ['terms.html'] },
+      { href: 'services.html', label: 'Services & prices', match: ['services.html'] },
+      { href: 'about.html', label: 'About us', match: ['about.html'] },
+      { href: 'contact.html', label: 'Contact', match: ['contact.html'] }
+    ];
+
+    var linksHtml = navItems.map(function (item) {
+      var isCurrent = item.match.indexOf(currentFile) !== -1;
+      return '<a href="' + item.href + '"' + (isCurrent ? ' aria-current="page"' : '') + '>' + item.label + '</a>';
+    }).join('\n          ');
+
+    headerMount.innerHTML =
+      '<header>' +
+        '<div class="container header-inner">' +
+          '<a href="index.html" class="brand">' +
+            '<span class="logo-mark" role="img" aria-label="Williams Family Cleaners logo"></span>' +
+            '<span class="brand-name">' +
+              'Williams Family Cleaners' +
+              '<small>Eastbourne &amp; Polegate</small>' +
+            '</span>' +
+          '</a>' +
+          '<div class="header-actions">' +
+            '<a class="header-phone" href="tel:+447512763201">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
+              '<span>07512 763201</span>' +
+            '</a>' +
+            '<nav class="main-nav" id="main-nav" aria-label="Primary Navigation">' +
+              linksHtml +
+              '\\n          <a class="btn btn-teal" href="contact.html#quoteForm">Get a free quote</a>' +
+            '</nav>' +
+            '<button class="hamburger" id="navBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">' +
+              '<span></span><span></span><span></span>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</header>';
+  }
+
   /* Footer year */
   var yearEl = d.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -16,8 +60,8 @@
   /* Sticky header shadow */
   var header = d.querySelector('header');
   if (header) {
-    addEventListener('scroll', function () {
-      header.classList.toggle('scrolled', scrollY > 8);
+    window.addEventListener('scroll', function () {
+      header.classList.toggle('scrolled', window.scrollY > 8);
     }, { passive: true });
   }
 
@@ -174,7 +218,6 @@
   }
 
   /* ---------- Quote form pre-fill from click-through links ---------- */
-  /* contact.html?service=bathroom  ->  pre-selects that service        */
   var SERVICE_KEYS = {
     bathroom: 'Bathroom deep clean & limescale removal (from £45)',
     regular:  'Regular maintenance care (from £16/hr)',
@@ -192,7 +235,6 @@
     var wanted = new URLSearchParams(location.search).get('service');
     if (wanted && Object.prototype.hasOwnProperty.call(SERVICE_KEYS, wanted)) {
       serviceSelect.value = SERVICE_KEYS[wanted];
-      /* Let the visitor see the pre-filled choice */
       setTimeout(function () {
         quoteForm.classList.add('highlighted');
         setTimeout(function () { quoteForm.classList.remove('highlighted'); }, 2200);
@@ -201,7 +243,6 @@
   }
 
   /* ---------- Contact-page self links ---------- */
-  /* On the contact page, "Get a free quote" buttons jump to the form */
   if (d.body && d.body.getAttribute('data-page') === 'contact') {
     d.querySelectorAll('a[href="contact.html#quoteForm"]').forEach(function (a) {
       a.setAttribute('href', '#quoteForm');
@@ -217,8 +258,6 @@
 
   if (quoteForm && formStatus && submitBtn) {
     var submitBtnDefault = submitBtn.innerHTML;
-    /* Focusable so validation results / confirmations are announced and
-       keyboard users are moved straight to the message. */
     formStatus.setAttribute('tabindex', '-1');
 
     function showStatus(html, isError, focusStatus) {
