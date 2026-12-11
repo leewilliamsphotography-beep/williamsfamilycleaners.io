@@ -9,19 +9,7 @@
 
   var d = document;
 
-  /* ---------- Subtle seasonal theme ---------- */
-  var SEASON_OVERRIDE = ''; // Leave '' for automatic, or set 'winter' | 'spring' | 'summer' | 'autumn' | 'none'
-  var season = SEASON_OVERRIDE;
-  if (!season) {
-    var m = new Date().getMonth(); // 0 = Jan ... 11 = Dec
-    if (m === 11 || m <= 1) season = 'winter';
-    else if (m >= 2 && m <= 4) season = 'spring';
-    else if (m >= 5 && m <= 7) season = 'summer';
-    else season = 'autumn';
-  }
-  if (season && season !== 'none') {
-    d.documentElement.setAttribute('data-season', season);
-  }
+  
 
   /* ---------- Shared header injection ---------- */
   var headerMount = d.getElementById('site-header');
