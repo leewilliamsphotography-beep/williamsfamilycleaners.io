@@ -1287,3 +1287,49 @@ footer ul a, footer ul button{
   word-break: normal; font-size: .9rem;
   background:none; border:none; padding:0; font-family:inherit; cursor:pointer;
 }
+/* ============================================================
+   SUBTLE SEASONAL ACCENTS (controlled via html[data-season])
+   ============================================================ */
+
+/* Winter (Dec–Feb): crisp frost-ice highlight + warm champagne gold */
+html[data-season="winter"]{
+  --accent-tint:   #a5f3fc;
+  --gold:          #f6c453;
+  --gold-hover:    #fbd377;
+}
+html[data-season="winter"] .hero,
+html[data-season="winter"] .page-hero{
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(125,211,252,.28), transparent 60%),
+    radial-gradient(650px 460px at -10% 110%, rgba(37,169,158,.18), transparent 55%),
+    linear-gradient(150deg, #102e54 0%, #06152b 100%);
+}
+
+/* Spring (Mar–May): fresh seafoam-mint lift */
+html[data-season="spring"]{
+  --accent:        #20b2aa;
+  --accent-tint:   #99f6e4;
+  --bring-accent:  #2dd4bf;
+}
+html[data-season="spring"] .hero,
+html[data-season="spring"] .page-hero{
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(45,212,191,.26), transparent 60%),
+    radial-gradient(650px 460px at -10% 110%, rgba(24,160,219,.20), transparent 55%),
+    linear-gradient(150deg, var(--brand) 0%, var(--brand-deep) 100%);
+}
+
+/* Summer (Jun–Aug): bright coastal cyan + sunlit gold */
+html[data-season="summer"]{
+  --accent:        #22b8cf;
+  --accent-tint:   #99e9f2;
+  --gold:          #fcc419;
+  --gold-hover:    #ffd43b;
+}
+
+/* Autumn (Sep–Nov): warm amber-gold touch alongside deep navy */
+html[data-season="autumn"]{
+  --gold:          #f59f00;
+  --gold-hover:    #fcc419;
+  --accent-tint:   #8ce99a;
+}
