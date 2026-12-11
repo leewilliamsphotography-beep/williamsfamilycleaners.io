@@ -3,7 +3,13 @@
    One script for all pages; every block checks its elements
    exist before wiring up.
    ============================================================ */
-/* ---------- Subtle seasonal theme ---------- */
+
+(function () {
+  'use strict';
+
+  var d = document;
+
+  /* ---------- Subtle seasonal theme ---------- */
   var SEASON_OVERRIDE = ''; // Leave '' for automatic, or set 'winter' | 'spring' | 'summer' | 'autumn' | 'none'
   var season = SEASON_OVERRIDE;
   if (!season) {
@@ -16,12 +22,6 @@
   if (season && season !== 'none') {
     d.documentElement.setAttribute('data-season', season);
   }
-
-
-   (function () {
-  'use strict';
-
-  var d = document;
 
   /* ---------- Shared header injection ---------- */
   var headerMount = d.getElementById('site-header');
@@ -38,7 +38,7 @@
     var linksHtml = navItems.map(function (item) {
       var isCurrent = item.match.indexOf(currentFile) !== -1;
       return '<a href="' + item.href + '"' + (isCurrent ? ' aria-current="page"' : '') + '>' + item.label + '</a>';
-    }).join('      ');
+    }).join(' ');
 
     headerMount.innerHTML =
       '<header>' +
@@ -56,7 +56,7 @@
             '</a>' +
             '<nav class="main-nav" id="main-nav" aria-label="Primary Navigation">' +
               linksHtml +
-              '       <a class="btn btn-teal" href="contact.html#quoteForm">Get a free quote</a>' +
+              '<a class="btn btn-teal" href="contact.html#quoteForm">Get a free quote</a>' +
             '</nav>' +
             '<button class="hamburger" id="navBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">' +
               '<span></span><span></span><span></span>' +
@@ -377,4 +377,4 @@
       });
     });
   }
-})();f
+})();
