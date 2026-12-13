@@ -936,7 +936,7 @@ footer{
   border-top:1px solid rgba(126,229,240,.12);
 }
 .footer-grid{
-  display:grid; grid-template-columns:1.35fr 1fr 1.1fr 1fr; gap:40px; padding-bottom:44px;
+  display:grid; grid-template-columns:1.05fr .75fr 1.2fr 1.2fr; gap:40px 32px; padding-bottom:44px;
 }
 .footer-brand{ margin-bottom:16px; line-height:0; }
 .footer-brand .footer-logo{
@@ -970,7 +970,7 @@ footer h4{
   letter-spacing:.08em; text-transform:uppercase; font-size:.8rem;
 }
 footer ul{ list-style:none; }
-footer ul li{ margin-bottom:10px; }
+footer ul li{ margin-bottom:7px; line-height:1.5; }
 footer ul a, footer ul button{
   color:#b4c8dc; font-weight:500; font-size:.95rem; word-break:break-word;
   background:none; border:none; padding:0; font-family:inherit; cursor:pointer;
@@ -978,6 +978,11 @@ footer ul a, footer ul button{
 footer ul a:hover, footer ul button:hover{ color:var(--gold); }
 footer ul a .foot-price{ color:#7e97b1; font-weight:600; }
 footer ul a:hover .foot-price{ color:var(--gold); }
+footer ul li.contact-inline a{ white-space:nowrap; }
+footer ul li.contact-inline .dot{ color:#61798f; margin:0 7px; }
+footer ul a[href^="mailto:"], footer ul a .foot-price{ white-space:nowrap; }
+footer ul a[href^="tel:"]{ font-weight:600; color:#d5e3f2; font-size:1.02rem; letter-spacing:.01em; }
+footer ul a[href^="tel:"]:hover{ color:var(--gold); }
 .footer-bottom{
   border-top:1px solid rgba(255,255,255,.12); padding:20px 0;
   display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;
@@ -1179,6 +1184,16 @@ footer{ position:relative; padding-top:0; border-top:none; }
 .footer-grid{ padding-top:44px; }
 footer h4{ letter-spacing:.14em; }
 .social-btn{ border-radius:50%; }
+
+/* ---------- footer column fit ----------
+   The email address and price tags need ~270px; four columns only have
+   enough room above 1240px. Below that a 2x2 grid keeps every line intact. */
+@media (max-width:1240px){
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:720px){
+  .footer-grid{ grid-template-columns:1fr; gap:30px; }
+}
 
 /* ---------- layered SVG curved wave dividers ---------- */
 .wave-divider{
