@@ -9,121 +9,15 @@
 
   var d = document;
 
-  
-
-  /* ---------- Shared header injection ---------- */
-  var headerMount = d.getElementById('site-header');
-  if (headerMount) {
-    var currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    var navItems = [
-      { href: 'index.html', label: 'Home', match: ['index.html', ''] },
-    
-      { href: 'services.html', label: 'Services & prices', match: ['services.html'] },
-      { href: 'about.html', label: 'About us', match: ['about.html'] },
-      { href: 'contact.html', label: 'Contact', match: ['contact.html'] },
-      { href: 'terms.html', label: 'T&Cs', match: ['terms.html'] },
-    ];
-
-    var linksHtml = navItems.map(function (item) {
-      var isCurrent = item.match.indexOf(currentFile) !== -1;
-      return '<a href="' + item.href + '"' + (isCurrent ? ' aria-current="page"' : '') + '>' + item.label + '</a>';
-    }).join(' ');
-
-    headerMount.innerHTML =
-      '<header>' +
-        '<div class="container header-inner">' +
-          '<a href="index.html" class="brand">' +
-            '<span class="brand-name">' +
-              'Williams Family Cleaners' +
-              '<small>Eastbourne &amp; Polegate</small>' +
-            '</span>' +
-          '</a>' +
-          '<div class="header-actions">' +
-            '<a class="header-phone" href="tel:+447512763201">' +
-              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>' +
-              '<span>07512 763201</span>' +
-            '</a>' +
-            '<nav class="main-nav" id="main-nav" aria-label="Primary Navigation">' +
-              linksHtml +
-              '<a class="btn btn-teal" href="contact.html#quoteForm">Get a free quote</a>' +
-            '</nav>' +
-            '<button class="hamburger" id="navBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">' +
-              '<span></span><span></span><span></span>' +
-            '</button>' +
-          '</div>' +
-        '</div>' +
-      '</header>';
-  }
-
   /* Footer year */
   var yearEl = d.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-  /* ---------- Shared footer injection ---------- */
-  var footerMount = d.getElementById('site-footer');
-  if (footerMount) {
-    var footerPages = [
-      { href: 'index.html', label: 'Home' },
-      { href: 'terms.html', label: 'T&Cs' },
-      { href: 'services.html', label: 'Services & prices' },
-      { href: 'about.html', label: 'About us' },
-      { href: 'contact.html', label: 'Contact' }
-    ];
-
-    var footerPagesHtml = footerPages.map(function (item) {
-      return '<li><a href="' + item.href + '">' + item.label + '</a></li>';
-    }).join('');
-
-    footerMount.innerHTML =
-      '<footer>' +
-        '<div class="container">' +
-          '<div class="footer-grid">' +
-            '<div>' +
-              '<div class="footer-brand">' +
-                '<span>' +
-                  '<b>Williams Family Cleaners</b>' +
-                  '<small>Eastbourne &amp; Polegate</small>' +
-                '</span>' +
-              '</div>' +
-              '<p class="blurb">Family-run domestic cleaning across Eastbourne, Polegate, Hampden Park, Langney, Old Town, Willingdon and Westham.</p>' +
-            '</div>' +
-            '<div>' +
-              '<h4>Pages</h4>' +
-              '<ul>' + footerPagesHtml + '</ul>' +
-            '</div>' +
-            '<div>' +
-              '<h4>Contact</h4>' +
-              '<ul>' +
-                '<li><a href="tel:+447512763201">07512 763201</a></li>' +
-                '<li><a href="https://wa.me/447512763201" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>' +
-                '<li><a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a></li>' +
-                '<li><button type="button" data-open-privacy>Privacy Notice</button></li>' +
-              '</ul>' +
-            '</div>' +
-            '<div>' +
-              '<h4>Service Area</h4>' +
-              '<ul>' +
-                '<li><a href="contact.html">BN21 · BN22 · BN23</a></li>' +
-                '<li><a href="services.html">Bathroom &amp; Limescale</a></li>' +
-                '<li><a href="services.html">Regular Maintenance</a></li>' +
-                '<li><a href="services.html">End of Tenancy</a></li>' +
-              '</ul>' +
-            '</div>' +
-          '</div>' +
-          '<div class="footer-bottom">' +
-            '<span>&copy; <span id="year">2026</span> Williams Family Cleaners. All rights reserved.</span>' +
-            '<span>Eastbourne, East Sussex</span>' +
-          '</div>' +
-        '</div>' +
-      '</footer>';
-  }
-
-
 
   /* Sticky header shadow */
   var header = d.querySelector('header');
   if (header) {
-    window.addEventListener('scroll', function () {
-      header.classList.toggle('scrolled', window.scrollY > 8);
+    addEventListener('scroll', function () {
+      header.classList.toggle('scrolled', scrollY > 8);
     }, { passive: true });
   }
 
@@ -181,18 +75,11 @@
     incTabs.forEach(function (tab, idx) {
       tab.addEventListener('click', function () { activateTab(tab); });
       tab.addEventListener('keydown', function (e) {
-        var tgt = null;
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          tgt = incTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + incTabs.length) % incTabs.length];
-        } else if (e.key === 'Home') {
-          tgt = incTabs[0];
-        } else if (e.key === 'End') {
-          tgt = incTabs[incTabs.length - 1];
-        }
-        if (tgt) {
           e.preventDefault();
-          activateTab(tgt);
-          tgt.focus();
+          var next = incTabs[(idx + (e.key === 'ArrowRight' ? 1 : -1) + incTabs.length) % incTabs.length];
+          activateTab(next);
+          next.focus();
         }
       });
     });
@@ -280,10 +167,11 @@
   }
 
   /* ---------- Quote form pre-fill from click-through links ---------- */
+  /* contact.html?service=bathroom  ->  pre-selects that service        */
   var SERVICE_KEYS = {
     bathroom: 'Bathroom deep clean & limescale removal (from £45)',
-    regular:  'Regular maintenance care (from £16/hr)',
-    oneoff:   'Room-based deep clean (from £120)',
+    regular:  'Regular maintenance care (from £20/hr)',
+    oneoff:   'One-off deep clean (from £120)',
     tenancy:  'End of tenancy clean (from £140)',
     kitchen:  'Kitchen & appliance clean (from £45)',
     glass:    'Glass, mirrors & shower screens (from £25)',
@@ -297,6 +185,7 @@
     var wanted = new URLSearchParams(location.search).get('service');
     if (wanted && Object.prototype.hasOwnProperty.call(SERVICE_KEYS, wanted)) {
       serviceSelect.value = SERVICE_KEYS[wanted];
+      /* Let the visitor see the pre-filled choice */
       setTimeout(function () {
         quoteForm.classList.add('highlighted');
         setTimeout(function () { quoteForm.classList.remove('highlighted'); }, 2200);
@@ -305,6 +194,7 @@
   }
 
   /* ---------- Contact-page self links ---------- */
+  /* On the contact page, "Get a free quote" buttons jump to the form */
   if (d.body && d.body.getAttribute('data-page') === 'contact') {
     d.querySelectorAll('a[href="contact.html#quoteForm"]').forEach(function (a) {
       a.setAttribute('href', '#quoteForm');
@@ -320,12 +210,10 @@
 
   if (quoteForm && formStatus && submitBtn) {
     var submitBtnDefault = submitBtn.innerHTML;
-    formStatus.setAttribute('tabindex', '-1');
 
-    function showStatus(html, isError, focusStatus) {
+    function showStatus(html, isError) {
       formStatus.innerHTML = html;
       formStatus.className = 'form-status visible' + (isError ? ' error' : '');
-      if (focusStatus !== false) formStatus.focus({ preventScroll: false });
     }
 
     function actionButtonsHtml(service, summary) {
@@ -348,27 +236,20 @@
       var service = quoteForm.service.value;
       var area = quoteForm.area.value.trim();
       var message = quoteForm.message.value.trim();
-      var termsEl = d.getElementById('f-terms');
-      var termsAgreed = termsEl ? termsEl.checked : true;
 
       if (!name) {
-        showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true, false);
+        showStatus('<h4>Please enter your name</h4><p>Let us know who we are replying to.</p>', true);
         quoteForm.name.focus();
         return;
       }
       if (!phone && !email) {
-        showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true, false);
+        showStatus('<h4>How should we reply?</h4><p>Please add either a phone number or an email address so we can send your quote.</p>', true);
         quoteForm.phone.focus();
         return;
       }
       if (!service) {
-        showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true, false);
+        showStatus('<h4>Please choose a service</h4><p>Select the type of clean you need from the dropdown above.</p>', true);
         quoteForm.service.focus();
-        return;
-      }
-      if (termsEl && !termsAgreed) {
-        showStatus('<h4>Please confirm the booking terms</h4><p>Tick the box agreeing to our Booking &amp; Cancellation Terms and cooling-off request before sending.</p>', true, false);
-        termsEl.focus();
         return;
       }
 
@@ -378,7 +259,6 @@
         service: service,
         area: area || '(not provided)',
         message: message || '(not provided)',
-        terms_agreed: termsAgreed ? 'yes' : 'no',
         _subject: 'Quote request — ' + service
       };
       if (email) payload.email = email;
@@ -389,7 +269,6 @@
         (email ? 'Email: ' + email + '\n' : '') +
         'Service: ' + service + '\n' +
         (area ? 'Area: ' + area + '\n' : '') +
-        'Agreed to Booking & Cancellation Terms (incl. cooling-off request): ' + (termsAgreed ? 'Yes' : 'No') + '\n' +
         '\nDetails:\n' + (message || '(not specified)');
 
       submitBtn.disabled = true;
