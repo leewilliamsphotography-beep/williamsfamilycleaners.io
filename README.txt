@@ -18,9 +18,10 @@ HOW TO UPDATE YOUR GITHUB PAGES SITE
 ------------------------------------
 1. Upload everything in this folder to your repository root
    (the same place as your current index.html and logo.png).
-2. Keep your existing logo.png at the repository root — the pages
-   reference it there. Nothing else from your old site needs to stay
-   except logo.png.
+2. Your official logo is included: logo.png (header + footer) and
+   favicon.png (browser tab icon). Nothing else from your old site
+   needs to stay. To use a different logo file later, just replace
+   those two files at the repository root.
 
 ONE THING TO PERSONALISE: SOCIAL LINKS
 --------------------------------------
