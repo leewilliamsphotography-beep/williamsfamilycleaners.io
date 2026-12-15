@@ -6,6 +6,11 @@
   <title>Booking &amp; Cancellation Terms | Williams Family Cleaners</title>
   <meta name="description" content="Booking, equipment, furniture-moving, payment, and cancellation terms for Williams Family Cleaners in Eastbourne and Polegate." />
   <link rel="stylesheet" href="assets/style.css" />
+  <link rel="canonical" href="https://williamsfamilycleaners.co.uk/terms.html" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#071426" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preload" as="image" href="logo.png" />
   <script>document.documentElement.classList.add('js');</script>
   <style>
     /* Match the dark navy aesthetic seen in the homepage design */
@@ -27,8 +32,9 @@
       color: var(--ink);
     }
 
-    body[data-page="terms"] .brand .logo-mark{
-      background-color: #fff;
+    body[data-page="terms"] .brand .brand-logo{
+      background: #fff;
+      padding: 8px 12px;
       border-radius: 10px;
     }
 
@@ -180,7 +186,34 @@
 <body data-page="terms">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <div id="site-header" style="min-height:75px;"></div>
+    <!-- ================= HEADER ================= -->
+  <header id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" width="1700" height="517" />
+      </a>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+447512763201">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.9 2.2z"/></svg>
+          07512 763201
+        </a>
+
+        <button type="button" class="hamburger" id="navBtn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services &amp; prices</a>
+          <a href="about.html">About us</a>
+          <a href="contact.html">Contact</a>
+          <a href="terms.html" aria-current="page">Terms</a>
+          <a href="contact.html#quoteForm" class="btn btn-teal">Get a free quote</a>
+        </nav>
+      </div>
+    </div>
+  </header>
 
   <section class="terms-hero">
     <div class="container terms-hero-inner">
@@ -310,7 +343,88 @@
     </section>
   </main>
 
- <div id="site-footer"></div>
+   <div class="wave-divider wave-divider--footer" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path class="wave-sky" d="M0,56 C320,4 660,100 1020,44 C1240,12 1360,54 1440,42 L1440,110 L0,110 Z"/>
+      <path class="wave-teal" d="M0,72 C360,26 700,108 1060,56 C1260,28 1360,66 1440,58 L1440,110 L0,110 Z"/>
+      <path class="wave-navy" d="M0,88 C380,48 740,110 1120,72 C1280,56 1380,84 1440,78 L1440,110 L0,110 Z"/>
+    </svg>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img class="footer-logo" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" width="1700" height="517" />
+          </div>
+          <p class="blurb">A family-run, 100% bleach-free cleaning company in Eastbourne you can rely on. Brilliant bathrooms, happier homes.</p>
+          <div class="social-row">
+            <span class="label">Follow us</span>
+            <a class="social-btn" href="https://www.facebook.com/YOUR-PAGE-NAME" target="_blank" rel="noopener noreferrer" aria-label="Williams Family Cleaners on Facebook">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+            </a>
+            <a class="social-btn" href="https://www.instagram.com/YOUR-HANDLE" target="_blank" rel="noopener noreferrer" aria-label="Williams Family Cleaners on Instagram">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="social-btn" href="https://www.google.com/maps/search/Williams+Family+Cleaners+Eastbourne" target="_blank" rel="noopener noreferrer" aria-label="Find Williams Family Cleaners on Google">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services &amp; prices</a></li>
+            <li><a href="services.html#included">What's included</a></li>
+            <li><a href="services.html#faq">Common questions</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Areas covered &amp; quote</a></li>
+            <li><a href="terms.html">Terms &amp; conditions</a></li>
+            <li><button type="button" data-open-privacy>Privacy notice</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Our services</h4>
+          <ul>
+            <li><a href="contact.html?service=bathroom">Bathroom deep cleans <span class="foot-price">· from £45</span></a></li>
+            <li><a href="contact.html?service=regular">Regular care <span class="foot-price">· from £20/hr</span></a></li>
+            <li><a href="contact.html?service=oneoff">One-off deep cleans <span class="foot-price">· from £120</span></a></li>
+            <li><a href="contact.html?service=tenancy">End of tenancy <span class="foot-price">· from £140</span></a></li>
+            <li><a href="contact.html?service=kitchen">Kitchen &amp; appliances <span class="foot-price">· from £45</span></a></li>
+            <li><a href="contact.html?service=glass">Glass &amp; shower screens <span class="foot-price">· from £25</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="tel:+447512763201">07512 763201</a></li>
+            <li class="contact-inline"><a href="sms:+447512763201">Send an SMS</a><span class="dot" aria-hidden="true">&middot;</span><a href="https://wa.me/447512763201?text=Hi%20Williams%20Family%20Cleaners%2C%20I%27d%20like%20a%20free%20quote%20please." target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
+            <li><a href="mailto:williamsfamilycleaners@gmail.com">williamsfamilycleaners@gmail.com</a></li>
+            <li>Mon–Sat, 8am–6pm</li>
+            <li>Eastbourne · BN21, BN22 &amp; BN23</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Lee Williams. All rights reserved.</span>
+        <span>Bathroom &amp; Limescale Specialists · 100% Bleach-Free · Eastbourne</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MOBILE STICKY BAR ================= -->
+  <div class="mobile-bar" aria-label="Quick contact actions">
+    <a href="tel:+447512763201" class="mb-call">Call</a>
+    <a href="https://wa.me/447512763201?text=Hi%20Williams%20Family%20Cleaners%2C%20I%27d%20like%20a%20free%20quote%20please." target="_blank" rel="noopener noreferrer" class="mb-wa">WhatsApp</a>
+    <a href="contact.html#quoteForm" class="mb-quote">Free quote</a>
+  </div>
 
   <dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyTitle">
     <div class="dialog-head">

@@ -252,6 +252,12 @@
         quoteForm.service.focus();
         return;
       }
+      var termsBox = d.getElementById('f-terms');
+      if (termsBox && !termsBox.checked) {
+        showStatus('<h4>One last thing…</h4><p>Please tick the box to agree to our <a href="terms.html" target="_blank" rel="noopener">Booking &amp; Cancellation Terms</a> before sending your request.</p>', true);
+        termsBox.focus();
+        return;
+      }
 
       var payload = {
         name: name,
@@ -259,6 +265,7 @@
         service: service,
         area: area || '(not provided)',
         message: message || '(not provided)',
+        terms_agreed: 'yes',
         _subject: 'Quote request — ' + service
       };
       if (email) payload.email = email;
@@ -269,6 +276,7 @@
         (email ? 'Email: ' + email + '\n' : '') +
         'Service: ' + service + '\n' +
         (area ? 'Area: ' + area + '\n' : '') +
+        '\nTerms & conditions: agreed\n' +
         '\nDetails:\n' + (message || '(not specified)');
 
       submitBtn.disabled = true;

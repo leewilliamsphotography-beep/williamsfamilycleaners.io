@@ -930,6 +930,25 @@ dialog.privacy-dialog::backdrop{
 dialog.privacy-dialog p{ color:var(--ink-soft); font-size:.96rem; margin-bottom:12px; }
 dialog.privacy-dialog p:last-of-type{ margin-bottom:0; }
 
+/* ---------- terms consent checkbox ---------- */
+.consent-field{ margin-top:2px; }
+.consent{
+  display:flex; align-items:flex-start; gap:11px; cursor:pointer;
+  font-size:.95rem; color:var(--ink-soft); line-height:1.5;
+}
+.consent input{ position:absolute; opacity:0; width:1px; height:1px; }
+.consent .consent-box{
+  flex:none; width:22px; height:22px; margin-top:1px; border-radius:7px;
+  border:2px solid var(--input-border); background:var(--input-bg);
+  display:inline-flex; align-items:center; justify-content:center;
+  color:transparent; transition:.18s ease;
+}
+.consent:hover .consent-box{ border-color:var(--teal); }
+.consent input:checked + .consent-box{ background:var(--teal); border-color:var(--teal); color:#fff; }
+.consent input:focus-visible + .consent-box{ outline:3px solid var(--accent-ghost); outline-offset:2px; border-color:var(--teal); }
+.consent .consent-text a{ color:var(--accent-text); font-weight:600; text-decoration:underline; }
+.consent .consent-text a:hover{ color:var(--accent-dark); }
+
 /* ---------- footer ---------- */
 footer{
   background:var(--brand-deep); color:#adc1d6; padding:64px 0 0;
