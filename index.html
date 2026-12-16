@@ -45,6 +45,7 @@
   </script>
 
   <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preload" as="image" href="logo.png" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/img/hero-bathroom.jpg" fetchpriority="high" />
 
   <link rel="stylesheet" href="assets/style.css" />
@@ -57,7 +58,7 @@
   <header id="top">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" width="1700" height="517" />
+        <img class="brand-logo" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" width="600" height="182" decoding="async" fetchpriority="high" />
       </a>
 
       <div class="header-actions">
@@ -389,7 +390,7 @@
       <div class="footer-grid">
         <div>
                     <div class="footer-brand">
-            <img class="footer-logo" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" width="1700" height="517" />
+            <img class="footer-logo" src="logo.png" alt="Williams Family Cleaners — Bathroom Specialists" width="600" height="182" loading="lazy" decoding="async" />
           </div>
           <p class="blurb">A family-run, 100% bleach-free cleaning company in Eastbourne you can rely on. Brilliant bathrooms, happier homes.</p>
           <div class="social-row">

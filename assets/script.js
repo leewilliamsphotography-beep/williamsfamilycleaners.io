@@ -56,6 +56,17 @@
     d.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
+  /* Pause decorative hero animations once the hero scrolls out of view. */
+  var heroEls = d.querySelectorAll('.hero, .page-hero');
+  if (heroEls.length && 'IntersectionObserver' in window) {
+    var heroIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.setAttribute('data-anim', e.isIntersecting ? 'running' : 'paused');
+      });
+    }, { rootMargin: '120px' });
+    heroEls.forEach(function (el) { heroIo.observe(el); });
+  }
+
   /* ---------- "What's included" tabs (services page) ---------- */
   var incTabs = Array.prototype.slice.call(d.querySelectorAll('.inc-tab'));
   var incPanels = Array.prototype.slice.call(d.querySelectorAll('.inc-panel'));
